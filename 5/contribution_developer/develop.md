@@ -23,8 +23,8 @@ git clone git@github.com:{ユーザー名}/basercms.git {フォルダ名}
 ```shell
 git checkout -b {ローカルブランチ名} remotes/origin/{リモートのブランチ名}
 
-#（例）開発ブランチ 5.1.x をローカルの開発ブランチ 5.1.x としてコピー＆チェックアウト
-git checkout -b 5.1.x remotes/origin/5.1.x
+#（例）開発ブランチ 5.4.x をローカルの開発ブランチ 5.4.x としてコピー＆チェックアウト
+git checkout -b 5.4.x remotes/origin/5.4.x
 ```
 これで開発の準備が整いました。
 
@@ -48,14 +48,14 @@ baserCMSは、基本的にIssue駆動開発の為、トピックブランチの�
 git checkout -b dev-#3333  
 git checkout -b dev-#3333-work  
 # 修正作業…  
-git commit -a -m “◯◯を調整”  
-git commit -a -m “◯◯を調整中、一旦コミット”  
+git commit -a -m '◯◯を調整'  
+git commit -a -m '◯◯を調整中、一旦コミット'  
 git checkout dev-#3333  
-git merge —squash dev-#3333-work
-git commit -a -m “◯◯の不具合を修正 fix #3333”
+git merge --squash dev-#3333-work
+git commit -a -m '◯◯の不具合を修正 fix #3333'
 ```
 
-※ マージの際に、「—squash」オプションを利用すると、マージした内容をコミットせず、変更だけを取り込む事ができます。  
+※ マージの際に、「--squash」オプションを利用すると、マージした内容をコミットせず、変更だけを取り込む事ができます。  
 これにより、作業用ブランチでコミットした際のメッセージをリモートブランチに含めず、マージしたタイミングでのメッセージだけをリモートブランチに送る事ができます。  
 
 ※ マージしたタイミングでのメッセージに、「fix #チケットNO」という内容を含めると、GitHubのIssueと連携させる事ができますので必ず入れるようにしましょう。  
@@ -64,8 +64,6 @@ git commit -a -m “◯◯の不具合を修正 fix #3333”
 ## 6. リモートにプッシュ
 
 ローカルでの開発が完了したら、リモートのフォークレポジトリに変更内容を送信します。
-
-``
 
 ```shell
 git push {自身のレポジトリのリモート名} {トピックブランチ名}
@@ -78,9 +76,9 @@ git push origin dev-#3333
 ブラウザで、フォークしたbaserCMSのレポジトリページを開きます。  
 https://github.com/{ユーザー名}/basercms
 
-ページ右上の「Pull Request」ボタンをクリックします。  
-内容を確認し問題なければ、どのような変更を行ったのかをメッセージ欄に入力し、「Send」ボタンを押すと、プルリクエストが送信され、リードデベロッパーにメールが送信されます。  
-※ ここでプルリクエストの申請先ブランチが master に設定されている場合は、開発ブランチ（dev-x）に設定しなおしてください。
+プッシュしたブランチの「Contribute」ボタンから「Open pull request」をクリックします。  
+内容を確認し問題なければ、どのような変更を行ったのかをメッセージ欄に入力し、「Create pull request」ボタンを押すと、プルリクエストが送信され、リードデベロッパーにメールが送信されます。  
+※ ここでプルリクエストの申請先ブランチ（base）が、開発ブランチ（例：5.4.x）になっているか確認してください。
 
 ## 8. 本家にマージする
 
@@ -94,16 +92,16 @@ https://github.com/{ユーザー名}/basercms
 
 ### リモートを追加
 ```shell
-git remote add {リモート名} git@github.com:basercms/basercms.git
+git remote add {リモート名} git@github.com:baserproject/basercms.git
 # （例）リモート名 basercms として追加する
-git remote add basercms git@github.com:basercms/basercms.git
+git remote add basercms git@github.com:baserproject/basercms.git
 ```
 
 ### リモートの変更内容を取り込む
 ```shell
 git pull {リモート名} {開発ブランチ名}
-#（例）リモート名 basercms から、5.1.x ブランチの内容を取り込む
-git pull basercms 5.1.x
+#（例）リモート名 basercms から、5.4.x ブランチの内容を取り込む
+git pull basercms 5.4.x
 ```
 これで次の開発を行う準備が整いました。
 
