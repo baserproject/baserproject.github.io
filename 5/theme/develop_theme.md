@@ -318,7 +318,7 @@ baserCMSでは、エレメントと呼ばれる共通部品を作成・利用で
 次の内容でヘッダーファイルを作成します。
 
 ```php
-// CorpTheme/templates/element/header.php
+<?php // CorpTheme/templates/element/header.php ?>
 <header>
     <ul>
         <li><a href="/">トップページ</a></li>
@@ -331,7 +331,7 @@ baserCMSでは、エレメントと呼ばれる共通部品を作成・利用で
 次の内容でフッターファイルを作成します。
 
 ```php
-// CorpTheme/templates/element/footer.php
+<?php // CorpTheme/templates/element/footer.php ?>
 <footer>
     <p> Copyright(C)
         <?php $this->BcBaser->copyYear(2022) ?>
@@ -350,13 +350,14 @@ baserCMSでは、エレメントと呼ばれる共通部品を作成・利用で
 ファイルの中身を以下に書き換えてください。
 
 ```php
-// CorpTheme/templates/layout/default.php
+<?php // CorpTheme/templates/layout/default.php ?>
 <!DOCTYPE html>
 <html>
 <head>
     <?php $this->BcBaser->title() ?>
     <?php $this->BcBaser->metaDescription() ?>
     <?php $this->BcBaser->metaKeywords() ?>
+    <?php $this->BcBaser->scripts() ?>
 </head>
 <body>
 

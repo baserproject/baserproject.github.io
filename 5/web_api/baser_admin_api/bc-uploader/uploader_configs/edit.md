@@ -10,7 +10,7 @@
 
 ## リクエスト
 ```
-POST /baser/api/admin/bc-uploader/uploader_categories/edit.json
+POST /baser/api/admin/bc-uploader/uploader_configs/edit.json
 ```
 
 ### リクエストボディ

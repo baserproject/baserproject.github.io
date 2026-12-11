@@ -110,13 +110,13 @@ class YourController extends \BaserCore\Controller\Admin\BcAdminAppController
 #### beforeFilter 利用時の注意点
 `beforeFilter` メソッドは、アクションが実行される前のタイミングで処理を入れるのに都合がよいメソッドですが、baserCMSで利用する場合には注意が必要です。
 
-メソッド内にて親メソッドを呼び出すことが前提になりますが、戻り値を必ずリターンで返却するようにしてください。これは、親メソッド内にて、アクセス制限の判定を行っていて、アクセス不可と判定された場合に、`Response` クラスが戻ってくるのですが、これを返却しないと呼び出し対象となるアクションが実行されてしまうからです。
+メソッド内にて親メソッドを呼び出すことが前提になりますが、呼び出した後に `$event->getResult()` を確認し、値がある場合はそのまま処理を終えるようにしてください。これは、親メソッド内にて、アクセス制限の判定を行っていて、アクセス不可と判定された場合に、リダイレクトなどの `Response` が `$event->setResult()` で設定されるためです。確認せずに処理を続けると、アクセス不可の場合にも独自の処理が実行されてしまいます。
 
 ```php
-public function beforeFilter(Event $event)
+public function beforeFilter(EventInterface $event)
 {
-    $response = parent::beforeFilter($event);
-    if($response) return $response;
+    parent::beforeFilter($event);
+    if ($event->getResult()) return;
     // 処理を記述
 }
 ```
@@ -148,7 +148,7 @@ https://your-host-name/baser/admin/baser-core/users/login
 
 ```php
 // /plugins/{YourPlugin}/templates/Admin/Your/index.php
-$this-BcAdmin->setTitle('タイトルを記述');
+$this->BcAdmin->setTitle('タイトルを記述');
 ```
 
 ### 画面のヘルプをセットする
@@ -161,7 +161,7 @@ $this-BcAdmin->setTitle('タイトルを記述');
 
 ```php
 // /plugins/{YourPlugin}/templates/Admin/Your/index.php
-$this-BcAdmin->setHelp('your_help_name');
+$this->BcAdmin->setHelp('your_help_name');
 ```
 
 ### 検索フォームをセットする
@@ -175,7 +175,7 @@ $this-BcAdmin->setHelp('your_help_name');
 
 ```php
 // /plugins/{YourPlugin}/templates/Admin/Your/index.php
-$this-BcAdmin->setSearch('your_search_name');
+$this->BcAdmin->setSearch('your_search_name');
 ```
 
 ### タイトルの右側にボタンをセットする

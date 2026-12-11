@@ -9,7 +9,7 @@
 
 ### リクエスト
 ```
-POST /baser/api/admin/bc-mail/mail_messages/download/{mailContentId}.json
+GET /baser/api/admin/bc-mail/mail_messages/download/{mailContentId}.json
 ```
 
 ### パスパラメーター

@@ -9,7 +9,7 @@
 
 ### リクエスト
 ```
-GET /baser/api/admin/bc-mail/mail_fields/update_sort/{mailContentId}.json
+POST /baser/api/admin/bc-mail/mail_fields/update_sort/{mailContentId}.json
 ```
 
 ### パスパラメーター

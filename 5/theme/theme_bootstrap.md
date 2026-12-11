@@ -13,5 +13,5 @@
 Configure クラスによる設定の書き換えは次のように行います。
 
 ```php
-\Cake\Core\Configure::wirte('SettingKey', 'SettingValue');
+\Cake\Core\Configure::write('SettingKey', 'SettingValue');
 ```

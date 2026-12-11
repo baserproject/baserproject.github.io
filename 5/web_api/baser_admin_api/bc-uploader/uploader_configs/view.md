@@ -10,7 +10,7 @@
 
 ## リクエスト
 ```
-GET /baser/api/admin/bc-uploader/uploader_categories/view.json
+GET /baser/api/admin/bc-uploader/uploader_configs/view.json
 ```
 
 ## レスポンス例

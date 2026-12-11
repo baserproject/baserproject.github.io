@@ -9,7 +9,7 @@
 
 ### リクエスト
 ```
-GET /baser/admin/api/baser-core/dblogs.json
+GET /baser/api/admin/baser-core/dblogs.json
 ``` 
 
 ### クエリパラメーター

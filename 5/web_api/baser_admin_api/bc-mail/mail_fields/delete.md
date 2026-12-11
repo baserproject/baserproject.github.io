@@ -9,7 +9,7 @@
 
 ### リクエスト
 ```
-DELETE /baser/api/admin/bc-blog/blog_comments/{mailFieldId}.json
+DELETE /baser/api/admin/bc-mail/mail_fields/{mailFieldId}.json
 ``` 
 
 ### パスパラメーター
