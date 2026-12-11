@@ -13,12 +13,12 @@
 
 ## 構造を知る
 
-基本的な構成はフォルダ構成やデータベース構造はCakePHP 4と同じです。
+基本的な構成はフォルダ構成やデータベース構造はCakePHP 5と同じです。
 baserCMSは「BaserCore」というCake PHPのプラグインとして開発しています。
 
-CakePHPの構成は [CakePHPのCookbook](https://book.cakephp.org/4/ja/intro/cakephp-folder-structure.html){:target="_blank"} に記載があります。こちらを参照してください。
+CakePHPの構成は [CakePHPのCookbook](https://book.cakephp.org/5/ja/intro/cakephp-folder-structure.html){:target="_blank"} に記載があります。こちらを参照してください。
 
-baserCMSに機能を追加したい場合や新しくテーマを作成する場合も、CakePHP 4のプラグインとして開発します。
+baserCMSに機能を追加したい場合や新しくテーマを作成する場合も、CakePHP 5のプラグインとして開発します。
 
 テーマもプラグインも`{baserCMSの設置フォルダ}/plugins/`フォルダで制作を進めるため、そのフォルダを「プラグインフォルダ」と呼んで進めます。
 
@@ -35,13 +35,16 @@ baserCMSに機能を追加したい場合や新しくテーマを作成する場
 
 まずは、既に存在しているサンプルテーマをカスタマイズしてみます。
 
-デフォルトテーマをコピーし、CSSを変更した新しいテーマを作成します。
+サンプルテーマをコピーし、CSSを変更した新しいテーマを作成します。
 
-プラグインフォルダ内の `BcThemeSample` フォルダをコピーし、新たに `CustomTheme` フォルダとして複製します。
+### テーマをコピーする
+`管理画面 > テーマ管理 > テーマ` を開き、「サンプルテーマ（BcThemeSample）」の「テーマコピー」ボタンをクリックします。
+
+プラグインフォルダに `BcThemeSampleCopy` フォルダが作成されます。コピーの際に、プラグインのクラス名（`BcThemeSampleCopyPlugin`）や namespace も新しいテーマ名に合わせて書き換えられるので、そのまま新しいテーマとして利用できます。
 
 ### configファイルの書き換え
 管理画面から識別しやすいよう、configファイルを書き換えます。
-`CustomTheme/config.php` を編集します。
+`BcThemeSampleCopy/config.php` を編集します。
 
 ```php
 // 変更前
@@ -50,46 +53,27 @@ baserCMSに機能を追加したい場合や新しくテーマを作成する場
 'title' => 'カスタムテーマ',
 ```
 
-### namespace の書き換え
-次に、テーマが正常動作するように、 namespace と呼ばれるおまじないを、作成したプラグイン名に合わせて変更します。
-
-変更が必要なファイルは `Plugin.php` と `BcThemeSampleHelper.php` の2箇所です。
-
-```php
-// CustomTheme/src/Plugin.php
-// 変更前
-namespace BcThemeSample;
-// 変更後
-namespace CustomTheme;
-```
-
-```php
-// CustomTheme/src/View/Helper/BcThemeSampleHelper.php
-// 変更前
-namespace BcThemeSample\View\Helper;
-// 変更後
-namespace CustomTheme\View\Helper;
-```
-
 ### 存在しないファイルの実体の場所
 
-テーマ内にはスタイルシートファイルはどこにも存在しません。  
+テーマ内には、サイト全体のスタイルシート `style.css` が存在しません。  
 なのに、ページを確認するとスタイルシートが読み込まれています。  
 
 これは、テーマ内に存在しないファイルを記述した場合に、コアテーマを読み込む仕様となっているためです。
 
 存在しないファイルの実体は、コアテーマである、`BcFront` テーマの中に存在します。
 
-例えば、スタイルシート `/vendor/baserproject/bc-front/webroot/css/style.css` というファイルが存在しますが、適用しているテーマ内で、baserCMSの関数を使って `style.css` を呼び出した場合、こちらが読み込まれます。
+例えば、`BcFront` テーマには `webroot/css/style.css` というファイルが存在しますが、適用しているテーマ内で、baserCMSの関数を使って `style.css` を呼び出した場合、こちらが読み込まれます。
 
 ```php
 $this->BcBaser->css('style.css');
 ```
 
+`BcFront` テーマは、ローカル環境（Docker）では `/plugins/bc-front/`、配布パッケージでは `/vendor/baserproject/bc-front/` にあります。
+
 ただし、適用したテーマ内の次の場所に同名のファイルを配置するとそちらを優先して読み込みます。
 
 ```
-/plugin/CustomTheme/webroot/css/style.css
+/plugins/BcThemeSampleCopy/webroot/css/style.css
 ```
 
 この仕組を利用してコアテーマのファイルをコピーしつつカスタマイズを進めます。
@@ -97,16 +81,16 @@ $this->BcBaser->css('style.css');
 
 ### スタイルシートの書き換え
 
-まずは、`style.css` をコアテーマから テーマ「CustomTheme」内にコピーします。
+まずは、`style.css` をコアテーマから テーマ「BcThemeSampleCopy」内にコピーします。
 
 ```
-/vendor/baserproject/bc-front/webroot/css/style.css
+/plugins/bc-front/webroot/css/style.css
 ↓
-/plugin/CustomTheme/webroot/css/style.css
+/plugins/BcThemeSampleCopy/webroot/css/style.css
 ```
 
 
-テーマの切り替えが確認できるようにCSSファイルの `CustomTheme/webroot/style.css` を編集します。  
+テーマの切り替えが確認できるようにCSSファイルの `BcThemeSampleCopy/webroot/css/style.css` を編集します。  
 ここでは背景を白から灰色に変更します。
 
 
@@ -125,7 +109,7 @@ body {
 
 ### 管理画面でテーマを適用する
 
-`管理画面 > テーマ管理` にアクセスし、今回作成したテーマを適用し、フロントページを確認すると、背景が灰色に変わっている事が確認できるでしょう。
+`管理画面 > テーマ管理 > テーマ` にアクセスし、今回作成した「カスタムテーマ」を適用し、フロントページを確認すると、背景が灰色に変わっている事が確認できるでしょう。
 
 
 このような方法で、baserCMSのテーマは簡単にカスタマイズする事ができます。  
@@ -161,7 +145,7 @@ File `/var/www/html/composer.json` exists
 Do you want to overwrite? (y/n/a/q) 
 ```
 
-処理が進み、プラフインフォルダに `CustomPlugin` フォルダが作成されます。
+処理が進み、プラグインフォルダに `CustomPlugin` フォルダが作成されます。
 
 ### configファイルを設置する
 次に、プラグインをbaserCMSに認識させるため、configファイルを作成します。
@@ -179,21 +163,18 @@ return [
 ];
 ```
 
-### Pluginクラスを設置する
-続いて、プラグイン管理のためのファイル `CustomPlugin/src/Plugin.php` を作成します。  
-
-ジェネレーターでプラグインを作成した場合、既に、`CustomPlugin/src/CustomPluginPlugin.php` というファイルができていると思いますが、baserCMSの管理画面でインストールしたり、管理するためには、`Plugin.php` にリネームする必要があります。
-
-それに伴い、クラス名を `Plugin`へ、継承クラスを `BcPlugin` へと変更します。 
+### Pluginクラスを変更する
+ジェネレーターでプラグインを作成すると、`CustomPlugin/src/CustomPluginPlugin.php` というファイルができています。baserCMSの管理画面でインストールしたり、管理するためには、このクラスの継承クラスを `BcPlugin` へと変更します。ファイル名とクラス名はそのままで構いません。
 
 動作させるための最低限のコードは次のようになります。
 ```php
-// `CustomPlugin/src/Plugin.php
+<?php
+// CustomPlugin/src/CustomPluginPlugin.php
 namespace CustomPlugin;
 
 use BaserCore\BcPlugin;
 
-class Plugin extends BcPlugin
+class CustomPluginPlugin extends BcPlugin
 {
 }
 ```
@@ -216,7 +197,7 @@ CakePHPと同様に、コントローラーとビューファイルを設置す�
 
 いくつか、baserCMSでお約束があるのでそちらにならって作成します。 詳しくは、[管理システムを作成する](./plugin/develop_plugin#管理システムを作成する) ご覧ください。
 
-その他プラグインに関する詳細はは [プラグインガイド](plugin/) を参照してください。
+その他プラグインに関する詳細は [プラグインガイド](plugin/) を参照してください。
 
 
 ## baserCMSに興味が出てきたら

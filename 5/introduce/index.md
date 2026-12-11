@@ -45,13 +45,7 @@ composer を利用するには、CLI版のPHPが必要となりますが、環�
 
 インストーラー画面の「PHPのパス」が空の状態になっている場合は、CLI版のPHPの実行パスを調べてから手動で入力します。
 
-CLI版のPHPの実行パスは、[PHP CLI のパス](./php_path) を参照してください。
-
-例えば、2023/3/26 現在、ロリポップでは、次のパスとなりますので、「PHPのパス」に入力してから「ライブラリをインストールする」をクリックします。
-
-```shell
-/usr/local/php/8.1/bin/php
-```
+CLI版のPHPの実行パスは、[PHP CLI のパス](./php_path) を参照してください。調べたパスを「PHPのパス」に入力してから「ライブラリをインストールする」をクリックします。
  
 #### ライブラリのインストールがうまくいかない場合
 「PHPのパス」を入力してもインストールがうまくいかない場合は、SSHでログインして手動で次のコマンドを実行してください。
@@ -60,7 +54,8 @@ CLI版のPHPの実行パスは、[PHP CLI のパス](./php_path) を参照して
 # インストールしたディレクトリに移動し、PHPのパスを通した上で
 curl -sS https://getcomposer.org/installer | php
 ./composer.phar self-update
-./composer.phar install
+# インストーラーと同じく、開発用の拡張モジュール（xdebug）と、baserCMSでは使わない sodium の確認を外して実行します
+./composer.phar install --ignore-platform-req=ext-xdebug --ignore-platform-req=ext-sodium
 cp config/.env.example config/.env
 ```
 上記コマンド完了後に、配置先のトップページにブラウザで再度アクセスすると、baserCMSのインストール画面が表示されます。
@@ -105,9 +100,12 @@ baserCMSが提供する Docker を利用している場合は、データベー�
 
 トップページ、または、管理画面を開いて正常に動作しているか確認しましょう。
 
+### コマンドでインストールする
+SSH が使える環境では、画面を使わずにコマンドでインストールすることもできます。詳しくは [CLI ガイド](../cli/) をご覧ください。
+
 
 ## 環境設定
-baserCMSの管理画面は、https（SSL）でアクセスしないとエラーとなりますが、http でアクセスしたい場合など、環境設定を変更する事ができます。環境設定を変更したい場合はこちらをご覧ください。
+サイトのURL（`SITE_URL`）やデバッグモード、リバースプロキシ・CDN の後ろで動かす場合の設定（`TRUST_PROXY`）などは、`/config/.env` で変更できます。https で運用する場合は、`SITE_URL` を `https://` から始まるURLにします。詳しくはこちらをご覧ください。
 
 - [環境設定](./env_setting)
 　
