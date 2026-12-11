@@ -1,0 +1,17 @@
+# ローカル確認用の追加設定（docker compose up で _config.yml に重ねて読み込む）
+#
+# GitHub Pages は、次のプラグインを自動で有効にしています。
+# ローカルの Jekyll では自動で有効にならないため、ここで指定して本番と同じ表示にします。
+# - jekyll-optional-front-matter：front matter の無い Markdown もページにする
+# - jekyll-titles-from-headings：最初の見出しをページのタイトルにする
+# - jekyll-default-layout：layout の指定が無いページに default を使う
+# - jekyll-seo-tag：テーマが使う SEO 用のタグ
+# - jekyll-remote-theme：_config.yml の remote_theme（pages-themes/minimal）を読み込む
+plugins:
+  - jekyll-sitemap
+  - jekyll-relative-links
+  - jekyll-optional-front-matter
+  - jekyll-titles-from-headings
+  - jekyll-default-layout
+  - jekyll-seo-tag
+  - jekyll-remote-theme
