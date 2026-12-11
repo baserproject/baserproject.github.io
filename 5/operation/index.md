@@ -10,10 +10,10 @@ baserCMSを運用する上での基本機能のガイドラインです。
 - [サイト管理](./application/site)
 - [検索インデックス管理](./application/search_index)
 - [SEO設定](./application/seo)
-- [ウィジェットエリア管理](./application/widget_area)（執筆者募集）
-- [エディタテンプレート管理](./application/editor_template)（執筆者募集）
-- [テーマ設定](./application/theme_config)（執筆者募集）
-- [テーマファイル管理](./application/theme_file)（執筆者募集）
+- [ウィジェットエリア管理](./application/widget_area)
+- [エディタテンプレート管理](./application/editor_template)
+- [テーマ設定](./application/theme_config)
+- [テーマファイル管理](./application/theme_file)
 - [サーバーキャッシュ](./application/server_cache)（執筆者募集）
 - [BurgerEditor](./application/burger_editor)
 - [AIエージェント連携](./application/ai_agent)
