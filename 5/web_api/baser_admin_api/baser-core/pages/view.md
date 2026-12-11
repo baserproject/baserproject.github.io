@@ -4,17 +4,15 @@
 
 ### 実行可能な権限
 ```
-すべてのユーザー：公開された情報のみ
-ログインユーザー以上：全て
+システム管理グループ、管理 API を許可したユーザーグループ（初期アクセスルールで許可）
 ```
 
 ### リクエスト
 ```
-認証なし場合、
-GET /baser/api/baser-core/pages/{pageId}.json
-認証した場合、
 GET /baser/api/admin/baser-core/pages/{pageId}.json
-``` 
+```
+
+認証なしで公開されているデータだけを取得する場合は、公開 API の[固定ページ情報の取得](/5/web_api/baser_api/baser-core/pages/view)をご利用ください。
 
 ### パスパラメーター
 

@@ -4,7 +4,7 @@
 
 ### 実行可能な権限
 ```
-すべてのユーザー：公開された情報のみ
+認証不要（公開されているデータのみ）
 ```
 
 ### リクエスト
@@ -25,7 +25,6 @@ GET /baser/api/baser-core/pages/{pageId}.json
   "page": {
     "id": 2,
     "contents": "<h2>会社案内</h2>\n\n<h3>会社データ</h3>\n\n<table>\n\t<tbody>\n\t\t<tr>\n\t\t\t<th>会社名</th>\n\t\t\t<td>baserCMSサンプル</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<th>設立</th>\n\t\t\t<td>2022年9月</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<th>所在地</th>\n\t\t\t<td>福岡県福岡市</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<th>事業内容</th>\n\t\t\t<td>\n\t\t\t<ul>\n\t\t\t\t<li>事業内容１</li>\n\t\t\t\t<li>事業内容２</li>\n\t\t\t\t<li>事業内容３</li>\n\t\t\t</ul>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n\n<h3>アクセスマップ</h3>\n<p>[BcBaser.getGoogleMaps width|100%]</p>",
-    "draft": "",
     "page_template": "",
     "modified": "2022-09-14T19:53:48+09:00",
     "created": "2015-06-26T20:34:06+09:00",

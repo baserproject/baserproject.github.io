@@ -4,12 +4,12 @@
 
 ### 実行可能な権限
 ```
-すべてのユーザー：公開された情報のみ
+認証不要（公開されているデータのみ）
 ```
 
 ### リクエスト
 ```
-GET baser/api/bc-blog/blog_contents/{blogContentId}.json
+GET /baser/api/bc-blog/blog_contents/{blogContentId}.json
 ``` 
 
 ### パスパラメーター

@@ -5,12 +5,12 @@
 ## 実行に必要な権限
 
 ```
-ログインユーザー以上
+システム管理グループ、管理 API を許可したユーザーグループ（初期アクセスルールで許可）
 ```
 
 ## リクエスト
 ```
-GET baser/api/admin/bc-custom-content/custom_contents/list.json
+GET /baser/api/admin/bc-custom-content/custom_contents/list.json
 ```
 
 ## レスポンス例

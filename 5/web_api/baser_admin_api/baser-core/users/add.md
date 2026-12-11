@@ -4,7 +4,8 @@
 
 ### 実行可能な権限
 ```
-システム管理者（システム管理者の追加はユーパーユーザーのみ）
+システム管理グループ（ほかのユーザーグループは初期アクセスルールで不可）
+（システム管理グループへのユーザーの追加はスーパーユーザーのみ）
 ```
  
 ### リクエスト
@@ -46,7 +47,7 @@ POST /baser/api/admin/baser-core/users.json
                 "id": 1,
                 "name": "admins",
                 "title": "システム管理",
-                "auth_prefix": "Admin,Api",
+                "auth_prefix": "Admin,Api/Admin",
                 "auth_prefix_settings": "",
                 "use_move_contents": true,
                 "modified": null,

@@ -5,17 +5,15 @@
 
 ### 実行可能な権限
 ```
-すべてのユーザー：公開された情報のみ
-ログインユーザー以上：全て
+システム管理グループ（ほかのユーザーグループは初期アクセスルールで不可）
 ```
 
 ### リクエスト
 ```
-認証なし場合、
-GET /baser/api/bc-search-index/search_indexes.json
-認証した場合、
 GET /baser/api/admin/bc-search-index/search_indexes.json
-``` 
+```
+
+認証なしで公開されているデータを取得する場合は、[公開 API](/5/web_api/baser_api/bc-search-index/search_indexes/index) をご利用ください。
 
 ### クエリパラメーター
 

@@ -4,12 +4,12 @@
 
 ### 実行可能な権限
 ```
-システム管理者以上
+システム管理グループ、管理 API を許可したユーザーグループ（初期アクセスルールで許可）
 ```
 
 ### リクエスト
 ```
-PATCH baser/api/admin/baser-core/pages/{pageId}.json
+PATCH /baser/api/admin/baser-core/pages/{pageId}.json
 ``` 
 
 ### パスパラメーター

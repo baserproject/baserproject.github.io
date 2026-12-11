@@ -4,16 +4,15 @@
 
 ### 実行可能な権限
 ```
-全ての権限  
+システム管理グループ、管理 API を許可したユーザーグループ（初期アクセスルールで許可）
 ```
 
 ### URL
 ```
-認証なし場合、
-GET /baser/api/bc-blog/blog_tags/{blogTagId}.json
-認証した場合、
 GET /baser/api/admin/bc-blog/blog_tags/{blogTagId}.json
-``` 
+```
+
+認証なしで公開されているデータを取得する場合は、[公開 API](/5/web_api/baser_api/bc-blog/blog_tags/view) をご利用ください。
 
 ### クエリパラメーター
 

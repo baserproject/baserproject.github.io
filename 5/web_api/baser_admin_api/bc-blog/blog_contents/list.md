@@ -4,15 +4,12 @@
 
 ### 実行可能な権限
 ```
-システム管理者以上
+システム管理グループ、管理 API を許可したユーザーグループ（初期アクセスルールで許可）
 ```
 
 ### リクエスト
 ```
-認証なし場合、
-GET baser/api/bc-blog/blog_contents/list.json
-認証した場合、
-GET baser/api/admin/bc-blog/blog_contents/list.json
+GET /baser/api/admin/bc-blog/blog_contents/list.json
 ```
 
 ### レスポンス例
