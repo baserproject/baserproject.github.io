@@ -150,6 +150,22 @@ $this->passedArgs['limit']
 $this->getRequest()->getQuery('limit')
 ```
 
+このほか、手作業で直すことが多い主な箇所は次のとおりです。
+
+- ウィジェットのエレメントのフォルダ名が `element/widgets/` から `element/widget/` に変わりました
+- `$this->BcBaser->css()`・`$this->BcBaser->js()` の第２引数は、オプションの配列から `$inline`（bool）に変わりました。オプションは第３引数で指定します
+- `$siteConfig['name']` のようなシステム基本設定の参照は、`\BaserCore\Utility\BcSiteConfig::get('name')` に置き換えます
+- メールフォームのテンプレートで使っていた Mailform ヘルパーのメソッドは、`$this->BcBaser->createMailForm()`・`$this->BcBaser->mailFormControl()` など、BcBaser の mailForm 系のメソッドで呼び出します
+
+```php
+// 置き換え前
+$this->BcBaser->css('style', ['inline' => false]);
+echo $siteConfig['name'];
+// 置き換え後
+$this->BcBaser->css('style', false);
+echo h(\BaserCore\Utility\BcSiteConfig::get('name'));
+```
+
 
 ## 初期データの変更
 テーマで初期データを利用している場合は変更が必要です。
@@ -172,7 +188,7 @@ baserCMSのコア BaserCore をシンプルにするという方針から、各�
 
 - `theme_configs.csv` を `BcThemeConfig` フォルダへ移動
 - `widget_areas.csv` を `BcWidgetArea` フォルダへ  
-- `search_indices.csv` を `BcSearchIndex/search_indexes` へ
+- `search_indices.csv` を `BcSearchIndex/search_indexes.csv` へ（ファイル名もテーブル名に合わせて変更します）
 - `editor_templates.csv` を `BcEditorTemplate` フォルダへ
 - `content_links.csv` を `BcContentLink` フォルダへ
 

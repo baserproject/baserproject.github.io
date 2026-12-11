@@ -47,7 +47,7 @@ baserCMSのテンプレートは上の図のように構成されています。
 
 - CorpTheme/
     - src/
-        - Plugin.php
+        - CorpThemePlugin.php
     - templates/
         - layout/
             - default.php
@@ -61,13 +61,16 @@ baserCMSでは、テーマもプラグインのひとつとして動作します
 
 ```php
 <?php
-// CorpTheme/src/Plugin.php
+// CorpTheme/src/CorpThemePlugin.php
 namespace CorpTheme;
 
 use BaserCore\BcPlugin;
 
-class Plugin extends BcPlugin{}
+class CorpThemePlugin extends BcPlugin{}
 ```
+
+クラス名は、コアのテーマ（`BcFrontPlugin` など）に合わせて `{テーマ名}Plugin` とします。
+ファイル名を `Plugin.php`、クラス名を `Plugin` としても動作します。
 
 ### configファイルを作成する
 
@@ -94,11 +97,6 @@ return [
 - **url**: 制作者・企業のURLを記載してください。
 - **installMessage**: インストール完了時にメッセージを表示したい場合に入力します。
 
-## baserCMS４からの変更点
-baserCMS５は、CakePHP４に対応することにより、アーキテクチャーも大幅に変更となり、テーマやプラグインの作り方も変更となっています。詳細についてはこちらをご覧ください。
-
-- [baserCMS４からの変更点](../core/difference_from_basercms4)
-
 ## レイアウトテンプレートの作成
 レイアウトテンプレートとは、Webページの枠組みを記述するファイルです。
 
@@ -123,7 +121,7 @@ baserCMS５は、CakePHP４に対応することにより、アーキテクチ�
     </header>
 
     <div id="Wrap">
-        <div id="contensBody">
+        <div id="contentsBody">
             コンテンツ内容を記述
         </div>
         <div id="Sidebar">
@@ -131,9 +129,9 @@ baserCMS５は、CakePHP４に対応することにより、アーキテクチ�
         </div>
     </div>
 
-    <foolter>
+    <footer>
         フッター内容を記述
-    </foolter>
+    </footer>
 
 </body>
 </html>
@@ -173,6 +171,8 @@ baserタグには、大きく３つの系統があります。
 <!DOCTYPE html>
 <html>
 <head>
+	<?php $this->BcBaser->charset() ?>
+	<meta name="viewport" content="width=device-width,initial-scale=1.0">
 	<?php $this->BcBaser->title() ?>
 	<?php $this->BcBaser->metaDescription() ?>
 	<?php $this->BcBaser->metaKeywords() ?>
@@ -187,7 +187,7 @@ baserタグには、大きく３つの系統があります。
     </header>
 
     <div id="Wrap">
-        <div id="contensBody">
+        <div id="contentsBody">
 			<?php $this->BcBaser->content() ?>
 			<?php $this->BcBaser->contentsNavi() ?>
         </div>
@@ -203,6 +203,16 @@ baserタグには、大きく３つの系統があります。
 </body>
 </html>
 ```
+
+### 文字コードタグ・viewport
+
+```php
+<?php $this->BcBaser->charset() ?>
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+```
+
+`$this->BcBaser->charset()` は、文字コードのメタタグ（`<meta charset="utf-8">`）を出力します。
+viewport は baserタグではないので、通常のHTMLとして記述します。
 
 ### タイトルタグ
 
@@ -244,6 +254,23 @@ baserタグには、大きく３つの系統があります。
 
 <meta name="keywords" content="baser,CMS,コンテンツマネジメントシステム,開発支援">
 ```
+
+### SEO設定（BcSeo）を利用する場合
+
+コア同梱のSEO設定プラグイン（BcSeo）を有効にしている場合、メタタグは `$this->BcBaser->seoMeta()` で出力します。
+レイアウトに `seoMeta()` を記述しないと、SEO設定で入力したメタ情報は出力されません。
+標準テーマ（bc-front）と同じように、BcSeo が有効かどうかで出し分けておくと、どちらの場合にも対応できます。
+
+```php
+<?php if ($this->BcBaser->isPluginLoaded('BcSeo')): ?>
+	<?php $this->BcBaser->seoMeta() ?>
+<?php else: ?>
+	<?php $this->BcBaser->metaDescription() ?>
+	<?php $this->BcBaser->metaKeywords() ?>
+<?php endif ?>
+```
+
+詳しくは [SEO設定](../operation/application/seo) をご覧ください。
 
 ### scripts タグ
 
@@ -303,7 +330,7 @@ baserCMSでは、エレメントと呼ばれる共通部品を作成・利用で
 
 - CorpTheme/
     - src/
-      - Plugin.php
+      - CorpThemePlugin.php
     - templates/
         - element/
             - **header.php**
@@ -354,6 +381,8 @@ baserCMSでは、エレメントと呼ばれる共通部品を作成・利用で
 <!DOCTYPE html>
 <html>
 <head>
+    <?php $this->BcBaser->charset() ?>
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
     <?php $this->BcBaser->title() ?>
     <?php $this->BcBaser->metaDescription() ?>
     <?php $this->BcBaser->metaKeywords() ?>
@@ -366,7 +395,7 @@ baserCMSでは、エレメントと呼ばれる共通部品を作成・利用で
     <?php $this->BcBaser->header() ?>
 
     <div id="Wrap">
-        <div id="contensBody">
+        <div id="contentsBody">
             <?php $this->BcBaser->content() ?>
             <?php $this->BcBaser->contentsNavi() ?>
         </div>
@@ -401,10 +430,10 @@ baserCMSでは、エレメントと呼ばれる共通部品を作成・利用で
 
 その他のエレメントを作成し、読み込む場合は、`element` 関数を利用します。
 
-次の場合、`Corptheme/templates/element/sidebar.php` を読み込みます。
+次の場合、`CorpTheme/templates/element/sidebar.php` を読み込みます。
 
 ```php
-$this->BcBaser->element('sidebar')
+<?php $this->BcBaser->element('sidebar') ?>
 ```
 
 ## テーマを有効化する
@@ -466,6 +495,12 @@ https://your-domain/test.html
 作ったテーマは baserマーケットで配布・販売することができます。  
 詳しくは [プラグイン・テーマを配布・販売する](../market.html#テーマやプラグインを配布販売する) をご覧ください。
 
+## baserCMS４からの変更点
+baserCMS５（5.4系）はCakePHP５をベースとしており、baserCMS４からアーキテクチャーが大幅に変更となり、テーマやプラグインの作り方も変更となっています。詳細についてはこちらをご覧ください。
+
+- [baserCMS４からの変更点](../core/difference_from_basercms4)
+- [baserCMS４のテーマを５系に変換する](migration_theme_from_ver4)
+
 ## テーマについてもっと詳しく知る
 
 - [用語集](glossary)
@@ -473,4 +508,4 @@ https://your-domain/test.html
 - [ファイル読み込みの優先順位](file_priority)
 - [テンプレートのカスタマイズ](customizing_template)
 - [テーマ関数リファレンス](reference/index)
-- [標準テーマ](https://github.com/baserproject/basercms/tree/5.1.x/plugins/bc-front)
+- [標準テーマ](https://github.com/baserproject/basercms/tree/5.4.x/plugins/bc-front)

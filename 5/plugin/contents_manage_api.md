@@ -69,10 +69,11 @@ return [
                         ],
                         // 新規追加（必須、Ajaxとして実装します）
                         'add' => [
-                            'prefix' => 'Api',
+                            'prefix' => 'Api/Admin',
                             'plugin' => 'BcBlog',
                             'controller' => 'BlogContents',
-                            'action' => 'add'
+                            'action' => 'add',
+                            '_ext' => 'json'
                         ],
                         // 編集（必須）
                         'edit' => [
@@ -80,6 +81,13 @@ return [
                             'plugin' => 'BcBlog',
                             'controller' => 'BlogContents',
                             'action' => 'edit'
+                        ],
+                        // 削除
+                        'delete' => [
+                            'prefix' => 'Admin',
+                            'plugin' => 'BcBlog',
+                            'controller' => 'BlogContents',
+                            'action' => 'delete'
                         ],
                         // フロントビュー
                         'view' => [
@@ -89,10 +97,11 @@ return [
                         ],
                         // コピー（Ajaxとして実装します）
                         'copy' => [
-                            'prefix' => 'Api',
+                            'prefix' => 'Api/Admin',
                             'plugin' => 'BcBlog',
                             'controller' => 'BlogContents',
-                            'action' => 'copy'
+                            'action' => 'copy',
+                            '_ext' => 'json'
                         ],
                         // ダブルクリック時の遷移先
                         // 定義がない場合は編集画面に遷移します
@@ -107,7 +116,7 @@ return [
             ]
         ]
     ]
-]
+];
 ```
 
  
@@ -148,12 +157,16 @@ public function initialize(array $config): void
 ```
 
 ### コントローラーの定義
-コントローラーは、`BcApiController` を継承します。
+コントローラーは、`BcAdminApiController` を継承します。
 
 ```php
 // plugins/YourPlugin/src/Controller/Api/Admin/YourController.php
-use BaserCore\Controller\Api\BcApiController;
-class BlogContentsController extends BcApiController
+<?php
+namespace YourPlugin\Controller\Api\Admin;
+
+use BaserCore\Controller\Api\Admin\BcAdminApiController;
+
+class BlogContentsController extends BcAdminApiController
 {
     public function add()
     {
@@ -162,7 +175,7 @@ class BlogContentsController extends BcApiController
 }
 ```
 
-上記メソッドを呼び出す際、`$this->getRequest->getData()` の中に `content` をキーとして次の配列を送信します。
+上記メソッドを呼び出す際、`$this->getRequest()->getData()` の中に `content` をキーとして次の配列を送信します。
 
 - **parent_id**: 親のコンテンツID
 - **title**: 登録時に入力したタイトル
@@ -175,11 +188,11 @@ class BlogContentsController extends BcApiController
 上記データは、管理対象コンテンツのデータをエンティティ化する際にそのまま含めておきます。そうすると 管理対象コンテンツを保存する際、`content` 内のデータは、テーブルクラスに追加した BcContentsBehavior によって、`contents` テーブルに自動的に保存します。
 
 ```php
-$blogContent = $blogContentsTable->newEntities($this->getRequest()->getData);
+$blogContent = $blogContentsTable->newEntity($this->getRequest()->getData());
 $blogContentsTable->save($blogContent);
 ```
 
-We APIの返却値として、`content`、`message`、`errors` を返却する事で、ツリー構造インターフェイスが正常に動作します。
+Web APIの返却値として、`content`、`message`、`errors` を返却する事で、ツリー構造インターフェイスが正常に動作します。
 
 ```php
 // plugins/YourPlugin/src/Controller/Api/Admin/YourController.php
@@ -200,7 +213,12 @@ $this->viewBuilder()->setOption('serialize', [
 編集機能は、コントローラーで、`BcAdminAppController` を継承して、管理システム内に実装しますが、タイトルや公開状態など、`contents` テーブルへの保存機能を自動実装するために、`BcAdminContentsComponent` を追加します。
 
 ```php
-// plugins/YourPlugin/src/Controller/Api/Admin/YourController.php
+// plugins/YourPlugin/src/Controller/Admin/YourController.php
+<?php
+namespace YourPlugin\Controller\Admin;
+
+use BaserCore\Controller\Admin\BcAdminAppController;
+
 class BlogContentsController extends BcAdminAppController
 {
     public function initialize(): void
@@ -232,7 +250,7 @@ class BlogContentsController extends BcAdminAppController
 ```php
 $blogContent = $blogContentsTable->patchEntity(
     $blogContentsTable->get($id), 
-    $this->getRequest()->getData
+    $this->getRequest()->getData()
 );
 $blogContentsTable->save($blogContent);
 ```
@@ -243,7 +261,12 @@ $blogContentsTable->save($blogContent);
 
 ```php
 // plugins/YourPlugin/src/Controller/YourController.php
-class BlogController extends BcAdminAppController
+<?php
+namespace YourPlugin\Controller;
+
+use BaserCore\Controller\BcFrontAppController;
+
+class BlogController extends BcFrontAppController
 {
     public function initialize(): void
     {
@@ -310,7 +333,7 @@ $this->loadComponent('BaserCore.BcFrontContents', ['viewContentCrumb' => true]);
 ## コピー機能の実装
 コピー機能は、ツリーインターフェイスから AJAXで呼び出されるため、Web APIとして実装します。
 
-`$this->getRequest->getData()` の中に次の配列を送信します。
+`$this->getRequest()->getData()` の中に次の配列を送信します。
 
 - **parent_id**: コピー元の親のコンテンツID
 - **title**: コピー後の仮のタイトル
@@ -334,8 +357,8 @@ $this->loadComponent('BaserCore.BcFrontContents', ['viewContentCrumb' => true]);
 
 ```php
 // plugins/YourPlugin/src/Model/Table/YourTable.php
-$blogContent = $blogContentsTable->newEntities([
-        'description' // ブログコンテンツのフィールド
+$blogContent = $blogContentsTable->newEntity([
+        'description' => $data->description, // ブログコンテンツのフィールド
         'content' => [  // ツリーコンテンツ
             'name' => $name,
             'parent_id' => $newParentId,
@@ -362,7 +385,7 @@ $blogContentsTable->save($blogContent);
 // plugins/YourPlugin/src/Model/Table/YourTable.php
 // 例）
 if ($oldSiteId !== $newSiteId) {
-    $newBlogContet->content->parent_id = $this->Contents->copyContentFolderPath(
+    $newBlogContent->content->parent_id = $this->Contents->copyContentFolderPath(
         $oldBlogContent->content->url, 
         $newSiteId
     );
@@ -401,6 +424,6 @@ $this->viewBuilder()->setOption('serialize', [
 {PluginName}\Model\Table\{TableName}Table::delete(Content $entity): bool
 ```
 
-なお、ツリーコンテンツのDBデータの物理削除は、テーブルクラスに追加した `BcContentBehavior` が自動的に行いますので実装は不要です。
+なお、ツリーコンテンツのDBデータの物理削除は、テーブルクラスに追加した `BcContentsBehavior` が自動的に行いますので実装は不要です。
 　
 

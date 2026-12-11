@@ -36,5 +36,7 @@ return [
 
 ```php
 // メッセージの設定例
+use BaserCore\Utility\BcUpdateLog;
+
 BcUpdateLog::set('users のテーブル構造に成功しました。');
 ```

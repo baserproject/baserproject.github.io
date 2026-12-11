@@ -11,6 +11,11 @@ $this->BcBaser->img('/img/baser.power.gif', ['width' => 200]);
 ここでは、BcBaserHelperのリファレンスをご紹介しますが、
 その他にも、様々なヘルパや、クラスメソッドがあります。
 
+`$this->BcBaser->widgetArea()` や `$this->BcBaser->blogPosts()` のように、BcBaserHelper 自身には無く、各プラグインのヘルパに処理を任せているメソッドもあります（委譲メソッド）。
+委譲メソッドは、各プラグインの `{プラグイン名}BaserHelper`（例：`BcBlogBaserHelper`、`BcWidgetAreaBaserHelper`）の `methods()` に定義されていて、BcBaserHelper の `__call()` から呼び出されます。
+
+なお、BcBaserHelper のメソッド名を間違えたときや、委譲先のプラグインが無効なときも、エラーにはならず何も出力されません（`__call()` は見つからなければ `null` を返します）。表示されないときは、メソッド名とプラグインの状態を確かめてください。
+
 詳しく知るには、[baserCMS クラスリファレンス](../../plugin/reference/){:target="_blank"} をご覧ください。
 
 ## 静的ファイルの呼び出し
@@ -74,11 +79,12 @@ scriptタグを出力します。
 そのため、 `$inline`がfalseの場合は `$this->BcBaser->scripts()` が実行される前に `BcBaserHelper::js`を実行する必要があります。
 
 ```
+// テーマの webroot/js/main.js と、外部の jQuery を読み込む
 $this->BcBaser->js([
-  'admin/users/index.bundle',
+  'main',
   'https://code.jquery.com/jquery-3.6.0.min.js',
 ], true, [
-  'defer',
+  'defer' => true,
 ]);
 ```
 
@@ -175,6 +181,7 @@ BcBaserHelper::globalMenu(int $level = 1, array $options = []): void
 
 グローバルメニューを出力します。
 `$level`には最上位の階層から何階層までのコンテンツを出力するか指定します。
+既定値は、`globalMenu()` が 1、`getGlobalMenu()` が 5 で異なります。
 出力されるタグを調整したい場合は、 element/global_menu.php を変更します。
 
 ---
@@ -182,7 +189,7 @@ BcBaserHelper::globalMenu(int $level = 1, array $options = []): void
 ### グローバルメニューの取得
 
 ```
-BcBaserHelper::getGlobalMenu(int $level = 1, array $options = []): string
+BcBaserHelper::getGlobalMenu(int $level = 5, array $options = []): string
 ```
 
 グローバルメニューを取得します。
@@ -245,7 +252,7 @@ baserCMSの設置フォルダを考慮したURLを取得します。
 ### WebサイトURL出力
 
 ```
-BcBaserHelper::siteUrl(bool $ssl = false): void
+BcBaserHelper::siteUrl(): void
 ```
 
 システム基本設定のWebサイトURLを出力します。
@@ -255,7 +262,7 @@ BcBaserHelper::siteUrl(bool $ssl = false): void
 ### WebサイトURL取得
 
 ```
-BcBaserHelper::getSiteUrl(bool $ssl = false): string
+BcBaserHelper::getSiteUrl(): string
 ```
 
 システム基本設定のWebサイトURLを取得します。
@@ -291,7 +298,7 @@ baserCMSが設置されているパスを取得します。
 ### テーマURL出力
 
 ```
-BcBaserHelper::themeUrl(): string
+BcBaserHelper::themeUrl(): void
 ```
 
 現在のテーマのURLを出力します。
@@ -311,12 +318,13 @@ BcBaserHelper::getThemeUrl(): string
 ### パラメータ情報取得
 
 ```
-BcBaserHelper::getParams(): void
+BcBaserHelper::getParams(): array
 ```
 
-パラメータ情報を取得します。
+パラメータ情報（ルーティングの結果）を取得します。
 
 ```
+// URL: /?query=sample（トップページ）
 print_r($this->BcBaser->getParams());
 /*
 Array
@@ -334,25 +342,22 @@ Array
         )
 
     [entityId] => 1
-    [_matchedRoute] => /*
+    [_matchedRoute] => /
     [Content] =>
     [Site] =>
-    [?] => Array
-        (
-            [query] => sample
-        )
-
-    [_ext] => 
 )
 */
 ```
+
+`Content` と `Site` は空です。現在のコンテンツは `$this->BcBaser->getCurrentContent()`、現在のサイトは `$this->BcBaser->getCurrentSite()` で取得します。
+クエリ文字列は `getParams()` には含まれないので、`$this->BcBaser->getUrlParams()` の `query` か、`$this->getRequest()->getQuery('query')` で取得します。
 
 ---
 
 ### URL情報取得
 
 ```
-BcBaserHelper::getUrlParams(): void
+BcBaserHelper::getUrlParams(): array
 ```
 
 URL情報を取得します。
@@ -494,13 +499,21 @@ $this->BcBaser->title(' - ')
 
 ---
 
-### タイトルタグ取得
+### タイトル取得
 
 ```
 BcBaserHelper::getTitle(string $separator = '｜', array $options = []): string
 ```
 
-タイトルタグを取得します。
+タイトルの文字列を取得します（`<title>` タグは付きません）。
+
+`$options`
+
+- `categoryTitleOn` : カテゴリのタイトルを含めるかどうか（初期値 : null）
+- `tag` : false の場合、タイトルに含まれるタグを取り除く（初期値 : true）
+- `allowableTags` : `tag` が false の場合に、取り除かないタグ（初期値 : ''）
+
+後方互換のため、`$options` に配列以外（bool）を渡した場合は `categoryTitleOn` として扱います。
 
 ---
 
@@ -585,11 +598,11 @@ BcBaserHelper::crumbsList(array $data = [], array $options = []): void
 ### パンくずリスト出力
 
 ```
-BcBaserHelper::crumbs(string $separator, string|bool $startText, bool $onSchema): void
+BcBaserHelper::crumbs(string $separator = '&raquo;', string|bool $startText = false, bool $onSchema = false): void
 ```
 
 パンくずリストを出力します。
-主に[crumbs.php](https://github.com/baserproject/basercms/blob/5.1.x/plugins/bc-front/templates/element/crumbs.php)内で使用されています。
+主に[crumbs.php](https://github.com/baserproject/basercms/blob/5.4.x/plugins/bc-front/templates/element/crumbs.php)内で使用されています。
 事前に出力したい内容をBcBaserHelper::addCrumbで追加しておく必要があります。
 
 ---
@@ -664,15 +677,15 @@ URLを元に、第一階層までの文字列をキャメルケースで出力�
 
 ```
 // URL: /
-BcBaserHelper::contentsName();
+$this->BcBaser->contentsName();
 // Home
-BcBaserHelper::contentsName(true, ['home' => 'Top']);
+$this->BcBaser->contentsName(true, ['home' => 'Top']);
 // Top
 
 // URL: /test/sample/
-BcBaserHelper::contentsName();
+$this->BcBaser->contentsName();
 // Test
-BcBaserHelper::contentsName(true, ['underscore' => true]);
+$this->BcBaser->contentsName(true, ['underscore' => true]);
 // test_sample_index
 ```
 
@@ -691,7 +704,7 @@ URLを元に、第一階層までの文字列をキャメルケースで取得�
 ### コンテンツメニュー出力
 
 ```
-BcBaserHelper::contentsMenu(mixed $id = null, int $level = null, string $currentId = null, array $options = [])
+BcBaserHelper::contentsMenu(mixed $id = null, int $level = null, string $currentId = null): void
 ```
 
 コンテンツメニューを出力します。
@@ -713,15 +726,24 @@ BcBaserHelper::getContentsMenu(mixed $id = null, int $level = null, string $curr
 
 コンテンツメニューを取得します。
 
+`$options`
+
+- `tree` : メニューにするツリーのデータを指定する
+- `excludeIndex` : インデックスページを除外しない場合に false を指定
+- `cache` : キャッシュを有効にする場合に true を指定
+
+その他のオプションは、CakePHP の `View::element()` に渡されます。
+
 ---
 
 ### 現在のコンテンツ情報を取得
 
 ```
-BcBaserHelper::getCurrentContent(): mixed|null
+BcBaserHelper::getCurrentContent(): Content|false|null
 ```
 
-現在のコンテンツ情報を取得します。
+現在表示しているページのコンテンツエンティティ（`BaserCore\Model\Entity\Content`）を取得します。
+実体は `BcContentsHelper::getCurrentContent()` への委譲で、管理画面では false を返します。
 
 ---
 
@@ -778,7 +800,7 @@ BcBaserHelper::pagination(string $name = 'default', array $data = [], array $opt
 ページネーションを出力します。
 `$name`で指定したエレメントを出力します。
 出力されるタグを調整したい場合は、 element/paginations 配下を変更します。
-細かくカスタマイズしたい場合は[CakePHPのドキュメント](https://book.cakephp.org/4/ja/views/helpers/paginator.html)もご覧ください。
+細かくカスタマイズしたい場合は[CakePHPのドキュメント](https://book.cakephp.org/5/ja/views/helpers/paginator.html)もご覧ください。
 
 ## 他
 
@@ -846,16 +868,10 @@ BcBaserHelper::func(): void
 
 ### 現在のサイトエンティティを取得
 ```php
-BcBaserHelper::getCurrentSite(): Site
+BcBaserHelper::getCurrentSite(): Site|false|null
 ```
-現在表示しているページのサイトエンティティを取得します。
-
----
-
-### 現在のコンテンツエンティティを取得
-```php
-BcBaserHelper::getCurrentContent(): Content
-```
-現在表示しているページのコンテンツエンティティを取得します。
+現在表示しているページのサイトエンティティ（`BaserCore\Model\Entity\Site`）を取得します。
+実体は `BcContentsHelper::getCurrentSite()` への委譲で、管理画面では false を返します。
+現在のコンテンツエンティティは、「コンテンツ」の「現在のコンテンツ情報を取得」をご覧ください。
 
 ---

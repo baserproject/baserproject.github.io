@@ -12,7 +12,13 @@ baserCMSに統合ヘルパとして認識させるには、`{YourPluginName}Base
 
 ```php
 // /plugins/YourPluginName/src/View/Helper/YourPluginNameBaserHelper.php
-class YourPluginName extends Helper implements BcPluginBaserHelperInterface
+<?php
+namespace YourPluginName\View\Helper;
+
+use BaserCore\View\Helper\BcPluginBaserHelperInterface;
+use Cake\View\Helper;
+
+class YourPluginNameBaserHelper extends Helper implements BcPluginBaserHelperInterface
 {
 
 }
@@ -26,16 +32,16 @@ class YourPluginName extends Helper implements BcPluginBaserHelperInterface
 その際、紐付けるヘルパーを `helpers` プロパティで定義しておく必要があります。
 
 ```php
-class YourPluginName extends Helper implements BcPluginBaserHelperInterface
+class YourPluginNameBaserHelper extends Helper implements BcPluginBaserHelperInterface
 {
-    public $helpers = ['BcBlog.Blog'];
+    protected array $helpers = ['BcBlog.Blog'];
     
     public function methods(): array
     {
         return [
             // $this->BcBaser->blogPosts() を呼び出すと、BlogHelper::posts() を呼び出します
             'blogPosts' => ['Blog', 'posts'],
-            // $this->BcBaser->getPosts() を呼び出すと、BlogHelper::getPosts() を呼び出します
+            // $this->BcBaser->getBlogPosts() を呼び出すと、BlogHelper::getPosts() を呼び出します
             'getBlogPosts' => ['Blog', 'getPosts']
         ];
     }        
