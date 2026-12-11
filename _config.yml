@@ -16,3 +16,10 @@ plugins:
   - jekyll-relative-links
 
 permalink: /:title
+
+# ucmitz（baserCMS5 開発当時）の資料は、サイトマップに載せない
+defaults:
+  - scope:
+      path: "5/ucmitz"
+    values:
+      sitemap: false
