@@ -1,7 +1,7 @@
 # 独自プラグインのユニットテスト
 
 プラグイン単体でユニットテストを行うには、[BcBake](https://github.com/baserproject/BcBake){:target="_blank"} を利用すると便利です。  
-アプリケーション本体を準備せずともユニットテストを行うことができます。
+アプリケーション本体を準備せずともユニットテストを行うことができます。なお、BcBake は baserCMS に標準では含まれていないため、利用する場合は別途導入が必要です。
 
 Docker等のPHPの実行環境は必要となりますので別途ご用意ください。
 
@@ -64,8 +64,8 @@ BcBakeを利用した場合、`.github/workflows/test.yml` が用意されてい
 
 ```json
     "require": {
-        "php": "^8.1",
-        "baserproject/baser-core": "5.1.*"
+        "php": ">=8.1",
+        "baserproject/baser-core": "5.4.*"
     },
     "require-dev": {
         "phpunit/phpunit": "^10.5",

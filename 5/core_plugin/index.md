@@ -14,6 +14,7 @@ baserCMSではコアパッケージに梱包して配布するプラグインを
 
 コアパッケージは次の設定に定義されています。
 ```php
+// /plugins/baser-core/config/setting.php
 return [
     'BcApp' => [
         'core' => ['BaserCore', 'BcAdminThird', 'BcFront', 'BcInstaller'],
@@ -44,6 +45,8 @@ return [
 vendor/bin/monorepo-builder merge
 ```
 
+その際、子パッケージの `autoload` も親パッケージの `composer.json` にまとめあげられます（例：`"BcBlog\\": "plugins/bc-blog/src/"`）。
+
 ### パッケージの追加
 パッケージを実際に追加する際は、親パッケージの `composer.json` に子パッケージの定義内容がまとめ上げられていることを前提として、親パッケージの composer.json に対してコマンドを実行します。
  
@@ -62,8 +65,9 @@ composer update
 ```
 
 ### コアプラグインの定義
-`/config/setting.php` の `BcApp.corePlugins` にプラグイン名を記載します。
+`/plugins/baser-core/config/setting.php` の `BcApp.corePlugins` にプラグイン名を記載します。
 ```php
+// /plugins/baser-core/config/setting.php
 return [
     'BcApp' => [
         'corePlugins' => ['BcBlog']
@@ -72,8 +76,9 @@ return [
 ```
 
 ### 初期インストール設定
-baserCMSのインストールの際に一緒にインストールする場合は次の設定に追加します。
+baserCMSのインストールの際に一緒にインストールする場合は、同じファイルの次の設定に追加します。
 ```php
+// /plugins/baser-core/config/setting.php
 return [
     'BcApp' => [
         'defaultInstallCorePlugins' => ['BcBlog']
@@ -89,7 +94,7 @@ BaserCore の composer.json に依存関係を追加します。
 # /plugins/baser-core/composer.json
 {
     "require": {
-        "baserproject/bc-custom-content": "^5.1",
+        "baserproject/bc-custom-content": "5.4.x-dev"
     }
 }        
 ``` 

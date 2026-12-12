@@ -7,11 +7,11 @@
 
 ただし、`baserCMS`のコア以外のプラグインやテーマなどを開発する場合、あるいは、他の言語への対応についても、翻訳のサポートが十分に得られる場合については、この限りではありません。
 ## 技術的背景について
-`baserCMS`は、`CakePHP 4.x`が用意している国際化機構を用いて国際化に対応しております。
+`baserCMS`は、`CakePHP 5.x`が用意している国際化機構を用いて国際化に対応しております。
 
 なお、ここでは国際化機構の詳細については解説致しませんので、必要に応じて下記URLを参照してください。
 
-[国際化と地域化 - 4.x](https://book.cakephp.org/4/ja/core-libraries/internationalization-and-localization.html)
+[国際化と地域化 - 5.x](https://book.cakephp.org/5/ja/core-libraries/internationalization-and-localization.html)
 ### 翻訳関数
 `baserCMS`では、次の翻訳関数を利用し日本語を記述します。
 
@@ -32,7 +32,7 @@ echo __d('baser_core', '日本語を記述します。');
 参考URL：[https://www.localeplanet.com/icu/](https://www.localeplanet.com/icu/)
 
 ### 翻訳ファイルの作成
-翻訳ファイルの具体例は以下のようになりますが、baserCMSでは、翻訳ファイルの作成は、`i18nシェル`を利用して行います。
+翻訳ファイルの具体例は以下のようになりますが、baserCMSでは、翻訳ファイルの作成は、`i18n`コマンドを利用して行います。
 
 ```
 msgid "私の名前は {0} です"
@@ -78,14 +78,14 @@ bin/cake cache clear _cake_translations_
 
 ```bash
 git pull {リモート名} {開発ブランチ名}
-#（例）本家のリモート名 basercms から、5.1.x ブランチの内容を取り込む
-git pull basercms 5.1.x
+#（例）本家のリモート名 basercms から、5.4.x ブランチの内容を取り込む
+git pull basercms 5.4.x
 ```
 
 ### 4. Pot ファイルを生成する
-アプリケーション内の、`__d()関数`や英訳されたメッセージから pot ファイルを生成するためには、`CakePHP`の`I18n シェル`が利用できます。
+アプリケーション内の、`__d()関数`や英訳されたメッセージから pot ファイルを生成するためには、`CakePHP`の`i18n`コマンドが利用できます。
 
-翻訳を行う前に、CakePHP の I18n シェルを利用して、POTファイルを生成します。  Docker コンテナにログインし、コマンドを実行します。  
+翻訳を行う前に、CakePHP の i18n コマンドを利用して、POTファイルを生成します。  Docker コンテナにログインし、コマンドを実行します。  
 
 その際、全てのプラグインを一つのPOTファイルにまとめることを前提とします。
 
@@ -110,7 +110,9 @@ bin/cake i18n extract  --paths /var/www/html/plugins/baser-core,\
 /var/www/html/plugins/bc-theme-file,\
 /var/www/html/plugins/bc-uploader,\
 /var/www/html/plugins/bc-widget-area,\
-/var/www/html/plugins/bc-seo \
+/var/www/html/plugins/bc-seo,\
+/var/www/html/plugins/bc-mcp,\
+/var/www/html/plugins/bc-burger-editor \
 --output /var/www/html/plugins/baser-core/resources/locales/
 
 #Would you like to extract the messages from the CakePHP core? (y/n)
@@ -135,6 +137,8 @@ Paths:
    /var/www/html/plugins/bc-uploader
    /var/www/html/plugins/bc-widget-area
    /var/www/html/plugins/bc-seo
+   /var/www/html/plugins/bc-mcp
+   /var/www/html/plugins/bc-burger-editor
 Output Directory: /var/www/html/plugins/baser-core/resources/locales/
 -------------------------------------------------------------------------------
 ==========================================================================> 100%
@@ -145,6 +149,9 @@ Error: baser_core.pot already exists in this location. Overwrite? [Y]es, [N]o, [
 
 実行すると、次のファイルが生成されます。
 
+```bash
+/plugins/baser-core/resources/locales/baser_core.pot
+```
 
 ### 5. Poeditなどで翻訳する
 次のPOファイルを [Poedit](https://poedit.net/) で開きます。
@@ -180,7 +187,7 @@ PoeditでPOファイルを保存すると、直ちに下記の翻訳ファイル
 ## marker error(s) detected が発生した場合
 翻訳関数の利用箇所でエラーが発生しています。
 
-Dockerコンテナ内部で、`i18nシェル`実行時に`--marker-error`オプションを追加すると詳細な内容が確認できます。
+Dockerコンテナ内部で、`i18n`コマンド実行時に`--marker-error`オプションを追加すると詳細な内容が確認できます。
 
 
 ```bash

@@ -54,7 +54,7 @@ CakePHPのシェルを利用して 別プロセスとして、Migration を実�
 `site_configs` テーブルの `name` が `version` となっているレコードの `value` の値を更新します。
 
 ## 外部プラグインの取り扱い
-将来的には、baserマーケットと連携し、直接プログラムのインストールとアップデートができるようにすることを検討していますが、当面は、`/plugins/` フォルダに手動で配置することでインストールとアップデートを行います。（2023/3/29 現在）
+外部プラグインは、オートアップデートの対象外です。プラグイン管理の「新規追加」から ZIP ファイルをアップロードするか、`/plugins/` フォルダに手動で配置することでインストールとアップデートを行います。
 
 
 ## 開発環境でのアップデートのテスト
@@ -92,20 +92,13 @@ SSHでログインし、次の手順を実行してください。
 # PHPのパスを通した上で実行
 curl -sS https://getcomposer.org/installer | php
 ./composer.phar self-update
-# 5.0.4 に更新する場合
-./composer.phar require baserproject/baser-core:5.0.4
+# 例）5.4.3 に更新する場合
+./composer.phar require baserproject/baser-core:5.4.3
 ```
 
-### データベースを更新
+### データベースの更新とスクリプト実行
 ```shell
-# 全てのプラグイン分、マイグレーションを実行する必要あり
-bin/cake migrations migrate -p BaserCore
+bin/cake update
 ```
 
-### スクリプト実行
-現在、対応方法がありません。v5.0.4  
-スクリプトを実行するコマンドを実装予定。
-
-
-### データベースのバージョン番号更新
-`site_configs` テーブルの `name` が `version` となっているレコードの `value` の値を更新します。
+`bin/cake update` は、BaserCore と全てのコアプラグインを対象に、マイグレーションとアップデートスクリプトを実行し、データベースのバージョン番号も更新します。

@@ -16,10 +16,15 @@ baserCMSではCKEditorが標準のWYSIWYGエディタですが、エディタを
 その際、Javascript等により $fieldName をベースとしたフォームコントロールに入力値が格納されるように実装します。
 
 ```php
-// 例
+// 例）/plugins/{PluginName}/src/View/Helper/SampleEditorHelper.php
+<?php
+namespace PluginName\View\Helper;
+
+use Cake\View\Helper;
+
 class SampleEditorHelper extends Helper {
 
-    public $helpers = ['BcForm'];
+    protected array $helpers = ['BaserCore.BcForm'];
 
     public function editor($fieldName, $options) {
 
@@ -43,10 +48,13 @@ class SampleEditorHelper extends Helper {
  
 ```php
 // /plugins/{PluginName}/config/setting.php
-$config = ['BcApp' => [
+return ['BcApp' => [
     'editors' => ['PluginName.HelperName' => 'エディタ名']
 ]];
 ```
 
 ※ HelperNameには末尾のHelperは含めないようにします。  
-※ {エディタ名}は選択リストに表示される名称です。
+※ {エディタ名}は選択リストに表示される名称です。  
+※ 設定は配列を `return` してください。`$config = [...]` と書くだけでは読み込まれません。
+
+実際の例として、コアプラグインの BurgerEditor（`/plugins/bc-burger-editor/`）では、`config/setting.php` で `'editors' => ['BcBurgerEditor.BurgerEditor' => 'BurgerEditor']` を定義し、`BurgerEditorHelper::editor()` でエディタを出力しています。

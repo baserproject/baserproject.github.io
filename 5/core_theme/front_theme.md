@@ -16,12 +16,13 @@ baserCMSの基本機能を全て実装しているテーマです。
 各ファイルの役割について以下に示します。
 
 - /config/ --- 初期データ等
+- /src/BcFrontPlugin.php --- テーマのプラグインクラス
 - /src/css/ --- sass 用ファイル
-- /src/View/Helper/ --- テーマ内で利用する表示用関数
+- /src/js/ --- Javascript のソースファイル（webpack でビルドして /webroot/js/ に出力）
 - /webroot/css/ --- スタイルシート
 - /webroot/img/ --- 画像ファイル
 - /webroot/js/ --- Javascriptファイル
-- /webroot/files/ --- ブログのアイキャッチ等、管理画面でアップロードしたファイル
+- /webroot/files/ --- 初期データで使うブログのアイキャッチ等の画像（管理画面でアップロードしたファイルは、アプリの /webroot/files/ に保存されます）
 - /templates/layout/ --- 大枠となるテンプレート
 - /templates/element/ --- 各テンプレートより呼び出される部品となるテンプレート
 - /templates/email/ --- メールのテンプレート
@@ -32,7 +33,7 @@ baserCMSの基本機能を全て実装しているテーマです。
 - /templates/plugin/BcMail/Mail/ --- メールフォームのテンプレート
 - /templates/plugin/BcSearchIndex/SearchIndexes/ --- サイト内検索のテンプレート
 - /config.php --- テーマの説明を記載
-- /README.md --- このファイル
+- /README.md --- テーマの説明
 - /screenshot.png --- テーマのスクリーンショット
 
 また、各テンプレートのヘッダ部分には、簡単な説明と、
@@ -43,13 +44,15 @@ baserCMSの基本機能を全て実装しているテーマです。
 
 独自のスタイルシートは４つ存在します。各ファイルの役割を以下に示します。
 
-- config.css --- テーマ設定でメインカラーやサブカラーを設定する為に利用
+- config.css --- テーマ設定でメインカラーやサブカラーを設定する為の雛形（Sass ではなく、直接編集する静的なファイル）
 - editor.css --- 管理画面のWYSIWYGエディタ上で参照する為に利用
-- bge_style.css --- 「BurgerEditor」プラグインを利用する場合に管理画面の表示を最適化するために利用
+- bge_style.css --- 「BurgerEditor」のブロックの見た目を整えるために利用（フロントでも自動で読み込まれます）
 - style.css --- フロントで参照する為に利用
+
+このほか `webroot/css/` には、外部ライブラリのスタイルシート（`megamenu.css`、`colorbox/`、`jquery-ui/` など）も含まれています。
 
 
 ## CSSの作成
-CSS の作成は、Gulp でファイルを関し、sass を利用して作成します。
+CSS の作成は、Gulp でファイルを監視し、sass を利用して作成します。
 
 事前に[CSSの作成](./css) について を参考し、Gulp や sass の準備をします。

@@ -1,8 +1,8 @@
 # デバッグ方法
 
-デバッグとは、変数等の状態を知る事から始めると思いますが、baserCMSのデバッグは、基本的に [CakePHP](http://cakephp.jp) と同じ手法で行う事ができます。ここでは代表的なデバッグ方法を説明します。CakePHPのデバッグについては、下記ページをご覧ください。
+デバッグとは、変数等の状態を知る事から始めると思いますが、baserCMSのデバッグは、基本的に [CakePHP](https://cakephp.org) と同じ手法で行う事ができます。ここでは代表的なデバッグ方法を説明します。CakePHPのデバッグについては、下記ページをご覧ください。
 
-[デバッグ ー CakePHP Cookbook 4.x](https://book.cakephp.org/4/ja/development/debugging.html)
+[デバッグ ー CakePHP Cookbook 5.x](https://book.cakephp.org/5/ja/development/debugging.html)
 
 画面が真っ白になってしまう場合や予期せぬNOT FOUNDエラーが発生した場合は、内部的にエラーが発生している可能性があります。
 
@@ -31,7 +31,7 @@ export DEBUG="true"
 ## PHPの変数の内容をダンプする
 
 CakePHPの
-[debug()](https://book.cakephp.org/4/ja/development/debugging.html#id2)
+[debug()](https://book.cakephp.org/5/ja/development/debugging.html)
 関数を利用します。  
 debug 関数の場合、デバッグモードの場合のみ出力します。
 

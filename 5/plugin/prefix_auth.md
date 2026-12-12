@@ -23,6 +23,7 @@ baserCMSでは、URLにおける特定の領域（プレフィックス）に対
 - `password`: ユーザー識別用テーブルにおけるパスワード
 - `userModel`: ユーザー識別用のテーブル（プラグイン記法）
 - `sessionKey`: セッションを利用する場合のセッションキー
+- `requirePermission`: アクセスルールによる権限の確認を行うかどうか。`false` に設定すると、ユーザーグループと紐付けず、アクセスルールの確認を行わない（キーがない場合は true とみなす）
 - `permissionType`: アクセスルール設定
   - 1.ホワイトリスト: 全て拒否してアクセスルールで許可を設定
   - 2.ブラックリスト: 全て許可してアクセスルールで拒否を設定
@@ -36,7 +37,7 @@ return [
     'BcPrefixAuth' => [
         // マイページの設定例
         'Mypage' => [
-            'name' => __d('baser', 'マイページ'),
+            'name' => __d('baser_core', 'マイページ'),
             'type' => 'Session',
             'alias' => '/mypage',
             'loginRedirect' => [
@@ -65,7 +66,7 @@ return [
         ],
         // マイページのAPIの設定例
         'MypageApi' => [
-            'name' => __d('baser', 'マイページ'),
+            'name' => __d('baser_core', 'マイページ'),
             'type' => 'Jwt',
             'alias' => '/mypage-api',
             'username' => ['email', 'name'],
@@ -98,7 +99,7 @@ return [
 上記のマイページの例では、次のようにプレフィックス用のフォルダを配置し、そこにコントローラーを配置します。
 
 ```shell
-/plugins/PluginName/src/Controler/Mypage/UsersController.php
+/plugins/PluginName/src/Controller/Mypage/UsersController.php
 ```
 
 login メソッドにアクセスする場合は、次のようなURLでアクセスする事となります。
@@ -109,15 +110,15 @@ https://localhost/mypage/plugin-name/users/login
 
  
 ## REST API
-プレフィックス認証の設定において、`type` を `Jwt` に設定すると、RESTful なルーティングと拡張子 .json のルーティングを自動で行います。
+プレフィックス認証の設定において、`isRestApi` を `true` に設定すると、RESTful なルーティングと拡張子 .json のルーティングを自動で行います。
 
 ```shell
 https://localhost/mypage/plugin-name/users/login.json
 (GET) https://localhost/mypage/plugin-name/users.json → index アクションにルーティング
 (GET) https://localhost/mypage/plugin-name/users/1.json → view アクションにルーティング
-(POST) https://localhost/mypage/plugin-name/users/1.json → add アクションにルーティング
-(PUT) https://localhost/mypage/plugin-name/users/1.json → edit アクションにルーティング
-(DELETE) https://localhost/mypage/plugin-name/users/1.json → edit アクションにルーティング
+(POST) https://localhost/mypage/plugin-name/users.json → add アクションにルーティング
+(PUT/PATCH) https://localhost/mypage/plugin-name/users/1.json → edit アクションにルーティング
+(DELETE) https://localhost/mypage/plugin-name/users/1.json → delete アクションにルーティング
 ```
 
  

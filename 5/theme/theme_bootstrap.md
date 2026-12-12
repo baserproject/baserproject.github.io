@@ -15,3 +15,18 @@ Configure クラスによる設定の書き換えは次のように行います�
 ```php
 \Cake\Core\Configure::write('SettingKey', 'SettingValue');
 ```
+
+## 設定値は config/setting.php に書く
+
+テーマの `config/setting.php` も、プラグインと同じように自動で読み込まれます。
+アプリケーション設定の値や、[ショートコード](short_code) の登録は、`bootstrap.php` で `Configure::write()` を使うよりも、`config/setting.php` に配列を `return` する形で書くのが一般的です。
+
+```php
+<?php
+// /plugins/{テーマのフォルダ}/config/setting.php
+return [
+    'SettingKey' => 'SettingValue',
+];
+```
+
+詳しくは [プラグイン設定ファイル](../plugin/plugin_setting) をご覧ください。

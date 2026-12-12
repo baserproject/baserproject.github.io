@@ -10,8 +10,15 @@
 ```
 
 なお、テーマヘルパーは以下のように「Helper」を継承して作成し、クラス名のサフィックスに `Helper` とつける必要があります。
+namespace は `{テーマのフォルダ名}\View\Helper` とします。
 
 ```php
+<?php
+// /plugins/CorpTheme/src/View/Helper/SampleHelper.php
+namespace CorpTheme\View\Helper;
+
+use Cake\View\Helper;
+
 class SampleHelper extends Helper
 {
       public function display()
@@ -26,4 +33,10 @@ class SampleHelper extends Helper
 ```php
 <?php $this->Sample->display() ?>
 ```
+
+## 自動で読み込まれる条件
+
+- 読み込まれるのは、フロント画面で、現在適用しているテーマの `src/View/Helper/` にある `*Helper.php` だけです
+- 管理画面や、適用していないテーマのヘルパーは読み込まれません
+- namespace やクラス名が間違っているなどで読み込めなかったヘルパーは、エラーにならずに読み飛ばされます。`$this->Sample` が使えないときは、namespace・クラス名・ファイル名がそろっているか確かめてください
 

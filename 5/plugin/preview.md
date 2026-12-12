@@ -50,25 +50,33 @@ https://localhost/baser/admin/baser-core/preview/view?
 `PreviewController` は、ルーティングにより決定したコントローラーとアクションによって、サービスクラスのメソッドの実行を行います。  
 
 ### サービスクラスの準備
-次の命名規則に則ってサービスクラスのメソッドを準備します。
+`PreviewController` は、次の名前のインターフェイスをキーにして、サービスコンテナからサービスクラスを取り出し、`setupPreviewFor{ActionName}()` メソッドを呼び出します。
 
 ```shell
-# サービスクラスとアクション名
-{ControllerName}FrontService::setupPreviewFor{ActionName}()
-# 例）PagesController の view アクション場合
-PagesFrontService::setupPreviewForView()
+# インターフェイス名（名前空間を含む）とメソッド名
+{PluginName}\Service\Front\{ControllerName}FrontServiceInterface
+  → setupPreviewFor{ActionName}()
+# 例）BaserCore の PagesController の view アクション場合
+BaserCore\Service\Front\PagesFrontServiceInterface
+  → PagesFrontService::setupPreviewForView()
 ```
-なお、サービスクラスを利用する場合は、インターフェイスとサービスプロバイダーの定義が必要ですのでご注意ください。サービスクラスについて、詳しくは [サービスクラスの利用](./develop_plugin#サービスクラスの利用) をご覧ください。
+そのため、サービスクラスとインターフェイスは `src/Service/Front/` に配置し、サービスプロバイダーでインターフェイスをコンテナに登録しておく必要があります。登録されていない場合や、メソッドが定義されていない場合は何も呼び出されません。サービスクラスについて、詳しくは [サービスクラスの利用](./develop_plugin#サービスクラスの利用) をご覧ください。
 
 ### アクション内での処理
 このメソッドでは引数としてコントローラーを受け取るので、テンプレートの値のセットや、テンプレートの変更などを行うことができます。  
 また、`$controller->getRequest()` では、プレビュー対象のURLに基づいたリクエスト情報を受け取る事ができます。
 
 ```php
-// 例）
-class PagesFrontService
+// 例）/plugins/YourPlugin/src/Service/Front/PagesFrontService.php
+<?php
+namespace YourPlugin\Service\Front;
+
+use Cake\Controller\Controller;
+use YourPlugin\Service\PagesService;
+
+class PagesFrontService extends PagesService implements PagesFrontServiceInterface
 {
-    public function setupPreviewForView(Controller $controller)
+    public function setupPreviewForView(Controller $controller): void
     {
         $request = $controller->getRequest();
         $content = $request->getAttribute('currentContent');

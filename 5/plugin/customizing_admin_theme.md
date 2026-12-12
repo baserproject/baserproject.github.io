@@ -11,8 +11,10 @@ return [
     'BcApp' => [
         'customAdminTheme' => 'ThemeName'
     ]
-]
+];
 ```
+
+`customAdminTheme` には、有効化済みのプラグインのプラグイン名（アッパーキャメルケース。例：`YourPlugin`）を指定してください。有効化されていないプラグイン名を指定した場合は無視されます。テンプレートは `/plugins/YourPlugin/templates/` のほか、ダッシュ区切りのフォルダ名（`/plugins/your-plugin/templates/`）でも探します。
 
 ## 管理システムテーマの作成と有効化
 管理システム用のテーマは、プラグインとして作成し、**プラグイン管理より有効化** する必要があります。

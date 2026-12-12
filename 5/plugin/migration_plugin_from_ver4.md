@@ -13,7 +13,7 @@ OSの機能やツールを使って既存のプラグインをZIP化します。
 ## 新しい環境を準備する
 既存のサイトをそのままbaserCMS５系にアップグレードすることはできません。新しい環境にbaserCMS５をインストールしておく必要があります。
 
-- [インストールガイド](./introduce/index)
+- [インストールガイド](../introduce/index)
 
 ## BcAddonMigratorプラグインをインストール
 [GitHub](https://github.com/baserproject/BcAddonMigrator){:target="_blank"} 、または、[baserマーケット](https://market.basercms.net/products/detail.php?product_id=158){:target="_blank"} 、もしくは、[composer](https://packagist.org/packages/baserproject/bc-addon-migrator){:target="_blank"} より、BcAddonMigratorプラグインを取得し、新しい環境の `/plugins/` フォルダに配置します。
@@ -53,22 +53,31 @@ baserCMS5.1系より、`/src/Plugin.php` の名称が `{YourPluginName}Plugin.ph
 インストール用のスキーマは、マイグレーションの仕組みへと変更となりました。
 スキーマファイルをマイグレーションファイルへと変換する必要があります。自動変換の仕組みはありませんので次のページを参考に手動で変換してください。
 
-- [CakePHP Migrations](https://book.cakephp.org/migrations/3/ja/index.html){:target="_blank"}
+- [CakePHP Migrations](https://book.cakephp.org/migrations/4/ja/index.html){:target="_blank"}
 
 プラグイン配下の `/config/Migrations/` に、変換したマイグレーションファイルを配置しておくと、プラグインのインストール時に自動でマイグレーションが実行されます。
 
 ## 初期化処理の移行
-プラグインのインストール時に実行されていた `/config/init.php` は廃止になりました。`/src/Plugin.php` の install メソッドへ移行します。
+プラグインのインストール時に実行されていた `/config/init.php` は廃止になりました。`/src/{YourPluginName}Plugin.php` の install メソッドへ移行します。
 
 ```php
-class Plugin extends \BaserCore\BcPlugin
+// /plugins/{YourPluginName}/src/{YourPluginName}Plugin.php
+<?php
+namespace {YourPluginName};
+
+use BaserCore\BcPlugin;
+
+class {YourPluginName}Plugin extends BcPlugin
 {
-    public function install($options = [])
+    public function install($options = []): bool
     {
         // 初期化処理を記述
+        return parent::install($options);
     }
 }
 ```
+
+`parent::install()` を呼び出さないと、マイグレーションの実行やプラグインの登録が行われませんので注意してください。
 
 ## 設定ファイルの移行
 `/config/setting.php` は、`$config` の定義でなく 配列をリターンするように変更となりました。
@@ -119,16 +128,14 @@ find文で利用するモデル名は、単数形から複数形へと変更と�
 $users = $this->User->find('all', [
     'conditions' => ['User.id' => 1]
 ]);
-// 変更後（元の記述方式も使える）
-$users = $this->Users->find('all', [
-    'conditions' => ['Users.id' => 1]
-]);
+// 変更後（名前付き引数で条件を渡す方式。オプションを配列で渡す元の記述方式は CakePHP5 では非推奨）
+$users = $this->Users->find('all', conditions: ['Users.id' => 1]);
 // 変更後（新しい記述方式）
 $users = $this->Users->find()
     ->where(['Users.id' => 1]);
 ```
 
-- [CakePHP クエリビルダー](https://book.cakephp.org/4/ja/orm/query-builder.html){:target="_blank"}
+- [CakePHP クエリビルダー](https://book.cakephp.org/5/ja/orm/query-builder.html){:target="_blank"}
 
 ## 問題が発生した場合
 自分で解決できない場合は、[ユーザーズフォーラム](https://forum.basercms.net/) に相談するか、[GitHubのIssue](https://github.com/baserproject/BcAddonMigrator/issues) を作成してください。

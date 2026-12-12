@@ -42,7 +42,7 @@ baserCMSでは、CKEditorを拡張し、コンテンツの下書きを草稿と�
 
 ```javascript
 // field_name が content の場合
-if (typeof $.bcCkeditor.editor['editor_content_tmp'] !== undefined) {
+if (typeof $.bcCkeditor.editor['editor_content_tmp'] !== 'undefined') {
     $.bcCkeditor.editor['editor_content_tmp'].execCommand('synchronize');
 }
 ```

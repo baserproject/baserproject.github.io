@@ -41,7 +41,7 @@ permissions に保存する URLについては、ワイルドカードが利用�
 アクセスルールファイルの作成例は次をご覧ください。
 
 ```php
-// /plugins/YourPlugin/config/setting.php
+// /plugins/YourPlugin/config/permission.php
 return [
     'permission' => [
         // アクセスルールグループ識別名
@@ -86,7 +86,7 @@ return [
                 'Delete' => [
                     'title' => '削除',
                     'method' => 'POST',
-                    'url' => '/baser/admin/baser-core/users/edit/*',
+                    'url' => '/baser/admin/baser-core/users/delete/*',
                     'auth' => false
                 ]
             ]

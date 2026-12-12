@@ -56,13 +56,11 @@ composer install
 cp config/.env.example config/.env
 ```
 
-### 環境がSSLでない場合の注意事項
-管理画面にアクセスする際、デフォルト状態では、SSL通信が前提となっており、http でアクセスするとエラーとなってしまいます。  
-SSL通信でない場合は、`/config/.env` を編集します。
+### サイトのURLの設定
+インストール後は、`/config/.env` の `SITE_URL` にサイトのURLを設定します。http で利用する場合は `http://` から始まるURLを設定してください。以前の `ADMIN_SSL`・`SSL_URL` は 5.1.0 で廃止されました。詳しくは [環境設定](../introduce/env_setting) をご覧ください。
 
 ```shell
-# 次の設定値を false に設定
-export ADMIN_SSL="true"
+export SITE_URL="https://localhost/"
 ```
 
 ## ユニットテスト関連
@@ -98,6 +96,12 @@ baserCMSのバージョンを指定して require する事ができます。
 bin/cake composer [baserCMSのバージョン番号]
 ```
 
+| オプション   | 内容                                                  |
+|---------|-----------------------------------------------------|
+| --php   | PHPのパス。指定しない場合は「php」                               |
+| --dir   | 実行対象ディレクトリ                                          |
+| --force | 指定したバージョンを設定せず、composer.json の内容で update する          |
+
 ### アップデーター実行
 
 現在のbaserCMSのソースコードのバージョンに合わせて、マイグレーションの実行と、アップデートスクリプトが存在する場合にはスクリプトの実行を行います。  
@@ -105,6 +109,18 @@ bin/cake composer [baserCMSのバージョン番号]
 ```shell
 bin/cake update
 ```
+
+| オプション        | 内容                               |
+|--------------|----------------------------------|
+| --connection | データベース接続名。指定しない場合は「default」 |
+
+## その他のコマンド
+
+| コマンド | 内容 |
+|------|----|
+| `bin/cake create jwt` | Web API の JWT 認証で利用する鍵ファイル（`/config/jwt.key`・`/config/jwt.pem`）を作成します。 |
+| `bin/cake bc_utility restore_db <path> [--encoding UTF-8]` | バックアップZIPからデータベースを復元します。`--encoding` はバックアップの文字コード（指定しない場合は「UTF-8」）です。 |
+| `bin/cake search_index reconstruct [--parent-content-id <コンテンツID>]` | 検索インデックスを再構築します。`--parent-content-id` を指定すると、そのコンテンツ配下に限定します。 |
 
 ## リリース関連
 baserCMS本体のリリース時に利用するコマンドです。

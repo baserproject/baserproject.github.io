@@ -2,7 +2,7 @@
 
 CakePHPでは、イベントという処理をフックする仕組みを提供していますが、baserCMSでは、プラグインにてそのイベントを簡単に実装できるように機能を拡張しています。
 
-ここでは、baserCMSのイベントの仕組みを説明します。CakePHP本来のイベントの仕組みについては、[イベントシステム](https://book.cakephp.org/4/ja/core-libraries/events.html){:target="_blank"} をご覧ください。
+ここでは、baserCMSのイベントの仕組みを説明します。CakePHP本来のイベントの仕組みについては、[イベントシステム](https://book.cakephp.org/5/ja/core-libraries/events.html){:target="_blank"} をご覧ください。
 
 
 
@@ -47,11 +47,17 @@ class PagesTable {
 - モデル：BcModelEventListener
 - ビュー：BcViewEventListener
 - ヘルパー：BcHelperEventListener
+- メーラー：BcMailerEventListener
 
 なお、イベントリスナークラスは、`src/Event` ディレクトリーに配置します。
 
 ```php
 // 例 /plugins/YourPlugin/src/Event/YourPluginControllerEventListener.php
+<?php
+namespace YourPlugin\Event;
+
+use BaserCore\Event\BcControllerEventListener;
+
 class YourPluginControllerEventListener extends BcControllerEventListener
 {
 
@@ -71,9 +77,45 @@ class YourPluginControllerEventListener extends BcControllerEventListener
 イベントキーよりドット（.）を除いてロウワーキャメルケースにしたメソッド名で定義します。  
 これによりイベントのキーをコールバック処理が紐付けられ、イベント発火時に呼び出すことができます。
 ```php
+<?php
+namespace YourPlugin\Event;
+
+use BaserCore\Event\BcControllerEventListener;
+use Cake\Event\Event;
+
 class YourPluginControllerEventListener extends BcControllerEventListener
 {
     public $events = ['BaserCore.Users.beforeRender'];
+    public function baserCoreUsersBeforeRender(Event $event)
+    {
+        // コールバック処理を記述
+    }
+}
+```
+
+`$events` に登録したイベントに対応するメソッドが定義されていない場合は、例外（`BcException`）が発生します。
+
+### プラグイン名・クラス名を付けないイベント
+`beforeRender` のように、プラグイン名とクラス名を付けずにイベントキーを登録すると、そのレイヤーの全体のイベントとして登録されます。この場合のメソッド名は、イベントキーと同じになります。
+```php
+class YourPluginViewEventListener extends BcViewEventListener
+{
+    public $events = ['beforeRender'];
+    public function beforeRender(Event $event)
+    {
+        // コールバック処理を記述
+    }
+}
+```
+
+### 優先順位の指定
+イベントキーをキー、オプションを値とした配列で登録すると、`priority` で優先順位を指定できます。数値が小さいほど先に実行されます。指定しない場合は、プラグインの優先順位が使われます。
+```php
+class YourPluginControllerEventListener extends BcControllerEventListener
+{
+    public $events = [
+        'BaserCore.Users.beforeRender' => ['priority' => 50]
+    ];
     public function baserCoreUsersBeforeRender(Event $event)
     {
         // コールバック処理を記述

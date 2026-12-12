@@ -25,7 +25,7 @@ return [
                     'type' => 'contents',
                     'url' => ['prefix' => 'Admin', 'plugin' => 'BaserCore', 'controller' => 'contents', 'action' => 'index']
                 ],
-                'Menu1' => [
+                'Menu2' => [
                     'title' => 'Menu2 Title',
                     'type' => 'contents',
                     'menus' => [
@@ -42,7 +42,7 @@ return [
             ]    
         ]
     ]
-]
+];
 ```
 
 - **title:** メニューのタイトルを指定します。
@@ -50,6 +50,8 @@ return [
 - **url:** メニューのURLを配列形式で指定します。
 - **disable:** メニューを非表示にするかどうか。既に設定されたメニューを非表示にする場合に利用しますがそうでない場合は定義不要です。（初期値：false）
 - **menus:** サブメニューが存在する場合は、`menus` の中に入れ子で定義します。その際、`type` の指定は不要です。つまり、`title` と `url` だけで構いません。
+- **icon:** メニューのアイコンのクラス名を指定します。省略した場合は `bca-icon--file` になります。
+- **currentRegex:** サブメニューで、現在のURLがこの正規表現に一致する場合に、そのメニューを選択中として表示します。`url` と完全に一致しない画面（編集画面など）でも選択中にしたい場合に利用します。
 
 
 
@@ -73,7 +75,7 @@ return [
             ]    
         ]
     ]
-]
+];
 ```
 
 
@@ -92,7 +94,7 @@ return [
             ]   
         ]       
     ]
-]
+];
 // Configure で設定する場合
 Configure::write('BcApp.adminNavigation.Systems.Plugin.disable', true);
 Configure::write('BcApp.adminNavigation.Systems.Users.disable', true);
@@ -101,5 +103,5 @@ Configure::write('BcApp.adminNavigation.Systems.Users.disable', true);
  
 ## メニューのレンダリング
 
-`BaserCore\View\Helper\BcContentsHelper::setup()` でデータ変換を行い、その後、JSON化し、vue.js でレンダリングを行う仕様となっています。
+`BaserCore\View\Helper\BcAdminHelper` の `getAdminMenuGroups()`・`convertAdminMenuGroups()` でデータ変換を行い、その後、JSON化し、vue.js でレンダリングを行う仕様となっています。
 

@@ -17,5 +17,5 @@ CSSの作成では、Sassを利用しています。
 - [CSSの作成](./css)
 
 ## Javascriptの作成
-Javascriptの作成では、Webパックを利用しています。
+Javascriptの作成では、webpack を利用しています。
 - [Javascriptの作成](./javascript)

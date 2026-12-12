@@ -8,7 +8,7 @@
 CakePHPのプラグインと同様の方法で作ることができます。  
 ただし、baserCMSの管理機能に認識させる前提で開発する場合は、オートローダーの再作成は不要です。baserCMSの管理機能側でオートローダーの設定を自動で行うためです。
 
-- [CakePHP Cookbook 独自プラグインの作成](https://book.cakephp.org/4/ja/plugins.html#plugin-create-your-own)
+- [CakePHP Cookbook 独自プラグインの作成](https://book.cakephp.org/5/ja/plugins.html#plugin-create-your-own)
 
 まずは `bake` コマンドを叩くことから始めましょう。
 
@@ -16,13 +16,19 @@ CakePHPのプラグインと同様の方法で作ることができます。
 bin/cake bake plugin {YourPlugin}
 ```
 
-また、baserCMSのプラグインに特化したプラグインを作成するには、[BcBake](https://github.com/baserproject/BcBake){:target="_blank"} を利用すると非常に便利です。
+`bake plugin` で作成したプラグインは、CakePHP の `BasePlugin` を継承しています。baserCMS のプラグインとして認識させるには、このあとの「[プラグインを baserCMS に認識させる](#プラグインを-basercms-に認識させる)」の手順で、`config.php` の作成と `BcPlugin` への書き換えを行ってください。
+
+なお、`bake plugin` は、ルートの `composer.json` の `autoload` と `config/plugins.php` にもプラグインを追記します。baserCMS ではインストール済みのプラグインを自動で読み込むため、`config/plugins.php` に追記された行は削除してください（残っていると、インストール前やアンインストール後もプラグインが読み込まれます）。
+
+また、baserCMSのプラグインに特化したプラグインを作成するには、[BcBake](https://github.com/baserproject/BcBake){:target="_blank"} を利用すると非常に便利です。ただし、BcBake は baserCMS に標準では含まれていないため、利用する場合は別途導入が必要です。
 
 ```shell
 bin/cake bake bc_plugin {YourPlugin}
 ```
 
 プラグインは、`/plugins` フォルダに配置します。
+
+最小構成のプラグインの例として、baserCMS には `/plugins/BcPluginSample/` が同梱されていますので参考にしてください。
 
 ## プラグインを baserCMS に認識させる
 独自のプラグインを baserCMS の管理機能に認識させる為には、いくつかのファイルの調整が必要です。
@@ -44,10 +50,16 @@ return [
     // URL: プラグイン管理に表示
     'url' => 'https://basercms.net',
     // インストールメッセージ: インストール時に表示
-    'installMessage' => ''
+    'installMessage' => '',
+    // 管理画面へのリンク: プラグイン管理の一覧に、管理画面へのリンクを表示（省略可）
+    'adminLink' => [
+        'plugin' => '{YourPlugin}',
+        'controller' => 'Your',
+        'action' => 'index'
+    ],
 ];
 ```
-ちなみに `type` の種類は次の通りとなります。
+ちなみに `type` の種類は次の通りとなります。`type` は配列のほか、`'Plugin'` や `'Plugin,Theme'` のような文字列（複数の場合はカンマ区切り）でも指定できます。
 - Plugin: プラグイン
 - CorePlugin: コアプラグイン
 - Theme: フロントページ用テーマ
@@ -58,7 +70,11 @@ return [
 
 ```php
 // /plugins/{YourPlugin}/src/{YourPlugin}Plugin.php
+<?php
+namespace {YourPlugin};
+
 use BaserCore\BcPlugin;
+
 class {YourPlugin}Plugin extends BcPlugin
 {
 }
@@ -83,7 +99,7 @@ CakePHPでのプラグイン有効化手順である、オートローダーの�
 インストールが完了すると、プラグインを自動的に読み込みます。
 
 ## baserCMS４からの変更点
-CakePHP４に対応することにより、アーキテクチャーも大幅に変更となり、テーマやプラグインの作り方も変更となっています。詳細についてはこちらをご覧ください。
+CakePHP５に対応することにより、アーキテクチャーも大幅に変更となり、テーマやプラグインの作り方も変更となっています。詳細についてはこちらをご覧ください。
 
 - [baserCMS４からの変更点](../core/difference_from_basercms4)
 
@@ -97,8 +113,13 @@ baserCMS を利用して開発すると、簡単にログイン認証付きの�
 また、 `BcAdminAppController` を継承します。
 
 ```php
-// /plugins/{YourPlugin}/Controller/Admin/YourController.php
-class YourController extends \BaserCore\Controller\Admin\BcAdminAppController
+// /plugins/{YourPlugin}/src/Controller/Admin/YourController.php
+<?php
+namespace {YourPlugin}\Controller\Admin;
+
+use BaserCore\Controller\Admin\BcAdminAppController;
+
+class YourController extends BcAdminAppController
 {
     public function index()
     {
@@ -113,6 +134,7 @@ class YourController extends \BaserCore\Controller\Admin\BcAdminAppController
 メソッド内にて親メソッドを呼び出すことが前提になりますが、呼び出した後に `$event->getResult()` を確認し、値がある場合はそのまま処理を終えるようにしてください。これは、親メソッド内にて、アクセス制限の判定を行っていて、アクセス不可と判定された場合に、リダイレクトなどの `Response` が `$event->setResult()` で設定されるためです。確認せずに処理を続けると、アクセス不可の場合にも独自の処理が実行されてしまいます。
 
 ```php
+// use Cake\Event\EventInterface; を記述しておきます
 public function beforeFilter(EventInterface $event)
 {
     parent::beforeFilter($event);
@@ -228,8 +250,13 @@ bin/cake bake seed --data {TableName} -p {YourPlugin}
 プラグインのインストール時に、マイグレーションファイルの読み込み以外に何らかの処理を行いたい場合は、Plugin クラスに記述することができます。
 
 ```php
-// /plugins/{YourPlugin}/src/Plugin.php
-class Plugin extends \BaserCore\BcPlugin
+// /plugins/{YourPlugin}/src/{YourPlugin}Plugin.php
+<?php
+namespace {YourPlugin};
+
+use BaserCore\BcPlugin;
+
+class {YourPlugin}Plugin extends BcPlugin
 {
     public function install($options = []) : bool
     {
@@ -245,8 +272,13 @@ class Plugin extends \BaserCore\BcPlugin
 プラグインの削除時に、マイグレーションファイルの読み込み以外に何らかの処理を行いたい場合は、Plugin クラスに記述することができます。
 
 ```php
-// /plugins/{YourPlugin}/src/Plugin.php
-class Plugin extends \BaserCore\BcPlugin
+// /plugins/{YourPlugin}/src/{YourPlugin}Plugin.php
+<?php
+namespace {YourPlugin};
+
+use BaserCore\BcPlugin;
+
+class {YourPlugin}Plugin extends BcPlugin
 {
     public function uninstall($options = []) : bool
     {
@@ -291,6 +323,8 @@ return [
 // /plugins/{YourPlugin}/config/update/5.0.0/updater.php
 <?php
 // 例）
+use Cake\ORM\TableRegistry;
+
 $users = TableRegistry::getTableLocator()->get('BaserCore.Users');
 $user = $users->find()->where(['id' => 1])->first();
 $user->name = 'hoge';
@@ -301,7 +335,7 @@ $users->save($user);
 マイグレーションファイルを設置しておけば自動でマイグレーションを実行します。  
 マイグレーションファイル作成方法については次をご覧ください。
 
-- [CakePHP Migrations](https://book.cakephp.org/migrations/3/ja/index.html#)
+- [CakePHP Migrations](https://book.cakephp.org/migrations/4/ja/index.html)
 
 その際においても、`BcMigration` の継承を忘れないようにしてください。
 
@@ -319,7 +353,10 @@ baserCMS本体のコードは全てサービスレイヤーを利用する前提
 
 ```php
 // /plugins/{YourPlugin}/src/Service/PagesService.php
-class PagesService
+<?php
+namespace {YourPlugin}\Service;
+
+class PagesService implements PagesServiceInterface
 {
 }
 ```
@@ -327,19 +364,29 @@ class PagesService
 また、サービスクラスを利用する場合は、インターフェイスの定義も必要となります。
 ```php
 // /plugins/{YourPlugin}/src/Service/PagesServiceInterface.php
+<?php
+namespace {YourPlugin}\Service;
+
 interface PagesServiceInterface
 {
 }
 ```
 
 ### サービスプロバイダ
-サービスを読み込むためのサービスプロバイダは、 `{YourPluginName}ServiceProvider` の名称を推奨しています。
+サービスを読み込むためのサービスプロバイダは、 `{YourPlugin}ServiceProvider` の名称を推奨しています。
 
 ```php
-// /plugins/{YourPlugin}/src/Service/{YourPluginName}ServiceProvider.php
-class YourPluginNameServiceProvider extends ServiceProvider
+// /plugins/{YourPlugin}/src/ServiceProvider/{YourPlugin}ServiceProvider.php
+<?php
+namespace {YourPlugin}\ServiceProvider;
+
+use Cake\Core\ServiceProvider;
+use {YourPlugin}\Service\PagesService;
+use {YourPlugin}\Service\PagesServiceInterface;
+
+class {YourPlugin}ServiceProvider extends ServiceProvider
 {
-    protected $provides = [
+    protected array $provides = [
         PagesServiceInterface::class
     ];
     
@@ -351,13 +398,21 @@ class YourPluginNameServiceProvider extends ServiceProvider
 ```
 
 ### サービスプロバイダの追加
-サービスプロバイダを準備したら、`Plugin` クラスにて忘れないようにコンテナに追加しておきます。
+サービスプロバイダを準備したら、`{YourPlugin}Plugin` クラスにて忘れないようにコンテナに追加しておきます。
 ```php
-class Plugin extends BcPlugin
+// /plugins/{YourPlugin}/src/{YourPlugin}Plugin.php
+<?php
+namespace {YourPlugin};
+
+use BaserCore\BcPlugin;
+use Cake\Core\ContainerInterface;
+use {YourPlugin}\ServiceProvider\{YourPlugin}ServiceProvider;
+
+class {YourPlugin}Plugin extends BcPlugin
 {
     public function services(ContainerInterface $container): void
     {
-        $container->addServiceProvider(new YourPluginNameServiceProvider());
+        $container->addServiceProvider(new {YourPlugin}ServiceProvider());
     }
 }
 ```
@@ -382,7 +437,7 @@ class PagesController extends AppController
 
 サービスクラスの利用方法、及びサービスプロバイダー定義方法の詳細は次のページをご覧ください。
 
-- [CakePHP Cookbook: 依存性の注入(DI)](https://book.cakephp.org/4/ja/development/dependency-injection.html){:target="_blank"}
+- [CakePHP Cookbook: 依存性の注入(DI)](https://book.cakephp.org/5/ja/development/dependency-injection.html){:target="_blank"}
 
 ## プラグインでのユニットテスト
 
