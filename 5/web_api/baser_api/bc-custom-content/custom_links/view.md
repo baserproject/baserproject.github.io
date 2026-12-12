@@ -5,12 +5,12 @@
 ## 実行に必要な権限
 
 ```
-すべてのユーザー：公開された情報のみ
+認証不要（公開されているデータのみ）
 ```
 
 ## リクエスト
 ```
-GET baser/api/bc-custom-content/custom_links/{customLinkId}.json
+GET /baser/api/bc-custom-content/custom_links/{customLinkId}.json
 ```
 
 ### パスパラメーター

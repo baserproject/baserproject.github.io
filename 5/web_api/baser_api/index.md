@@ -83,3 +83,6 @@ baser API は認証は不要です。
 - [カスタムエントリーの一覧取得](bc-custom-content/custom_entries/index)
 - [カスタムエントリー情報の表示](bc-custom-content/custom_entries/view)
 
+### コンテンツリンク
+- [コンテンツリンク情報の取得](bc-content-link/content_links/view)
+

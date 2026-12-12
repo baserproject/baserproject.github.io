@@ -4,7 +4,7 @@
 
 ### 実行可能な権限
 ```
-すべてのユーザー：公開された情報のみ
+認証不要（公開されているデータのみ）
 ```
  
 ### URL
@@ -16,16 +16,16 @@ GET /baser/api/bc-blog/blog_posts.json
 
 | パラメーター名 | 型 | 内容 |
 | --- | --- | --- |
-| status | 文字列 | publish：公開状態の記事のみ<br>all：全て |
-| limit | 数値 | 取得件数 |
-| order | 文字列 | ソートに使用する属性名 （初期値：posted）|
-| direction | 文字列 | ソートの方向 asc or desc（初期値：desc）|
-| id | 数値 | ブログ記事ID |
-| no | 数値 | ブログ記事NO |
+| limit | 数値 | 取得件数（別名：num） |
+| page | 数値 | ページ数 |
+| order | 文字列 | ソートに使用する属性名 （初期値：posted、別名：sort）|
+| direction | 文字列 | ソートの方向 asc、desc、random（初期値：desc）|
+| id | 数値 | ブログ記事ID（別名：postId） |
+| no | 数値 | ブログ記事NO（ブログごとの記事番号のため、blog_content_id か contentUrl と一緒に指定してください） |
 | title | 文字列 | タイトル（あいまい検索） |
 | user_id | 数値 | 作成者のユーザーID |
 | blog_content_id | 数値 | ブログコンテンツID |
-| site_id | 数値 | サイトID |
+| site_id | 数値 | サイトID（別名：siteId） |
 | contentUrl | 文字列 | URL |
 | blog_tag_id | 数値 | ブログタグID |
 | blog_category_id | 数値 | ブログカテゴリID |
@@ -35,7 +35,8 @@ GET /baser/api/bc-blog/blog_posts.json
 | month | 文字列 | 作成月 |
 | day | 文字列 | 作成日にち |
 | keyword | 文字列 | タイトル、概要、詳細より検索をするための文字列を指定（あいまい検索） |
-| author | 文字列 | 作成者のログインアカウント名 |
+
+> 公開されていないデータを取得するためのパラメーター（status など）は、公開 API では指定できません。指定すると 403 エラーになります。管理 API をご利用ください。
 
 ### レスポンス例
 #### レスポンスボディ

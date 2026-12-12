@@ -37,6 +37,7 @@ baser Admin API では、JWT 認証が必要となります。
 - [コンテンツフォルダーのリストの取得](baser-core/contents/get_content_folder_list)
 - [コンテンツの移動](baser-core/contents/move)
 - [コンテンツのリネーム](baser-core/contents/rename)
+- [エイリアスの追加](baser-core/contents/add_alias)
 - [ゴミ箱のコンテンツ一覧の取得](baser-core/contents/index_trash)
 - [ゴミ箱のコンテンツ情報の取得](baser-core/contents/view_trash)
 - [ゴミ箱のコンテンツを戻す](baser-core/contents/trash_return)
@@ -165,6 +166,7 @@ baser Admin API では、JWT 認証が必要となります。
 - [ブログカテゴリの編集](bc-blog/blog_categories/edit)
 - [ブログカテゴリの削除](bc-blog/blog_categories/delete)
 - [ブログカテゴリの一括処理](bc-blog/blog_categories/batch)
+- [ブログカテゴリの移動](bc-blog/blog_categories/move)
 
 ### ブログタグ
 - [ブログタグの一覧の取得](bc-blog/blog_tags/index)
@@ -202,6 +204,7 @@ baser Admin API では、JWT 認証が必要となります。
 - [メールフィールドの削除](bc-mail/mail_fields/delete)
 - [メールフィールドのコピー](bc-mail/mail_fields/copy)
 - [メールフィールドの一括処理](bc-mail/mail_fields/batch)
+- [メールフィールドの並べ替え](bc-mail/mail_fields/update_sort)
 
 ### メールメッセージ
 - [メールメッセージの一覧取得](bc-mail/mail_messages/index)
@@ -219,6 +222,7 @@ baser Admin API では、JWT 認証が必要となります。
 - [アップロードファイルの新規追加](bc-uploader/uploader_files/upload)
 - [アップロードファイルの編集](bc-uploader/uploader_files/edit)
 - [アップロードファイルの削除](bc-uploader/uploader_files/delete)
+- [アップロードファイルの画像の存在確認](bc-uploader/uploader_files/exists_images)
 
 ### アップロードファイルカテゴリ管理
 - [アップロードカテゴリの一覧取得](bc-uploader/uploader_categories/index)
@@ -322,6 +326,8 @@ baser Admin API では、JWT 認証が必要となります。
 #### 関連フィールド
 - [関連フィールドの一覧取得](bc-custom-content/custom_links/index)
 - [関連フィールド情報の表示](bc-custom-content/custom_links/view)
+- [関連フィールドのリスト取得](bc-custom-content/custom_links/list)
+- [関連フィールドの親フィールド候補の取得](bc-custom-content/custom_links/get_parent_list)
 - [関連フィールドの新規追加](bc-custom-content/custom_links/add)
 - [関連フィールドの編集](bc-custom-content/custom_links/edit)
 - [関連フィールドの削除](bc-custom-content/custom_links/delete)

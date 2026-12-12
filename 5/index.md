@@ -80,6 +80,7 @@ baserCMSで利用できるプラグインは、baserマーケットからダウ�
 WebAPIを利用してフロントエンドアプリケーションを作成したい方は次のドキュメントをご覧ください。  
 - [Web API](web_api/index)
 - [baser API](web_api/baser_api/index)
+- [baser Admin API](web_api/baser_admin_api/index)
 - [独自のWeb API を開発](web_api/develop_api)
 
 ## 参加・貢献

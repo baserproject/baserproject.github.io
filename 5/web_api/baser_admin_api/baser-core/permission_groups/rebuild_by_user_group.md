@@ -4,12 +4,12 @@
 
 ### 実行可能な権限
 ```
-システム管理者以上
+システム管理グループ（ほかのユーザーグループは初期アクセスルールで不可）
 ```
 
 ### リクエスト
 ```
-POST baser/api/admin/baser-core/permission_groups/rebuild_by_user_group/{userGroupId}.json
+POST /baser/api/admin/baser-core/permission_groups/rebuild_by_user_group/{userGroupId}.json
 ``` 
 
 ### パスパラメーター

@@ -4,7 +4,7 @@
 
 ### 実行可能な権限
 ```
-システム管理者以上
+システム管理グループ、管理 API を許可したユーザーグループ（初期アクセスルールで許可）
 ```
 
 ### リクエスト
@@ -22,6 +22,7 @@ PATCH /baser/api/admin/bc-blog/blog_posts/{blogPostId}.json
 
 | パラメーター名   | 型   | 必須  | 内容                |
 |-----------|-----|-----|-------------------|
+| blog_content_id   | 数値 | ●   | ブログコンテンツID（指定しないと 500 エラーになります）  |
 | title   | 文字列 |  ●   | タイトル  |
 | no   | 数値 |     | No  |
 | name   | 文字列 |     | スラッグ  |
@@ -32,10 +33,10 @@ PATCH /baser/api/admin/bc-blog/blog_posts/{blogPostId}.json
 | status   | 真偽値 |     | 公開状態  |
 | posted   | 文字列 |     | 作成日  |
 | content_draft   | 文字列 |     | 概要草稿  |
-| detail_draft   | 文字列 |     | ブログコ本文草稿ンテンツID  |
+| detail_draft   | 文字列 |     | 本文草稿  |
 | publish_begin   | 文字列 |     | 公開開始日  |
 | publish_end   | 文字列 |     | 公開終了日  |
-| exclude_search   | 検索除外設定 |     | 検索除外設定  |
+| exclude_search   | 真偽値 |     | 検索除外設定  |
 | eye_catch   | 文字列 |     | アイキャッチ画像  |
 
 ### レスポンス例

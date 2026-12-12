@@ -4,17 +4,15 @@
 
 ### 実行可能な権限
 ```
-すべてのユーザー：公開された情報のみ
-ログインユーザー以上：全て
+システム管理グループ、管理 API を許可したユーザーグループ（初期アクセスルールで許可）
 ```
  
 ### リクエスト
 ```
-認証なし場合、
-GET /baser/api/baser-core/contents.json
-認証した場合、
 GET /baser/api/admin/baser-core/contents.json
-``` 
+```
+
+認証なしで公開されているデータだけを取得する場合は、公開 API の[コンテンツ一覧の取得](/5/web_api/baser_api/baser-core/contents/index)をご利用ください。
 
 ### クエリパラメーター
 
@@ -29,10 +27,12 @@ GET /baser/api/admin/baser-core/contents.json
 | parent_id | 数値  | 親のコンテンツID                            |
 | author_id | 数値  | 作成者のユーザーID                           |
 | site_id   | 数値  | サイトID                                |
-| title     | 数値  | コンテンツのタイトル（ワイルドカード）                  |
-| name      | 数値  | URL上のファイル名、もしくは、タイトル（ワイルドカード）        |
-| status    | 文字列 | publish：有効なコンテンツのみ<br>all：全て         |
+| title     | 文字列 | コンテンツのタイトル（ワイルドカード）                  |
+| name      | 文字列 | URL上のファイル名、もしくは、タイトル（ワイルドカード）        |
+| status    | 文字列 | publish：有効なコンテンツのみ<br>unpublish：有効でないコンテンツのみ<br>all：全て         |
 | folder_id | 数値  | 指定したコンテンツID配下のコンテンツを全て取得|
+| withTrash | 真偽値 | 1 を指定すると、ゴミ箱のコンテンツも含めて取得します（list_type=index の場合のみ）|
+| contain   | 文字列 | 関連データを含める場合に指定します。<br>例）Sites<br>指定しない場合、関連データは含まれません。 |
 
 ### レスポンス例
 #### レスポンスボディ

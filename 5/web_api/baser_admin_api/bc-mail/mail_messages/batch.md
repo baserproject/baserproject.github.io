@@ -4,7 +4,7 @@
 
 ### 実行可能な権限
 ```
-システム管理者以上
+システム管理グループ、管理 API を許可したユーザーグループ（初期アクセスルールで許可）
 ```
 
 ### リクエスト
@@ -23,7 +23,7 @@ POST /baser/api/admin/bc-mail/mail_messages/batch/{mailContentId}.json
 
 | パラメーター名       | 型     | 必須    | 内容         |
 |---------------|-------|-------|------------|
-| batch_targets | 配列   | ●     | メールフィールドID |
+| batch_targets | 配列   | ●     | メールメッセージIDの配列 |
 | batch         | 文字列 | ●     | 削除: delete |
 
 

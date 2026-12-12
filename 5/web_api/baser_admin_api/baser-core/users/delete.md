@@ -4,7 +4,8 @@
 
 ### 実行可能な権限
 ```
-システム管理者（システム管理者の削除はユーパーユーザーのみ）
+システム管理グループ（ほかのユーザーグループは初期アクセスルールで不可）
+（システム管理グループのユーザーの削除はスーパーユーザーのみ。自分自身とスーパーユーザーは削除できません）
 ```
  
 ### リクエスト
@@ -37,7 +38,7 @@ DELETE /baser/api/admin/baser-core/users/{userId}.json
                 "id": 1,
                 "name": "admins",
                 "title": "システム管理",
-                "auth_prefix": "Admin,Api",
+                "auth_prefix": "Admin,Api/Admin",
                 "auth_prefix_settings": "",
                 "use_move_contents": true,
                 "modified": null,

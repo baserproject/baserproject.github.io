@@ -4,12 +4,12 @@
 
 ### 実行可能な権限
 ```
-システム管理者以上
+システム管理グループ、管理 API を許可したユーザーグループ（初期アクセスルールで許可）
 ```
 
 ### リクエスト
 ```
-DELETE baser/api/admin/bc-blog/blog_contents/{blogContentId}.json
+DELETE /baser/api/admin/bc-blog/blog_contents/{blogContentId}.json
 ``` 
 
 ### パスパラメーター

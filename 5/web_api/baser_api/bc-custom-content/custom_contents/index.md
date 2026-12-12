@@ -5,22 +5,23 @@
 ## 実行に必要な権限
 
 ```
-すべてのユーザー：公開された情報のみ
+認証不要（公開されているデータのみ）
 ```
 
 ## リクエスト
 ```
-GET baser/api/bc-custom-content/custom_contents.json
+GET /baser/api/bc-custom-content/custom_contents.json
 ```
 
 ### クエリパラメーター
 
 | パラメーター名   | 型   | 必須  | 内容                |
 |-----------|-----|-----|-------------------|
-| status            | 文字列 |  | publish：公開のみ<br>all：全て |
 | limit             | 数値  |  |  取得件数                                     |
 | page              | 数値  |  | ページ数                                     |
 | description   | 文字列 |  |  説明文（あいまい検索）                      |
+
+> 公開されていないデータを取得するためのパラメーター（status など）は、公開 API では指定できません。指定すると 403 エラーになります。管理 API をご利用ください。
 
 ## レスポンス例
 

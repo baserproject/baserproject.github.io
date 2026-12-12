@@ -5,20 +5,23 @@ baserCMS では、ヘッドレス化の仕組みとして外部のアプリケ�
 REST API を利用することでマルチデバイスにも対応が可能です。
 
 ## Web API の有効化
-Web API を利用するには、 `config/.env` の編集が必要です。
+Web API を外部から利用するには、 `config/.env` の編集が必要です。どちらも初期値は `false`（無効）です。
 
 ```shell
-# Web API 自体を有効にする 
-USE_CORE_API="true"
-# 認証必要領域の Web API を有効にする
-USE_CORE_ADMIN_API="true"
+# 認証不要の Web API（baser API）を有効にする
+export USE_CORE_API="true"
+# 認証が必要な Web API（baser Admin API）を有効にする
+export USE_CORE_ADMIN_API="true"
 ```
+
+- `USE_CORE_API` が `false` の場合、コアプラグインの baser API は、同じサイトのページから（同一オリジンで）呼び出したときだけ利用できます。独自のプラグインが提供する API は、この設定では止まりません（[独自のWeb API の開発](./develop_api) を参照）
+- `USE_CORE_ADMIN_API` が `false` の場合、baser Admin API は管理システムにログインした状態（セッション認証）からだけ利用できます。ログインAPI（`users/login.json`）なども含め、JWT での利用はすべて 403 エラーになります
 
 ## 認証と認可
 ### ログインAPI とトークン取得
 
 認証には、JWTを利用しており、Web APIにアクセスするためには、ログインをしてトークンを取得する必要があります。
-トークンを取得するためには、次のURLに、POSTで、`email` と `password` を送信します。
+トークンを取得するためには、次のURLに、POSTで、`email` と `password` を送信します。`email` には、メールアドレスのほか、アカウント名も指定できます。
 
 ```
 https://localhost/baser/api/admin/baser-core/users/login.json
@@ -33,14 +36,21 @@ https://localhost/baser/api/admin/baser-core/users/login.json
 }
 ```
 
-### 権限の定義
-Web APIへのアクセス時、次のセグメントごとに認可を提供します。
+### 管理 API を利用できるユーザー
+baser Admin API を JWT で利用できるのは、所属するユーザーグループの「認証プレフィックス設定」で「Admin Web API」を許可しているユーザーです。初期状態では、システム管理グループは許可されていますが、運営者グループは許可されていません。運営者などに利用させる場合は、`管理画面 > ユーザー管理 > ユーザーグループ` で許可してください。
 
-- 全て：非ログインユーザーも含む全てのユーザー
-- ログインユーザー：システム管理グループ以外のユーザー  
-  （グループごとにアクセスルールで制限されます）
-- システム管理者：システム管理グループのユーザー
-- スーパーユーザー：インストール時に一番最初に作ったユーザー
+なお、管理システムにログインした状態（セッション認証）からの利用では、「管理システム」を許可したユーザーグループであれば利用できます。
+
+### 権限の定義
+各 API のページの「実行可能な権限」は、次のように表します。
+
+- 認証不要（公開されているデータのみ）：baser API。ログインしていないユーザーを含む全てのユーザーが利用できます
+- 認証不要：ログインAPIなど、トークンを持っていなくても利用できる baser Admin API
+- ログインしているユーザー（アクセスルールに関係なく利用可）：管理 API を利用できるユーザーであれば、アクセスルールに関係なく利用できます
+- システム管理グループ、管理 API を許可したユーザーグループ（初期アクセスルールで許可）：システム管理グループのほか、管理 API を許可したユーザーグループのユーザーも、初期状態のアクセスルールで利用できます
+- システム管理グループ（ほかのユーザーグループは初期アクセスルールで不可）：初期状態では、システム管理グループのユーザーだけが利用できます
+
+アクセスルールは `管理画面 > ユーザー管理 > アクセスルール` で変更できます。スーパーユーザーは、インストール時に一番最初に作ったユーザーです。
 
 ## APIのリクエスト
 Web APIへのリクエストは次のURL構成で行います。  
@@ -53,13 +63,13 @@ https://localhost/baser/api/baser-core/controller_name/action_name.json
 https://localhost/baser/api/admin/baser-core/controller_name/action_name.json
 ```
 
-認証が必要な領域へリクエストする際には、ヘッダーに `Authorization` パラメーターとして、ログインAPIで取得した `access_token` を埋め込みます。
+認証が必要な領域へリクエストする際には、ヘッダーに `Authorization` パラメーターとして、ログインAPIで取得した `access_token` を埋め込みます。トークンの前に `Bearer ` を付けても付けなくても利用できます。
 
 ```javascript
-// jQueryの場合
+// jQueryの場合（固定ページの一覧を取得する）
 $.ajax({
-    headers: {"Authorization": "{アクセストークン}"},
-    url: '/baser/api/baser-core/pages/add.json'
+    headers: {"Authorization": "Bearer {アクセストークン}"},
+    url: '/baser/api/admin/baser-core/pages/index.json'
 });
 ```
 
@@ -68,6 +78,19 @@ $.ajax({
 ```
 https://localhost/baser/api/admin/baser-core/controller_name/action_name.json?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJiYXNlciIsInN1YiI6MSwiZXhwIjoxNjIyNTQ5MTYyfQ.CCiO_8_U5h98pbSLNIsWZsc591iQDEHMq8G75jPY-5yhVnGguUXl09Ie0Xm474o12Imij9Yo_7VbXt6DrOwhsbdvUq0iLKAOk8C5UmdKL2Tvx_7-TtUN0gkBTnMHD8YOFncUsWo8xrT0zBVd2h9YwaeYQwX5unBU0sgIzpmkMJo
 ```
+
+### 公開 API で指定できないパラメーター
+baser API（認証不要の領域）では、公開されていないデータを取得するためのパラメーター（`status`、`contain`、`draft`、`withTrash`、`use_api`、`preview` など）は指定できません。指定すると 403 エラーになります。公開されていないデータを取得する場合は、baser Admin API を利用してください。
+
+### CSRFトークン
+CSRFトークンが必要かどうかは、認証の方法によって次のように変わります。
+
+| リクエスト | CSRFトークン |
+|---|---|
+| baser Admin API を JWT（アクセストークン）で呼び出す | 不要 |
+| ログインAPI（`users/login.json`）、トークンの更新（`users/refresh_token.json`） | 不要 |
+| baser Admin API を管理システムにログインした状態（セッション認証）で呼び出す | POST などの送信には必要 |
+| baser API の POST（メールフォームの送信など） | 必要 |
 
 ## APIのレスポンス
 ### ステータスコード
@@ -108,15 +131,23 @@ https://localhost/baser/api/admin/baser-core/users/refresh_token.json
 - `Jwt.accessTokenExpire`: アクセストークンの有効期限（デフォルト30分）
 - `Jwt.refreshTokenExpire`: リフレッシュトークンの有効期限（デフォルト14日間）
 
+### JWT の検証用の公開鍵（JWKS）
+外部のアプリケーションでアクセストークンを検証する場合は、次のURLから公開鍵（JWKS）を取得できます。`USE_CORE_ADMIN_API` が `true` の場合だけ利用できます。
+
+```
+https://localhost/baser/baser-core/.well-known/jwks.json
+```
+
 ## 管理システムからWeb APIへのアクセス
-管理システムでは内部的にAJAXによるWeb APIへのアクセスを行っており、`USE_CORE_API` に関わらず、例外的にアクセスを許容します。
+管理システムでは内部的にAJAXによるWeb APIへのアクセスを行っており、`USE_CORE_API`・`USE_CORE_ADMIN_API` が `false` でも、次の場合は例外的にアクセスを許容します。
 
-`USE_CORE_API` が `false` に設定されているにも関わらず、アクセスが可能となる条件は次のとおりです。
+- baser Admin API：管理システムにログインした状態（セッション認証）からのリクエストで、CSRFトークンのチェックをパスする場合
+- baser API（コアプラグイン）：同じサイトのページからのリクエスト（`Origin` ヘッダー、無い場合は `Referer` で、スキーム・ホスト・ポートが一致するもの）の場合
 
-- プレフィックスが `Api` である
-- 管理システムへのログインが完了している
-- リファラが自身のサイトである
-- CSRFトークンのチェックをパスする
+## AIエージェント連携（MCP）
+AIエージェントから baserCMS を操作する仕組みは、REST API ではなく MCP（Model Context Protocol）で提供しています（BcMcp プラグイン）。設定と使い方は [AIエージェント連携](../operation/application/ai_agent) をご覧ください。
+
+なお、BcSeo・BcBurgerEditor など、REST API を持たないコアプラグインもあります。
 
 ## サンプルを参考にする
 vue.js で作成した SPA（シングルページアプリケーション）のサンプルアプリケーションを BcSpaSample プラグインとして提供しています。  
