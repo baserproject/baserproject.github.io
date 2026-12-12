@@ -33,7 +33,7 @@ bin/cake install https://localhost [管理者メールアドレス] [管理者�
 | --port       | データベースのポート番号。                                                  |
 | --baseurl    | ベースとなるURL、サブフォルダに設置する場合に利用。<br>指定しない場合は、「/」                    |
 | --sitename   | サイト名。指定しない場合は、「My Site」                                        |
-| --data       | 初期データパターン。指定しない場合は、「BcFront.default」                           |
+| --data       | 初期データパターン。指定しない場合は、「BcThemeSample.default」                           |
 
 ### インストーラーのセットアップ
 再インストールなどをスムーズにするため、インストーラーを実行するためのセットアップを実行します。主に次の処理を行います。
@@ -113,8 +113,10 @@ baserCMS本体のリリース時に利用するコマンドです。
 baserCMSを Composer でアップデートすることができる構成として、リリースパッケージを作成し zip 化します。
 
 ```shell
-bin/cake create release
+# bin/cake create release {バージョン} [--branch {ブランチ名}]
+bin/cake create release 5.4.3 --branch 5.4.x
 ```
+バージョンは必須です。`--branch` を指定しない場合は `master` ブランチを元に作成します。
 作成したパッケージは、 `/tmp/basercms.zip` として保存します。
 
 
@@ -126,7 +128,7 @@ GitHubActions で利用しています。
 ### インストール
 インストールのセットアップを行い、インストールを実行します。
 ```shell
-composer run-script install
+composer run-script app-install
 ```
 
 ### ユニットテスト

@@ -9,7 +9,7 @@
  
 ### リクエスト
 ```
-DELETE /baser/api/admin/baser-core/contens/{contentId}.json
+DELETE /baser/api/admin/baser-core/contents/{contentId}.json
 ``` 
 
 ### パスパラメーター

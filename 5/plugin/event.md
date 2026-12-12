@@ -48,10 +48,10 @@ class PagesTable {
 - ビュー：BcViewEventListener
 - ヘルパー：BcHelperEventListener
 
-なお、イベントリスナークラスは、`Event` ディレクトリーに配置します。
+なお、イベントリスナークラスは、`src/Event` ディレクトリーに配置します。
 
 ```php
-// 例 /plugins/YourPlugin/Event/YourPluginControllerEventListener.php
+// 例 /plugins/YourPlugin/src/Event/YourPluginControllerEventListener.php
 class YourPluginControllerEventListener extends BcControllerEventListener
 {
 
@@ -63,7 +63,7 @@ class YourPluginControllerEventListener extends BcControllerEventListener
 ```php
 class YourPluginControllerEventListener extends BcControllerEventListener
 {
-    public $events = ['BaserCore.Users.BeforeRender'];
+    public $events = ['BaserCore.Users.beforeRender'];
 }
 ```
 
@@ -73,7 +73,7 @@ class YourPluginControllerEventListener extends BcControllerEventListener
 ```php
 class YourPluginControllerEventListener extends BcControllerEventListener
 {
-    public $events = ['BaserCore.Users.BeforeRender'];
+    public $events = ['BaserCore.Users.beforeRender'];
     public function baserCoreUsersBeforeRender(Event $event)
     {
         // コールバック処理を記述

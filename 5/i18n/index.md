@@ -46,7 +46,7 @@ msgstr "J'ai {0,number} ans"
 
 ```shell
 # 実行例
-bin/cake cache clear baser_core
+bin/cake cache clear _cake_translations_
 ```
 
 ## 国際化の流れ

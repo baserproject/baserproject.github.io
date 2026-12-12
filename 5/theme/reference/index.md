@@ -142,7 +142,7 @@ BcBaserHelper::getElement(string $name, array $data = [], array $options = []): 
 `$this->BcBaser->element`ではエレメントの取得・出力を行いますが、`$this->BcBaser->getElement`ではエレメントの取得までを行います。
 
 ```
-$head = $this->BcBaser->element('head');
+$head = $this->BcBaser->getElement('head');
 ```
 
 ---
@@ -218,7 +218,7 @@ BcBaserHelper::getLink(string $title, mixed $url = null, array $options = [], mi
 ### URLを出力
 
 ```
-BcBaserHelper::url(string $url = null, bool $full = false, bool $sessionId = true): void
+BcBaserHelper::url(string|array $url = null, bool $full = false): void
 ```
 
 baserCMSの設置フォルダを考慮したURLを出力します。
@@ -235,7 +235,7 @@ $this->BcBaser->url('/test', true);
 ### URLを取得
 
 ```
-BcBaserHelper::getUrl(string $url = null, bool $full = false, bool $sessionId = true): string
+BcBaserHelper::getUrl(string|array $url = null, bool $full = false, array $options = []): string
 ```
 
 baserCMSの設置フォルダを考慮したURLを取得します。
@@ -272,7 +272,7 @@ baserCMSが設置されているパスを出力します。
 
 ```
 // basercmsというフォルダに設置している場合
-<img src="<?php echo $this->BcBaser->baseUrl() ?>img/test.png" />
+<img src="<?php $this->BcBaser->baseUrl() ?>img/test.png" />
 // <img src="/basercms/img/test.png" />
 ```
 
@@ -281,7 +281,7 @@ baserCMSが設置されているパスを出力します。
 ### baserCMS設置パス取得
 
 ```
-BcBaserHelper::baseUrl(): string
+BcBaserHelper::getBaseUrl(): string
 ```
 
 baserCMSが設置されているパスを取得します。

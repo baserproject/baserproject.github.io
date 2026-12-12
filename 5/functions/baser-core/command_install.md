@@ -23,7 +23,7 @@ bin/cake install https://localhost [管理者メールアドレス] [管理者�
 
 | オプション        | 内容                                                             |
 |--------------|----------------------------------------------------------------|
-| --datasource | データベースタイプ ( mysql or postgresql or sqlite )<br>指定しない場合は「mysql」 |
+| --datasource | データベースタイプ ( mysql or postgres or sqlite )<br>指定しない場合は「mysql」 |
 | --host       | データベースのホスト名。MySQL、PostgreSQLの場合に必須。                            |
 | --username   | データベースのユーザー名。MySQL、PostgreSQLの場合に必須。                           |
 | --password   | データベースのパスワード。MySQL、PostgreSQLの場合に必須。                           |

@@ -10,8 +10,14 @@
 
 ## リクエスト
 ```
-PATCH /baser/api/admin/bc-mail/mail_messages.json
+PATCH /baser/api/admin/bc-mail/mail_messages/{mailMessageId}.json
 ```
+
+### パスパラメーター
+
+| パラメーター名   | 型   | 必須  | 内容             |
+|-----------|-----|-----|----------------|
+| mailMessageId        | 数値  | ●   | メールメッセージID     |
 
 ### クエリパラメーター
 

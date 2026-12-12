@@ -9,7 +9,7 @@
  
 ### リクエスト
 ```
-POST /baser/api/admin/baser-core/contens/batch.json
+POST /baser/api/admin/baser-core/contents/batch.json
 ``` 
 
 ### リクエストボディ

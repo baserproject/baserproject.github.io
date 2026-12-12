@@ -9,7 +9,7 @@
 
 ### リクエスト
 ```
-DELETE /baser/api/admin/bc-blog/mail_messages/{mailMessageId}.json
+DELETE /baser/api/admin/bc-mail/mail_messages/{mailMessageId}.json
 ``` 
 
 ### クエリパラメーター

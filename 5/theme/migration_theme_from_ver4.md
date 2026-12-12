@@ -80,7 +80,7 @@ $this->BcBaser->link([
 ]);
 // 置き換え後
 $this->BcBaser->link([
-    'plugin' => 'BcSearchIndex'
+    'plugin' => 'BcSearchIndex',
     'controller' => 'SearchIndexes',
     'action' => 'search'
 ]);
