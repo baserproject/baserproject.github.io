@@ -21,7 +21,18 @@ baserCMS5用のデータは、baserCMS4のバックアップデータから作�
 ## BcDbMigratorプラグインをインストール
 [GitHub](https://github.com/baserproject/BcDbMigrator){:target="_blank"} 、または、[baserマーケット](https://market.basercms.net/products/detail.php?product_id=157){:target="_blank"} 、もしくは、[composer](https://packagist.org/packages/baserproject/bc-db-migrator){:target="_blank"} より、BcDbMigratorプラグインを取得し、新しい環境の `/plugins/` フォルダに配置します。
 
-その後、プラグイン管理よりインストールを実行します。
+その後、プラグイン管理よりインストールを実行します。BcDbMigrator は、不具合の修正が随時入っているため、最新版を利用してください。
+
+## ４系のパスワードを引き継ぐ場合は .env を設定する
+ユーザーが４系のパスワードのままログインできるようにするには、**データベースを変換する前に**、新しい環境の `/config/.env` で次の2行のコメントを外し、`SECURITY_SALT` に４系のセキュリティーソルト（４系の `/app/Config/install.php` にある `Security.salt` の値）を設定します。
+
+```shell
+export HASH_TYPE="sha1"
+export SECURITY_SALT="４系で利用していたセキュリティーソルト"
+```
+
+この設定をしてから変換すると、BcDbMigrator はユーザーのパスワードを４系のまま移行します。各ユーザーが４系のパスワードでログインした時点で、５系の方式でパスワードが保存し直されます。  
+詳しくは [環境設定](./introduce/env_setting) をご覧ください。
 
 ## データベースを変換する
 プラグイン一覧より、BcDbMigratorプラグインの右側にある歯車マークををクリックします。
@@ -29,7 +40,7 @@ baserCMS5用のデータは、baserCMS4のバックアップデータから作�
 既存の環境のバックアップファイルをアップロードすると変換が始まります。baserCMS５用への変換が完了するとダウンロードボタンが表示されますのでダウンロードします。
 
 ### パスワードを控える
-baserCMS４からbaserCMS５へは、ユーザーのパスワードの移行ができません。
+上記の `HASH_TYPE` を設定せずに変換した場合、ユーザーのパスワードは移行されず、新しいパスワードに置き換わります。
 変換完了時に、パスワードを表示しますので、控えておいてください。
 
 新しい環境において、全てのユーザーはこのパスワードでログインすることになります。
@@ -46,6 +57,15 @@ baserCMS v5.0.7までは、プラグインが全てインストールされて�
 新しい環境の管理システムの「設定」→「ユーティリティ」 → 「データメンテナンス」からバックアップを復元します。
 
 「データの復元」より、変換したバックアップファイルをアップロードし、復元します。
+
+### ファイルが大きく画面から復元できない場合
+アップロードできるサイズの上限などで画面から復元できない場合は、変換したバックアップファイルをサーバーに置き、コマンドで復元できます。
+
+```shell
+bin/cake bc_utility restore_db /path/to/backup.zip
+# Shift_JIS のバックアップの場合（初期値は UTF-8）
+bin/cake bc_utility restore_db /path/to/backup.zip --encoding SJIS-win
+```
 
 ### インポートするテーブルに key というカラムがある場合
 プラグインなどで、テーブルに `key` というカラムを利用している場合は注意が必要です。MySQL8以降では、key というカラムが、予約語であるため、インポート時にエラーとなってしまいます。

@@ -5,7 +5,7 @@ baserCMSは、少しの調整を行うことで WordPressと共存させるこ�
 
 ## 共存手順
 ### index.php のリネーム
-baserCMS でも WordPress でも 実行ファイルに同盟の index.php を利用するため、baserCMS側の index.php をリネームします。
+baserCMS でも WordPress でも 実行ファイルに同名の index.php を利用するため、baserCMS側の index.php をリネームします。
 
 `/webroot/index.php` を `/webroot/index_basercms.php` に変更します。
 

@@ -9,8 +9,8 @@ baserCMS本体の開発においてもこの Docker 環境での開発を推奨�
 ### 事前準備
 Docker Desktop をインストールします。
 
-- [Docker Desktop for Windows](https://hub.docker.com/editions/community/docker-ce-desktop-windows/)
-- [Docker Desktop for Mac](https://hub.docker.com/editions/community/docker-ce-desktop-mac/)
+- [Docker Desktop for Windows](https://docs.docker.com/desktop/setup/install/windows-install/)
+- [Docker Desktop for Mac](https://docs.docker.com/desktop/setup/install/mac-install/)
 
 ### baserCMS をクローンする
 
@@ -33,14 +33,14 @@ docker ディレクトリに移動してから Docker 起動します。
 
 ```
 cd docker
-docker-compose up -d
+docker compose up -d
 ```
 
 ローカルの baserCMS のディレクトリは、コンテナ上の `/var/www/html` にマウントされています。  
 
 - アプリケーション：[https://localhost/](https://localhost/){:target="_blank"}
 - phpMyAdmin：[http://localhost:8080/](http://localhost:8080/){:target="_blank"}
-- phpPgAdmin：[http://localhost:8000/](http://localhost:8000/){:target="_blank"}
+- pgAdmin：[http://localhost:8000/](http://localhost:8000/){:target="_blank"}（ログイン：foo@example.com / root）
 - MailCatcher：[http://localhost:1080/](http://localhost:1080/){:target="_blank"}
 
 ### インストーラーを起動する
@@ -81,7 +81,7 @@ cp docker-compose.yml.default docker-compose.yml
 # データベースのデータを削除
 rm -rf ./volumes
 # コンテナを再構築
-docker-compose up -d --force-recreate
+docker compose up -d --force-recreate
 ```
 
 ### Dockerイメージを取得しなおす
@@ -90,7 +90,7 @@ Dockerイメージに更新があった場合に新しいイメージからコ�
 ```shell
 cd docker
 # docker を起動している場合は止める
-docker-compose stop
+docker compose stop
 # コンテナを削除する
 docker rm bc-php
 # IMAGE ID を確認する
@@ -112,16 +112,15 @@ bc-php の 調整
 
 Docker を再構築
 ```shell
-docker-compose up -d --force-recreate
+docker compose up -d --force-recreate
 ```
 ※ 一度、ノーマルの状態で、環境構築が終わった後に実行してください。
 
 #### PHP環境の設定変更
-.env の `SITE_URL` / `SSL_URL` をサブフォルダベースに変更
+`/config/.env` の `SITE_URL` をサブフォルダベースに変更
 ```shell
 # パッケージのディレクトリ名が basercms の場合
 export SITE_URL="https://localhost/basercms/"
-export SSL_URL="https://localhost/basercms/"
 ```
 
 ### テーマへのシンボリックリンクを再作成

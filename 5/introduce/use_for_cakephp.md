@@ -17,8 +17,8 @@ composer require baserproject/bc-column
 
 開発版を取得する場合は、`composer.json` に `"minimum-stability": "dev"` と `"prefer-stable": false` を追加した上で次を実行します。
 ```shell
-# 5.1.x 系の場合
-composer require baserproject/baser-core:5.1.x 
+# 5.4.x 系の場合
+composer require baserproject/baser-core:5.4.x-dev
 ```
 
 ### プラグインを追加する
