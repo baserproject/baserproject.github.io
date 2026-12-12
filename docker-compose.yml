@@ -3,7 +3,7 @@ services:
   app:
     platform: linux/amd64
     build: "./"
-    command: jekyll serve --force_polling --livereload
+    command: jekyll serve --host 0.0.0.0 --force_polling --livereload --config _config.yml,_config_local.yml
     volumes:
       - ./:/srv/jekyll
     ports:
