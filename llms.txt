@@ -1,0 +1,38 @@
+---
+layout: null
+permalink: /llms.txt
+sitemap: false
+---
+{%- comment -%}
+AI 向けの入口（https://llmstxt.org/）。並びと説明文は _data/pages.yml から作ります。
+ページを足したときは _data/pages.yml に書いてください。このファイルを直す必要はありません。
+{%- endcomment -%}
+{%- assign base = "https://baserproject.github.io" -%}
+# baserCMS５ 公式ガイド
+
+> baserCMS は、CakePHP をもとにした日本製のオープンソースの CMS です。このサイトは baserCMS5 の公式ドキュメントで、インストール、テーマとプラグインの開発、Web API、運用の方法を説明しています。
+
+- 下のリンクは、各ページの Markdown の原文の URL です。どのページも、URL の末尾に `.md` を付けると原文を取得できます（例：{{ base }}/5/theme/glossary.md）。
+- ページの中のリンクは `.md` を省いた相対パスです。原文がほしいときは `.md` を付けてください。
+- `/5/ucmitz/` の下は baserCMS5 を開発していた当時の記録で、今の仕様とは違うことがあります。
+- プログラムのソースは https://github.com/baserproject/basercms にあります。
+{%- for optional_pass in (0..1) -%}
+{%- for section in site.data.pages -%}
+{%- if optional_pass == 0 and section.optional %}{% continue %}{% endif -%}
+{%- if optional_pass == 1 and section.optional != true %}{% continue %}{% endif %}
+
+## {% if optional_pass == 1 %}Optional{% else %}{{ section.section }}{% endif %}
+{%- for item in section.pages -%}
+{%- assign found = site.pages | where: "path", item.path | first -%}
+{%- assign url = base | append: "/" | append: item.path -%}
+{%- unless found -%}
+{%- assign static_path = "/" | append: item.path -%}
+{%- assign found = site.static_files | where: "path", static_path | first -%}
+{%- assign url = url | remove: "index.html" -%}
+{%- endunless -%}
+{%- if found %}
+- [{{ item.title }}]({{ url }}): {{ item.description }}
+{%- endif -%}
+{%- endfor -%}
+{%- endfor -%}
+{%- endfor %}
