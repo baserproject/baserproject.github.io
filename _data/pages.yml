@@ -1,0 +1,452 @@
+# ページの説明文（description）
+#
+# ページの .md に front matter を付けると、GitHub Pages は Markdown の原文（例：/5/theme/glossary.md）を
+# 配らなくなります。原文は AI が読むのに便利なので、説明文はページに書かず、このファイルにまとめます。
+#
+# 使い道
+# - _layouts/default.html：meta description と og:description に出します
+# - llms.txt：AI 向けの入口として、この並びのままページを並べます
+#
+# 書き方
+# - path：リポジトリの中のファイルのパス（page.path と同じ書き方）
+# - title：llms.txt に出す名前。メニューの名前に合わせます
+# - description：ページで分かることを1〜2文で書きます。版や日付に頼る書き方（「最新の」「現在」）はしません
+# - section の optional: true は、llms.txt で「なくても困らないもの」（Optional）に回します
+# - まだ無いページを書いても、llms.txt と meta には出ません（ページができると出ます）
+# - 中身の無いページ（執筆者募集のまま）は書きません
+
+- section: はじめに
+  pages:
+    - path: 5/index.md
+      title: baserCMS５ 公式ガイド
+      description: baserCMS5 の概要と、目的ごとの学び方（インストール、テーマ、プラグイン、Web API）を案内する、公式ガイドの入口です。
+    - path: 5/functions/index.md
+      title: 機能
+      description: コンテンツ管理、ブログ、メールフォーム、ユーザー管理など、baserCMS が標準で備える機能の一覧です。
+    - path: 5/functions/bc-custom-content/index.md
+      title: カスタムコンテンツ
+      description: 管理画面でフィールドを定義して、独自のコンテンツの管理画面と公開ページを作るカスタムコンテンツ機能を説明します。
+    - path: 5/functions/baser-core/rest_api.md
+      title: REST API
+      description: 外部からコンテンツを取得・更新するための REST API の概要と、認証の仕組みを説明します。
+    - path: 5/functions/baser-core/access_rule.md
+      title: アクセスルール
+      description: 管理画面、Web API、フロントページなどに対して、URL と HTTP メソッドでアクセスの可否を決めるアクセスルール機能を説明します。
+    - path: 5/functions/baser-core/auto_update.md
+      title: オートアップデート
+      description: プログラムの更新と、データベースのマイグレーション、アップデートスクリプトの実行をまとめて行うオートアップデート機能を説明します。
+    - path: 5/quick_start.md
+      title: クイックスタート
+      description: baserCMS を初めて使う人向けに、ローカルの PC に環境を作って baserCMS を動かすまでの手順を説明します。
+    - path: 5/ver5_tour.md
+      title: baserCMS５ツアー
+      description: baserCMS5 の主な機能（カスタムコンテンツ、REST API、アクセスルール、オートアップデート）を、使い始めるまでの流れとともに紹介します。
+    - path: 5/ver5_migration.md
+      title: アップグレードガイド
+      description: baserCMS4 のサイトを5へ移すための、データベース、プラグイン、テーマの変換手順を説明します。
+    - path: 5/market.md
+      title: baserマーケット
+      description: プラグインやテーマを探して入手できる baserマーケットを紹介します。
+
+- section: インストール
+  pages:
+    - path: 5/introduce/index.md
+      title: インストールガイド
+      description: baserCMS をサーバーやローカル環境に設置して使い始めるまでの入口です。
+    - path: 5/introduce/system_requirements.md
+      title: システム要件
+      description: baserCMS5 を動かすのに必要な PHP、データベース、Web サーバーなどの要件です。
+    - path: 5/introduce/hosting.md
+      title: ホスティングで利用する
+      description: レンタルサーバーなどに baserCMS をアップロードしてインストールする手順を説明します。
+    - path: 5/introduce/build_local_env.md
+      title: ローカル環境で利用する
+      description: baserCMS が用意する Docker の環境を使って、手元の PC で baserCMS を動かす手順を説明します。
+    - path: 5/introduce/use_for_cakephp.md
+      title: CakePHPのプロジェクトで利用する
+      description: 既存の CakePHP5 のアプリケーションに baserCMS を組み込み、管理画面などの仕組みを使う方法を説明します。
+    - path: 5/introduce/easy_install.md
+      title: 簡単インストール
+      description: レンタルサーバー会社が用意する「簡単インストール」で baserCMS を使い始める場合の注意点を説明します。
+    - path: 5/introduce/env_setting.md
+      title: 環境設定
+      description: .env を使って、デバッグモードやデータベースなど、環境ごとに変わる設定を変える方法を説明します。
+    - path: 5/introduce/coexist_with_wordpress.md
+      title: WordPressとの共存
+      description: コンテンツ管理は baserCMS、ブログは WordPress というように、同じサイトで両方を動かす方法を説明します。
+
+- section: テーマ
+  pages:
+    - path: 5/theme/index.md
+      title: テーマガイド
+      description: サイトのデザインを切り替えるテーマ機能と、テーマ開発のページの入口です。
+    - path: 5/theme/glossary.md
+      title: テーマ用語集
+      description: レイアウト、エレメント、ウィジェットなど、テーマで使う用語を説明します。
+    - path: 5/theme/develop_theme.md
+      title: 独自のテーマを作成する
+      description: チュートリアルの形で、新しいテーマを一から作る手順を説明します。
+    - path: 5/theme/folder.md
+      title: テーマの構造
+      description: テーマのフォルダとファイルの構成を説明します。
+    - path: 5/theme/file_priority.md
+      title: ファイル読み込みの優先順位
+      description: テンプレートが今のテーマに無いとき、どのテーマやプラグインのファイルを読み込むかの順番を説明します。
+    - path: 5/theme/customizing_template.md
+      title: テンプレートのカスタマイズ
+      description: 固定ページ、ブログ、メールフォームなど、コンテンツ本体を表示するテンプレートをテーマで変える方法を説明します。
+    - path: 5/theme/reference/index.md
+      title: テーマ関数リファレンス
+      description: テーマで使う BcBaserHelper の関数（ページの情報、リンク、コンテンツの一覧など）のリファレンスです。
+    - path: 5/theme/theme_bootstrap.md
+      title: テーマブートストラップ
+      description: テーマの中で独自の関数や定数を定義したり、設定を変えたりする bootstrap.php の使い方を説明します。
+    - path: 5/theme/theme_setting.md
+      title: テーマセッティング
+      description: テーマの config/setting.php で、baserCMS や CakePHP の設定値をそのテーマ用に書き換える方法を説明します。
+    - path: 5/theme/theme_helper.md
+      title: テーマヘルパー
+      description: テーマにヘルパーを同梱して、テンプレートからすぐに使えるようにする方法を説明します。
+    - path: 5/theme/theme_plugin.md
+      title: テーマプラグイン
+      description: テーマに必要なプラグインをテーマと一緒に配る方法を説明します。
+    - path: 5/theme/short_code.md
+      title: ショートコード
+      description: 本文などに [Example.methodName] の形の短いコードを書いて、ヘルパーのメソッドの出力を埋め込む仕組みを説明します。
+    - path: 5/theme/dashboard.md
+      title: ダッシュボード拡張
+      description: テーマにテンプレートを置いて、管理画面のダッシュボードに独自の表示を足す方法を説明します。
+    - path: 5/theme/initial_data.md
+      title: 初期データ
+      description: インストールやテーマの適用のときに読み込む初期データを、テーマに入れる方法を説明します。
+    - path: 5/theme/migration_theme_from_ver4.md
+      title: baserCMS４のテーマを変換
+      description: BcAddonMigrator を使って、baserCMS4 のテーマを5用に変換する手順を説明します。
+
+- section: プラグイン
+  pages:
+    - path: 5/plugin/index.md
+      title: プラグインガイド
+      description: プラグインの導入と、プラグイン開発のページの入口です。
+    - path: 5/plugin/develop_plugin.md
+      title: 独自のプラグインを作成する
+      description: 独自のアプリケーションを baserCMS のプラグインとして作る手順を説明します。
+    - path: 5/plugin/reference/index.html
+      title: クラスリファレンス
+      description: baserCMS のクラスとメソッドのリファレンスです（ソースから自動で作ったもの）。
+    - path: 5/plugin/debug.md
+      title: デバッグ方法
+      description: デバッグモードの切り替えと、変数の中身を出力する方法を説明します。
+    - path: 5/plugin/application_setting.md
+      title: アプリケーション設定
+      description: プラグインの config/setting.php で、baserCMS の振る舞いやメニューなどの設定を変える方法を説明します。
+    - path: 5/plugin/menu.md
+      title: メニュー設定
+      description: 管理画面の左側のメニューに、プラグインの項目を足す方法を説明します。
+    - path: 5/plugin/toolbar.md
+      title: ツールバー設定
+      description: 公開ページと管理画面に共通のツールバーの設定を説明します。
+    - path: 5/plugin/help.md
+      title: ヘルプの設定
+      description: 管理画面の各画面に出すヘルプを、プラグインで用意する方法を説明します。
+    - path: 5/plugin/system_message.md
+      title: システムメッセージ
+      description: 画面のタイトルの下に、お知らせやエラーのメッセージを出す方法を説明します。
+    - path: 5/plugin/event.md
+      title: イベント
+      description: 本体の処理の前後にプラグインの処理を差し込むイベントの仕組み（リスナーの作り方、イベントの種類）を説明します。
+    - path: 5/plugin/contents_manage_api.md
+      title: コンテンツマネージャーAPI
+      description: 独自のコンテンツを、固定ページやブログと同じようにコンテンツ管理のツリーで扱えるようにする方法を説明します。
+    - path: 5/plugin/admin_css_auto_load.md
+      title: 管理システムCSS自動読み込み
+      description: 決まった場所に CSS を置くと、管理画面の全画面で自動で読み込まれる仕組みを説明します。
+    - path: 5/plugin/helper_extension.md
+      title: BcBaser統合ヘルパ
+      description: プラグインのヘルパーのメソッドを、BcBaser ヘルパーから呼べるようにする仕組みを説明します。
+    - path: 5/plugin/search_index.md
+      title: 検索インデックス
+      description: プラグインのデータをサイト内検索の対象にするため、検索インデックスを追加・更新・削除する方法を説明します。
+    - path: 5/plugin/file_upload.md
+      title: ファイルアップロード
+      description: BcUploadBehavior と BcUploadHelper を使って、サムネイル作成や削除を含むファイルのアップロードを作る方法を説明します。
+    - path: 5/plugin/ckeditor_draft.md
+      title: CKEditorの利用
+      description: BcAdminFormHelper を使って、管理画面の入力欄に CKEditor を使う方法を説明します。
+    - path: 5/plugin/preview.md
+      title: プレビュー
+      description: 公開前の内容を確かめるプレビューを、プラグインのコンテンツに付ける方法を説明します。
+    - path: 5/plugin/access_rule.md
+      title: アクセスルール
+      description: プラグインの config/permission.php でアクセスルールを用意する方法と、ルールの作られ方を説明します。
+    - path: 5/plugin/front_auth.md
+      title: フロントページ認証
+      description: 公開ページに認証をかけ、アクセスルールとログインユーザーを登録する手順を説明します。
+    - path: 5/plugin/prefix_auth.md
+      title: プレフィックス認証
+      description: URL の特定の領域（プレフィックス）に、設定ファイルで認証をかける方法を説明します。
+    - path: 5/plugin/mypage.md
+      title: マイページの開発
+      description: プレフィックス認証を使って、ログインした利用者向けのマイページを作る方法を説明します。
+    - path: 5/plugin/customizing_admin_theme.md
+      title: 管理システムテーマカスタマイズ
+      description: 管理画面のテンプレートの一部だけを差し替えて、管理画面の見た目を変える方法を説明します。
+    - path: 5/plugin/migration_plugin_from_ver4.md
+      title: baserCMS４のプラグインを変換
+      description: BcAddonMigrator を使って、baserCMS4 のプラグインを5用に変換する手順を説明します。
+    - path: 5/plugin/migration_plugin_from_ver50.md
+      title: 5.0系のプラグインを 5.1系 に移行
+      description: 5.0系向けに作ったプラグインを、5.1系で動くようにするための変更点を説明します。
+    - path: 5/plugin/migration_plugin_from_ver52.md
+      title: 5.2系のプラグインを 5.3系・5.4系 に移行
+      description: 5.2系向けに作ったプラグインを、5.3系・5.4系で動くようにするための変更点（CakePHP 5.2 への対応など）を説明します。
+
+- section: Web API
+  pages:
+    - path: 5/web_api/index.md
+      title: Web API ガイド
+      description: Web API の有効化、JWT による認証と認可、リクエストとレスポンスの決まりを説明します。
+    - path: 5/web_api/baser_api/index.md
+      title: baser API
+      description: 認証なしで使える公開用の API の一覧です。各 API のページへのリンクがあります。
+    - path: 5/web_api/baser_admin_api/index.md
+      title: baser Admin API
+      description: JWT 認証が必要な管理用の API の一覧です。各 API のページへのリンクがあります。
+    - path: 5/web_api/develop_api.md
+      title: 独自のWeb API の開発
+      description: プラグインに独自の Web API を作る方法（認証、コントローラー、認証の対象外にするアクションなど）を説明します。
+
+- section: CLI・困った時
+  pages:
+    - path: 5/cli/index.md
+      title: CLI ガイド
+      description: インストール、ユニットテスト、アップデートなど、bin/cake で使える baserCMS のコマンドを説明します。
+    - path: 5/trouble/index.md
+      title: 困った時ガイド
+      description: baserCMS を使っていて困ったときに読むページの入口です。
+    - path: 5/trouble/reverse_guide/index.md
+      title: 逆引きガイド
+      description: ドキュメントルートの位置を変えたいときなど、やりたいことから手順を探せるページです。
+    - path: 5/trouble/troubleshooting.md
+      title: トラブルシューティング
+      description: インストール画面のデザインが崩れる、Proxy の下でインストールできないなど、よくある問題と対処を説明します。
+
+- section: 運用
+  pages:
+    - path: 5/operation/index.md
+      title: 運用ガイド
+      description: 管理画面の各機能の使い方など、baserCMS でサイトを運用するためのページの入口です。
+    - path: 5/operation/application/user.md
+      title: ユーザー管理
+      description: 管理画面のユーザーを追加・編集・削除する方法を説明します。
+    - path: 5/operation/application/user_group.md
+      title: ユーザーグループ管理
+      description: 役割に合わせて、使える機能をユーザーグループごとに決める方法を説明します。
+    - path: 5/operation/application/access_rule.md
+      title: アクセスルール管理
+      description: ユーザーグループごとに、URL や機能へのアクセスを許可・禁止するルールを管理画面で設定する方法を説明します。
+    - path: 5/operation/application/favorite.md
+      title: お気に入り
+      description: よく使う画面へのショートカットを、管理画面のサイドバーに追加する方法を説明します。
+    - path: 5/operation/application/contents.md
+      title: コンテンツ管理
+      description: 固定ページやブログなどのコンテンツを、ツリーの形で作成・移動・削除する方法を説明します。
+    - path: 5/operation/application/site.md
+      title: サイト管理
+      description: 複数のサイトを管理し、サイトごとにテーマやドメインを設定する方法と、サブドメインや別ドメインを使うときの設定を説明します。
+    - path: 5/operation/application/plugin.md
+      title: プラグイン管理
+      description: プラグインのインストール、アップデート、無効化の方法を説明します。
+    - path: 5/operation/application/theme.md
+      title: テーマ管理
+      description: テーマのインストール、初期データの読み込み、テーマの編集について説明します。
+    - path: 5/operation/application/server_cache.md
+      title: サーバーキャッシュ
+      description: 表示を速くするサーバーキャッシュの仕組みと保存場所、キャッシュの削除と無効化の方法を説明します。
+    - path: 5/operation/application/theme_config.md
+      title: テーマ設定
+      description: テーマカラー、ロゴ、メインイメージを管理画面から変える方法を説明します。
+    - path: 5/operation/application/theme_file.md
+      title: テーマファイル管理
+      description: テーマのテンプレート、CSS、画像などを管理画面から閲覧・編集する方法を説明します。
+    - path: 5/operation/application/search_index.md
+      title: 検索インデックス管理
+      description: サイト内検索の結果に出るページ（検索インデックス）を管理する方法を説明します。
+    - path: 5/operation/application/seo.md
+      title: SEO設定
+      description: コンテンツやブログ記事に、ディスクリプションや OGP などのメタタグを設定する方法を説明します。
+    - path: 5/operation/application/widget_area.md
+      title: ウィジェットエリア管理
+      description: サイドバーなどに出すウィジェットを、管理画面から追加・並び替え・削除する方法を説明します。
+    - path: 5/operation/application/editor_template.md
+      title: エディターテンプレート管理
+      description: よく使うレイアウトを雛形として登録し、エディター（CKEditor）から本文に入れる方法を説明します。
+    - path: 5/operation/application/burger_editor.md
+      title: BurgerEditor
+      description: ブロックを積み上げて本文を作るエディター BurgerEditor の使い方を説明します。
+    - path: 5/operation/application/ai_agent.md
+      title: AIエージェント連携
+      description: Claude や ChatGPT などの AI エージェントから、会話でサイトのコンテンツを作成・編集できるようにする方法を説明します。
+    - path: 5/operation/move_to_another.md
+      title: 別環境への移設
+      description: テスト環境で作ったサイトを本番環境に移すなど、baserCMS を別の環境へ移設する手順と注意点を説明します。
+    - path: 5/operation/update.md
+      title: バージョンアップガイド
+      description: アップデートの実行方法と、そのとき行われる処理（プログラム、データベース、アップデートスクリプト）、メジャーバージョンアップ、プラグインのバージョンアップを説明します。
+    - path: 5/migration/ver51_migration.md
+      title: baserCMS v5.1.0 アップデートガイド
+      description: 5.0系から5.1.0にアップデートするための、通常とは異なる手順を説明します。
+    - path: 5/migration/ver511_migration.md
+      title: baserCMS v5.1.1 アップデートガイド
+      description: 5.1.1にアップデートするための、通常とは異なる手順を説明します。
+    - path: 5/migration/ver513_migration.md
+      title: baserCMS v5.1.3 アップデートガイド
+      description: 5.1.3にアップデートするための、通常とは異なる手順を説明します。
+    - path: 5/migration/ver523_migration.md
+      title: baserCMS v5.2.3 アップデートガイド
+      description: composer の問題のため、BcUpdateSupporter を使って5.2.3にアップデートする手順を説明します。
+
+- section: 参加・貢献
+  optional: true
+  pages:
+    - path: 5/contribution/index.md
+      title: 参加・貢献ガイド
+      description: baserCMS プロジェクトに参加・貢献する方法の入口です。
+    - path: 5/contribution/policy.md
+      title: コンセプト・基本方針
+      description: baserCMS の開発の目的、コンセプト、開発方針を説明します。
+    - path: 5/package/index.md
+      title: パッケージ概要
+      description: basercms を親として、BaserCore などのプラグインを子パッケージとして管理するパッケージの構成を説明します。
+    - path: 5/package/architecture.md
+      title: アーキテクチャー
+      description: CakePHP の構成をもとに、ビジネスロジックをサービスに置いて DI コンテナで注入する baserCMS のアーキテクチャーを説明します。
+    - path: 5/package/database.md
+      title: データベース構造
+      description: MySQL、PostgreSQL、SQLite で共通のデータベース構造（ER 図と物理設計書）を案内します。
+    - path: 5/package/directory_structure.md
+      title: ディレクトリ構成
+      description: BaserCore を例に、プラグインのディレクトリ構成を説明します。
+    - path: 5/package/specification/index.md
+      title: 設計書
+      description: baserCMS5 のリリース時に作った各機能の設計書です。一部は古い内容を含みます。
+    - path: 5/terms/index.md
+      title: 規約
+      description: コアの開発に参加するときに従う方針と規約の入口です。
+    - path: 5/terms/version.md
+      title: バージョン番号
+      description: baserCMS のバージョン番号の付け方と、その意味を説明します。
+    - path: 5/terms/coding.md
+      title: コーディング規約
+      description: PSR-12 と CakePHP のコーディング規約をもとにした、baserCMS のコーディング規約です。
+    - path: 5/terms/refactoring.md
+      title: リファクタリング方針
+      description: extract 関数の置き換えや BcBaserHelper の整理など、コアのリファクタリングの方針です。
+    - path: 5/terms/user_interface_design.md
+      title: ユーザーインターフェイス設計方針
+      description: IT に詳しくない人でも使えるよう、管理画面をシンプルにするための設計方針です。
+    - path: 5/terms/deprecated.md
+      title: 非推奨処理の対応方針
+      description: 将来削除する機能やメソッドを非推奨にするときの手順と方針です。
+    - path: 5/contribution_developer/index.md
+      title: 開発者として参加・貢献する
+      description: 開発者として baserCMS に参加・貢献するためのページの入口です。
+    - path: 5/contribution_developer/cycle.md
+      title: 開発サイクル
+      description: 要件が出てからリリースするまでの、baserCMS の開発の流れを説明します。
+    - path: 5/contribution_developer/merit.md
+      title: 開発へ参加するメリット
+      description: オープンソースの baserCMS の開発に参加するメリットを紹介します。
+    - path: 5/contribution_developer/participation.md
+      title: 開発への参加方法
+      description: baserCMS の開発に参加する方法を説明します。
+    - path: 5/contribution_developer/develop.md
+      title: 開発手順
+      description: フォーク、ブランチの作成、プルリクエストまで、コアの開発に参加する手順を説明します。
+    - path: 5/core/index.md
+      title: コアの開発
+      description: コア（BaserCore）、コアテーマ、コアプラグインの開発のページの入口です。
+    - path: 5/core/difference_from_basercms4.md
+      title: baserCMS４からの変更点
+      description: CakePHP の刷新に伴う、baserCMS4 からのコードの変更点を説明します。
+    - path: 5/core/unittest/index.md
+      title: ユニットテスト
+      description: PHPUnit と CakePHP のテストの仕組みを使った、コアのユニットテストの書き方を説明します。
+    - path: 5/core/docker.md
+      title: Docker環境の管理
+      description: 開発用の Docker イメージをビルドし、DockerHub に反映する手順を説明します。
+    - path: 5/core/problem.md
+      title: 既知の問題点
+      description: コアの開発で分かっている、まだ解決していない問題をまとめています。
+    - path: 5/core/troubleshooting.md
+      title: トラブルシューティング（コアの開発）
+      description: コアの開発でよくある問題と対処をまとめています。
+    - path: 5/core_theme/index.md
+      title: コアテーマの開発
+      description: 管理画面用とフロント用の標準テーマ（コアテーマ）の開発のページの入口です。
+    - path: 5/core_theme/admin_theme.md
+      title: BcAdminThirdの開発
+      description: 標準の管理画面テーマ BcAdminThird の開発方法を説明します。
+    - path: 5/core_theme/front_theme.md
+      title: BcFrontの開発
+      description: 標準のフロントテーマ BcFront の開発方法を説明します。
+    - path: 5/core_theme/css.md
+      title: CSSの作成
+      description: コアテーマの CSS を Sass と gulp で作る方法を説明します。
+    - path: 5/core_theme/javascript.md
+      title: Javascriptの作成
+      description: コアテーマの JavaScript を gulp と Webpack で作る方法を説明します。
+    - path: 5/core_plugin/index.md
+      title: コアプラグインの開発
+      description: パッケージに同梱して配るコアプラグインの開発のページの入口です。
+    - path: 5/core_plugin/updater.md
+      title: アップデートスクリプト
+      description: バージョンアップのときにデータやファイルを更新するアップデートスクリプトの作り方を説明します。
+    - path: 5/core_plugin/schema_change.md
+      title: データベースの構造変更
+      description: テーブルの構造を変えるときに用意するマイグレーションファイルの作り方と、変えてよい時期を説明します。
+    - path: 5/contribution_etc/index.md
+      title: 開発以外の方法で参加・貢献する
+      description: フィードバック、ドキュメント作成、国際化など、開発以外で貢献する方法の入口です。
+    - path: 5/contribution_etc/feedback.md
+      title: フィードバックガイドライン
+      description: 不具合の報告や要望など、開発以外のフィードバックの送り方です。
+    - path: 5/doc_writing/index.md
+      title: ドキュメントの作成・更新
+      description: このドキュメントを作成・更新する方法の入口です。
+    - path: 5/doc_writing/document_writing_rules.md
+      title: ドキュメント校正ルール
+      description: このドキュメントを書くときの表記と文章のルールです。
+    - path: 5/doc_writing/plantuml.md
+      title: PlantUMLの利用方法
+      description: クラス図などの図を PlantUML で作り、SVG に変換する方法を説明します。
+    - path: 5/doc_writing/api_document_writing_rules.md
+      title: APIドキュメント校正ルール
+      description: Web API のドキュメントを書くときのルールです。
+    - path: 5/doc_writing/api_document_writing_manual.md
+      title: APIドキュメント作成マニュアル
+      description: API の仕様を確かめながら Web API のドキュメントを作る手順です。
+    - path: 5/doc_writing/edit_on_github.md
+      title: GitHub上で直接編集する
+      description: GitHub の画面で、このドキュメントのファイルを直接編集する方法を説明します。
+    - path: 5/i18n/index.md
+      title: 国際化
+      description: baserCMS の国際化の方針と、翻訳ファイルを作って貢献する手順を説明します。
+    - path: 5/collaborator/index.md
+      title: コラボレーターガイド
+      description: 公式コラボレーターの役割と、なり方、運用の方法を説明します。
+    - path: 5/collaborator/issue_driven.md
+      title: Issue駆動開発
+      description: 開発の前提となる、Issue 駆動開発の進め方を説明します。
+    - path: 5/collaborator/milestone_meeting.md
+      title: マイルストーンミーティング
+      description: 次のマイルストーンに進めるための、月1回のオンラインミーティングを説明します。
+    - path: 5/collaborator/label_operation.md
+      title: ラベル運用ガイドライン
+      description: コラボレーターが Issue とプルリクエストに付けるラベルの使い方です。
+    - path: 5/collaborator/pull_request.md
+      title: プルリクエスト対応手順
+      description: 送られてきたプルリクエストに対応する手順です。
+    - path: 5/collaborator/release.md
+      title: リリース手順
+      description: モノレポへの登録、composer の更新、VERSION.txt の更新など、baserCMS をリリースする手順です。

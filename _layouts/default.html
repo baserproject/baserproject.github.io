@@ -14,6 +14,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <meta property="og:image" content="https://baserproject.github.io/5/img/ogp.jpg" />
     <meta property="twitter:image" content="https://baserproject.github.io/5/img/ogp.jpg" />
 {% seo %}
+{% comment %}ページの説明文は _data/pages.yml にまとめています（front matter を付けると Markdown の原文が配られなくなるため）{% endcomment %}
+{% unless page.description %}{% for section in site.data.pages %}{% assign page_info = section.pages | where: "path", page.path | first %}{% if page_info %}
+    <meta name="description" content="{{ page_info.description | escape }}" />
+    <meta property="og:description" content="{{ page_info.description | escape }}" />
+{% break %}{% endif %}{% endfor %}{% endunless %}
 {% if page.url contains '/5/ucmitz/' %}
     <!-- ucmitz（baserCMS5 開発当時）の資料は、検索結果に出さない -->
     <meta name="robots" content="noindex">
