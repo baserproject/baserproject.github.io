@@ -4,7 +4,7 @@
 
 ## ユースケース図
 <!--
-![ユースケース図：カスタムエントリー](../../../svg/use_case/bc-custom-field/custom_posts.svg)
+![ユースケース図：カスタムエントリー](../../../svg/use_case/bc-custom-content/custom_entries.svg)
 -->
 作成中
  
@@ -96,7 +96,7 @@ if ($isLoop && $entryChildren && $linkChildren) {
  
 ## ドメインモデル図
 <!--
-![ユースケース図：カスタムエントリー](../../../svg/domain_model/bc-custom-field/custom_posts.svg)
+![ドメインモデル図：カスタムエントリー](../../../svg/domain_model/bc-custom-content/custom_entries.svg)
 -->
 作成中
 
@@ -104,13 +104,13 @@ if ($isLoop && $entryChildren && $linkChildren) {
 ## クラス図
 ### 管理画面
 <!--
-![ユースケース図：カスタムエントリー](../../../svg/class/bc-custom-field/manage_custom_posts.svg)
+![クラス図：カスタムエントリー](../../../svg/class/bc-custom-content/manage_custom_entries.svg)
 -->
 作成中
 
  
 ### API
 <!--
-![ユースケース図：カスタムエントリー](../../../svg/class/bc-custom-field/api_custom_posts.svg)
+![クラス図：カスタムエントリー](../../../svg/class/bc-custom-content/api_custom_entries.svg)
 -->
 作成中

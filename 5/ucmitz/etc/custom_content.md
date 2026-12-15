@@ -1,7 +1,7 @@
 # カスタムコンテンツの利用方法
 
 カスタムコンテンツは、独自のフィールドでコンテンツを設計できるプラグインです。  
-ここでは簡単な利用例を記載します。詳細については、 [カスタムコンテンツ設計書](../specification/bc-custom-content/index) をご覧ください。
+ここでは簡単な利用例を記載します。詳細については、 [カスタムコンテンツ設計書](../../package/specification/bc-custom-content/index) をご覧ください。
 
 ## カスタムコンテンツの作成の流れ
 
@@ -82,7 +82,7 @@
 
 ![カスタムエントリー詳細](./img/custom_content/entry_detail.png)
 
-テンプレートやヘルパ関数の詳細については、[フロントの記事詳細を表示する](../specification/bc-custom-content/custom_entries#フロントの記事詳細を表示する) を御覧ください。
+テンプレートやヘルパ関数の詳細については、[フロントの記事詳細を表示する](../../package/specification/bc-custom-content/custom_entries/#フロントの記事詳細を表示する) を御覧ください。
 
 
 なお、パンくずの上位ページをクリックすると一覧も自動生成されている事が確認できます。  

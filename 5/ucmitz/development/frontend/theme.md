@@ -11,7 +11,7 @@
 1. のプラグイン名はアッパーキャメルケースになります。
 
 ただし、管理画面については、`customAdminTheme` を利用する事でさらに優先順位の高いパスを設定できます。
-[管理画面テーマカスタマイズ](../../specification/baser-core/common/customize_admin_theme) を参照してください。
+[管理画面テーマカスタマイズ](../../../package/specification/baser-core/common/customize_admin_theme) を参照してください。
 
 ## プラグインのアセットファイルの優先順
 画像、CSS、Javascript のアセットファイルは次の優先順で読み込まれます。
