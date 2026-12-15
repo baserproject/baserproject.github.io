@@ -426,6 +426,9 @@
     - path: 5/doc_writing/api_document_writing_manual.md
       title: APIドキュメント作成マニュアル
       description: API の仕様を確かめながら Web API のドキュメントを作る手順です。
+    - path: 5/doc_writing/manual_pdf.md
+      title: ユーザーマニュアル（PDF）の作り方
+      description: 運用ガイドのページを直してから、プルリクエストとマージを経て、ユーザーマニュアルの PDF が自動で作られ公開されるまでの手順を説明します。
     - path: 5/doc_writing/edit_on_github.md
       title: GitHub上で直接編集する
       description: GitHub の画面で、このドキュメントのファイルを直接編集する方法を説明します。
