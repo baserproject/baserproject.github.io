@@ -486,7 +486,7 @@ Javascript の処理で、`$.bcUtil.showLoader()` を利用することでロー
 ## CSS
 ### 外部ファイル化
 全ての CSS は、画面ごとに外部ファイル化し、sass で作成してコンパイルします。  
-[CSSの作成](../core_theme/frontend/css)についてを参照してください。
+[CSSの作成](../core_theme/css)についてを参照してください。
 
  
 ## ユニットテスト
