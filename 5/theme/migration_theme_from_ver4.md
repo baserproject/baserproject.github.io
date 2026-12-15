@@ -120,6 +120,8 @@ echo $this->BcForm->control('s', ['type' => 'hidden', 'value' => $this->getReque
 ```
 
 ### 固定ページの出力処理を変更
+5系では固定ページのファイル（`app/View/Pages/`）を作らず、データベースの本文をそのまま出力します。本文に書いた PHP も動かなくなります。詳しくは「[固定ページの仕組みの違い](../ver5_migration#固定ページの仕組みの違い)」を参照してください。
+
 ```php
 // 例）
 $this->BcPage->content();
