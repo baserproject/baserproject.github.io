@@ -251,6 +251,9 @@
     - path: 5/operation/application/contents.md
       title: コンテンツ管理
       description: 固定ページやブログなどのコンテンツを、ツリーの形で作成・移動・削除する方法を説明します。
+    - path: 5/operation/application/site.md
+      title: サイト管理
+      description: 複数のサイトを管理し、サイトごとにテーマやドメインを設定する方法と、サブドメインや別ドメインを使うときの設定を説明します。
     - path: 5/operation/application/plugin.md
       title: プラグイン管理
       description: プラグインのインストール、アップデート、無効化の方法を説明します。
