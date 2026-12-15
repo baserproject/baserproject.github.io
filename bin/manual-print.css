@@ -97,7 +97,7 @@ body {
 }
 .manual-page h3 { font-size: 11pt; color: var(--green-dark); margin-top: 6mm; break-after: avoid; }
 .manual-page h4 { font-size: 10pt; margin-top: 4mm; break-after: avoid; }
-.manual-page img { max-width: 100%; height: auto; border: 1px solid #ddd; break-inside: avoid; }
+.manual-page img { display: block; max-width: 100%; max-height: 120mm; width: auto; height: auto; border: 1px solid #ddd; break-inside: avoid; } /* 縦長の写真がページを分けないよう、高さに上限 */
 .manual-page table { border-collapse: collapse; width: 100%; font-size: 9pt; break-inside: auto; }
 .manual-page th, .manual-page td { border: 1px solid #d5e6c8; padding: 1.5mm 2mm; vertical-align: top; }
 .manual-page th { background: var(--green-light); color: #333; }
