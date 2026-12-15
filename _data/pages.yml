@@ -260,6 +260,9 @@
     - path: 5/operation/application/contents.md
       title: コンテンツ管理
       description: 固定ページやブログなどのコンテンツを、ツリーの形で作成・移動・削除する方法を説明します。
+    - path: 5/operation/application/blog.md
+      title: ブログ
+      description: ブログの記事・カテゴリ・タグ・コメントの管理と、ブログの設定、公開側のページの URL を説明します。
     - path: 5/operation/application/uploader.md
       title: アップロード管理
       description: 本文に貼る画像やファイルをアップロードして管理する方法と、公開期間・カテゴリ・画像の大きさの設定を説明します。
