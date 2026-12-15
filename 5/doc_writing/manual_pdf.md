@@ -179,7 +179,7 @@ basercms.net のサーバーに、1日1回、リリースから最新の PDF を
 - PDF の章の並びと、各章に載せるページは `_data/manual.yml` に書きます。Jekyll がこれを `5/operation/manual.json` に書き出します。
 - `bin/build-pdf.mjs` が、ビルドした `_site` を手元のサーバーで配り、Playwright（Chromium）で各ページの本文（`.contents-body`）を取り出して、表紙・目次・章扉を付けた A4 の PDF にします。`.dev-only` とパンくず・目次は外します。
 - PDF の見た目は `bin/manual-print.css` で決めます。
-- `--compress` を付けると、作った PDF を Ghostscript で小さくします。文字・リンク・しおりはそのままで、写真だけを 200dpi の JPEG にします（約10MB → 約4MB）。自動の処理では、いつも付けています。
+- `--compress` を付けると、作った PDF を Ghostscript で小さくします。文字・リンク・しおりはそのままで、写真の解像度だけを 200dpi に下げます。写真の形式は、PNG と同じ劣化しない圧縮のままです（約10MB → 約6MB）。自動の処理では、いつも付けています。
 - リリースの PDF の置き換えには `gh release upload --clobber` を使います。リリースは「最新のリリース」の扱いにはしていません。
 
 </div>

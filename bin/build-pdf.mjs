@@ -7,8 +7,8 @@
 //   1. サイトをビルドする（例：docker compose run --rm app jekyll build --config _config.yml,_config_local.yml）
 //   2. node bin/build-pdf.mjs --site _site --out usermanual.pdf
 //
-// --compress を付けると、作った PDF を Ghostscript（gs）で小さくします（写真を 200dpi の JPEG にする）。
-// 約10MB が約4MB になります。gs の場所を変えるときは、環境変数 GS に gs のパスを指定します。
+// --compress を付けると、作った PDF を Ghostscript（gs）で小さくします（写真の解像度を 200dpi に下げる。
+// 形式は PNG と同じ劣化しない圧縮のまま）。約10MB が約6MB になります。gs の場所を変えるときは、環境変数 GS に gs のパスを指定します。
 //
 // Playwright が必要です。読み込む場所を変えるときは、環境変数 PLAYWRIGHT_MODULE に
 // playwright の index.mjs のパスを指定します（指定しないときは import 'playwright'）。
@@ -154,13 +154,14 @@ try {
     footerTemplate: '<div style="width:100%;font-size:8px;text-align:center;color:#5fb131;font-family:sans-serif;"><span class="pageNumber"></span></div>',
   });
   if (compress) {
-    // 文字・リンク・しおりはそのままで、写真だけを小さくする
+    // 文字・リンク・しおりはそのままで、写真の解像度だけを下げる（JPEG にはしない）
     await promisify(execFile)(process.env.GS ?? 'gs', [
       '-q', '-dNOPAUSE', '-dBATCH', '-sDEVICE=pdfwrite', '-dCompatibilityLevel=1.6',
       '-dDetectDuplicateImages=true',
       '-dDownsampleColorImages=true', '-dColorImageDownsampleType=/Bicubic', '-dColorImageResolution=200',
-      '-dAutoFilterColorImages=false', '-dColorImageFilter=/DCTEncode', '-dJPEGQ=85',
+      '-dAutoFilterColorImages=false', '-dColorImageFilter=/FlateEncode',
       '-dDownsampleGrayImages=true', '-dGrayImageResolution=200',
+      '-dAutoFilterGrayImages=false', '-dGrayImageFilter=/FlateEncode',
       `-sOutputFile=${outFile}`, rawFile,
     ]);
     await fs.unlink(rawFile);
