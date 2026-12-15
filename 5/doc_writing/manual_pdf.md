@@ -60,39 +60,7 @@ baserCMS のユーザーマニュアル（PDF）は、[運用ガイド](../opera
 
 ## 2. 手元で確かめる（任意）
 
-### サイト
-
-```shell
-docker compose up --build
-```
-
-ブラウザで <http://localhost:4000/5/operation/> を開きます。詳しくはリポジトリの README を見てください。
-
-### PDF
-
-Docker と Node.js（20 以上）が必要です。リポジトリのフォルダで、次の順に実行します。
-
-1. サイトを `_site` にビルドします。
-
-   ```shell
-   docker compose run --rm app jekyll build --config _config.yml,_config_local.yml
-   ```
-
-2. Playwright を、リポジトリの外のフォルダに入れます（初めのときだけ）。
-
-   ```shell
-   mkdir -p ~/manual-pdf-tools && cd ~/manual-pdf-tools
-   npm init -y && npm install playwright@1.66.0 && npx playwright install chromium
-   cd -
-   ```
-
-3. PDF を作ります。
-
-   ```shell
-   PLAYWRIGHT_MODULE=~/manual-pdf-tools/node_modules/playwright/index.mjs node bin/build-pdf.mjs --site _site --out usermanual.pdf
-   ```
-
-できた `usermanual.pdf` は、コミットしないでください（PDF は自動で作ります）。
+プルリクエストを出す前に、手元のパソコンでサイトの表示と PDF を確かめられます。手順は「[手元でサイトと PDF を確かめる](./local_preview)」を見てください。
 
 ## 3. プルリクエストを出して PDF を確かめる
 
