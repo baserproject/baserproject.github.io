@@ -21,6 +21,7 @@ baserCMSを運用する上での基本機能のガイドラインです。
 
 ### 設定
 
+- [システム基本設定](./application/site_config)
 - [ユーザー管理](./application/user)
 - [ユーザーグループ管理](./application/user_group)
 - [アクセスルール管理](./application/access_rule)
