@@ -70,7 +70,7 @@ try {
   // 各ページの本文を取り出す
   const sections = [];
   for (const [c, chapter] of manual.chapters.entries()) {
-    sections.push(`<section class="chapter-title" id="chapter-${c + 1}"><p class="chapter-number">${c + 1}</p><h1>${escapeHtml(chapter.title)}</h1></section>`);
+    const articles = [];
     for (const p of chapter.pages) {
       await page.goto(origin + p.url, { waitUntil: 'load' });
       const body = await page.evaluate(({ anchors, id, siteOrigin }) => {
@@ -95,8 +95,16 @@ try {
         });
         return root.innerHTML;
       }, { anchors: Object.fromEntries(anchors), id: anchors.get(p.url), siteOrigin: 'https://baserproject.github.io' });
-      sections.push(`<article class="manual-page">${body}</article>`);
+      articles.push(`<article class="manual-page">${body}</article>`);
     }
+    // 章の最初のページの上に、章の見出し（緑の帯と白いカード）を置く
+    sections.push(`<section class="chapter" id="chapter-${c + 1}">
+      <header class="chapter-head"><div class="chapter-card">
+        <h1>${c + 1}．${escapeHtml(chapter.title)}</h1>
+        ${chapter.description ? `<p>${escapeHtml(chapter.description)}</p>` : ''}
+      </div></header>
+      ${articles.join('\n')}
+    </section>`);
   }
 
   // 目次
@@ -110,8 +118,14 @@ try {
 <html lang="ja"><head><meta charset="UTF-8"><base href="${origin}/"><title>${escapeHtml(manual.title)}</title><style>${css}</style></head>
 <body>
   <section class="cover">
-    <h1>${escapeHtml(manual.title)}</h1>
-    <p class="subtitle">${escapeHtml(manual.subtitle ?? '')}</p>
+    <div class="cover-logo">
+      <img src="/assets/img/logo.svg" alt="">
+      <div>
+        <p class="cover-brand">baserCMS</p>
+        <h1>${escapeHtml(manual.title.replace(/^baserCMS\s*/, ''))}</h1>
+        <p class="subtitle">${escapeHtml(manual.subtitle ?? '')}</p>
+      </div>
+    </div>
     <p class="version">${escapeHtml(manual.version ?? '')}</p>
     <p class="source">このマニュアルは、baserCMS 公式ガイドの運用ガイド（https://baserproject.github.io/5/operation/）から作っています。</p>
   </section>
@@ -126,10 +140,11 @@ try {
     printBackground: true,
     outline: true,
     tagged: true,
-    margin: { top: '18mm', bottom: '18mm', left: '16mm', right: '16mm' },
+    margin: { top: '16mm', bottom: '16mm', left: '16mm', right: '16mm' },
     displayHeaderFooter: true,
-    headerTemplate: '<span></span>',
-    footerTemplate: '<div style="width:100%;font-size:8px;text-align:center;color:#666;"><span class="pageNumber"></span> / <span class="totalPages"></span></div>',
+    // どのページも上端に薄い緑の帯を出す（4系版のデザインに合わせる）
+    headerTemplate: '<div style="position:absolute;top:0;left:0;right:0;height:12mm;background:linear-gradient(#cfe6bd,#ffffff);-webkit-print-color-adjust:exact;print-color-adjust:exact;"></div>',
+    footerTemplate: '<div style="width:100%;font-size:8px;text-align:center;color:#5fb131;font-family:sans-serif;"><span class="pageNumber"></span></div>',
   });
   console.log(`PDF を作りました：${outFile}`);
 } finally {

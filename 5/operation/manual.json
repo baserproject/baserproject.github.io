@@ -14,6 +14,7 @@ _data/manual.yml を、各ページの URL を足して JSON にします。
 {%- for chapter in site.data.manual.chapters %}
     {
       "title": {{ chapter.title | jsonify }},
+      "description": {{ chapter.description | jsonify }},
       "pages": [
 {%- for path in chapter.pages %}
 {%- assign found = site.pages | where: "path", path | first %}

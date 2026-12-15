@@ -1,57 +1,116 @@
-/* ユーザーマニュアル（PDF）の印刷用のスタイル（bin/build-pdf.mjs が読み込みます） */
+/* ユーザーマニュアル（PDF）の印刷用のスタイル（bin/build-pdf.mjs が読み込みます）
+ * 4系版のマニュアルに合わせて、baserCMS のロゴの緑を基調にしています。 */
+
+:root {
+  --green: #5fb131;        /* ロゴの緑 */
+  --green-dark: #3f8a1c;   /* 見出しの文字 */
+  --green-mid: #85b861;    /* 章の帯の上 */
+  --green-light: #eef6e8;  /* 章の帯の下・囲み */
+  --line: #c9e2b8;         /* 見出しの下線 */
+  --text: #333;
+  /* 見出しの歯車のアイコン */
+  --gear: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='8.2' fill='none' stroke='%235fb131' stroke-width='3.6' stroke-dasharray='2.9 2.25'/%3E%3Ccircle cx='12' cy='12' r='6' fill='none' stroke='%235fb131' stroke-width='2.2'/%3E%3C/svg%3E");
+  /* 章の帯の歯車の透かし */
+  --gear-white: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='8.2' fill='none' stroke='%23ffffff' stroke-width='3.6' stroke-dasharray='2.9 2.25'/%3E%3Ccircle cx='12' cy='12' r='6' fill='none' stroke='%23ffffff' stroke-width='2.2'/%3E%3C/svg%3E");
+}
+
+* { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 
 body {
   font-family: "Hiragino Sans", "Noto Sans CJK JP", "Noto Sans JP", sans-serif;
-  font-size: 10.5pt;
-  line-height: 1.75;
-  color: #222;
+  font-size: 10pt;
+  line-height: 1.8;
+  color: var(--text);
 }
 
 /* 表紙 */
 .cover {
-  height: 240mm;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  border-left: 8mm solid #0b8bc5;
-  padding-left: 12mm;
+  height: 262mm;
+  position: relative;
   break-after: page;
 }
-.cover h1 { font-size: 26pt; margin: 0 0 4mm; border: none; }
-.cover .subtitle { font-size: 16pt; margin: 0 0 12mm; }
-.cover .version { font-size: 13pt; color: #0b8bc5; margin: 0; }
-.cover .source { font-size: 9pt; color: #666; margin-top: 40mm; }
+.cover-logo {
+  position: absolute;
+  top: 88mm;
+  left: 18mm;
+  display: flex;
+  align-items: center;
+  gap: 7mm;
+}
+.cover-logo img { width: 34mm; height: auto; }
+.cover-brand { font-size: 34pt; font-weight: bold; color: var(--green); margin: 0; line-height: 1.1; letter-spacing: 0.02em; }
+.cover h1 { font-size: 20pt; color: var(--green-dark); margin: 2mm 0 0; border: none; font-weight: bold; }
+.cover .subtitle { font-size: 12pt; color: #666; margin: 1mm 0 0; }
+.cover .version { position: absolute; right: 8mm; bottom: 40mm; font-size: 11pt; margin: 0; }
+.cover .source { position: absolute; left: 8mm; right: 8mm; bottom: 8mm; font-size: 8pt; color: #888; margin: 0; }
 
 /* 目次 */
 .manual-toc { break-after: page; }
+.manual-toc > h1 { font-size: 18pt; color: var(--green-dark); border-bottom: 2px solid var(--green); padding-bottom: 2mm; }
 .manual-toc ol { list-style: none; padding-left: 0; }
-.manual-toc > ol > li { font-weight: bold; margin-top: 4mm; }
-.manual-toc ol ol { padding-left: 8mm; font-weight: normal; }
+.manual-toc > ol > li { font-weight: bold; font-size: 11pt; margin-top: 5mm; color: var(--green-dark); }
+.manual-toc ol ol { padding-left: 9mm; font-weight: normal; font-size: 10pt; color: var(--text); }
 .manual-toc a { color: inherit; text-decoration: none; }
 
-/* 章の扉 */
-.chapter-title {
-  break-before: page;
-  break-after: page;
-  height: 240mm;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
+/* 章：最初のページの上に、緑の帯と白いカードで章の題名を出す */
+.chapter { break-before: page; }
+/* 紙の端まで広げると、Chrome の印刷では帯が切れて前のページにはみ出すため、余白の内側に置く */
+.chapter-head {
+  margin: 0 0 8mm;
+  padding: 9mm 8mm 8mm 24mm;
+  border-radius: 3mm;
+  background:
+    var(--gear-white) no-repeat -14mm -16mm / 50mm 50mm,
+    linear-gradient(var(--green-mid), var(--green-light));
 }
-.chapter-title .chapter-number { font-size: 48pt; color: #0b8bc5; margin: 0; }
-.chapter-title h1 { font-size: 26pt; border: none; margin: 0; }
+.chapter-head .chapter-card {
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 4mm;
+  padding: 5mm 7mm;
+}
+.chapter-head h1 {
+  font-size: 20pt;
+  margin: 0 0 2mm;
+  padding-bottom: 2mm;
+  border-bottom: 1.5px solid var(--green);
+  color: #222;
+}
+.chapter-head p { font-size: 8.5pt; color: #555; margin: 0; }
 
-/* 各ページ */
+/* 各ページ（運用ガイドの1ページ分） */
 .manual-page { break-before: page; }
-.manual-page h1 { font-size: 18pt; border-bottom: 2px solid #0b8bc5; padding-bottom: 2mm; }
-.manual-page h2 { font-size: 14pt; border-left: 4px solid #0b8bc5; padding-left: 3mm; margin-top: 8mm; break-after: avoid; }
-.manual-page h3 { font-size: 12pt; margin-top: 6mm; break-after: avoid; }
+.chapter > .manual-page:first-of-type { break-before: auto; }
+.manual-page h1 {
+  font-size: 15pt;
+  padding: 0 0 1.5mm 8mm;
+  border-bottom: 1.5px solid var(--line);
+  background: var(--gear) no-repeat left 0.25em / 6mm 6mm;
+  margin: 0 0 4mm;
+}
+.manual-page h2 {
+  font-size: 12.5pt;
+  padding: 0 0 1mm 7mm;
+  border-bottom: 1px solid var(--line);
+  background: var(--gear) no-repeat left 0.3em / 5mm 5mm;
+  margin-top: 8mm;
+  break-after: avoid;
+}
+.manual-page h3 { font-size: 11pt; color: var(--green-dark); margin-top: 6mm; break-after: avoid; }
+.manual-page h4 { font-size: 10pt; margin-top: 4mm; break-after: avoid; }
 .manual-page img { max-width: 100%; height: auto; border: 1px solid #ddd; break-inside: avoid; }
-.manual-page table { border-collapse: collapse; width: 100%; font-size: 9.5pt; break-inside: auto; }
-.manual-page th, .manual-page td { border: 1px solid #ccc; padding: 1.5mm 2mm; vertical-align: top; }
-.manual-page th { background: #f2f7fa; }
+.manual-page table { border-collapse: collapse; width: 100%; font-size: 9pt; break-inside: auto; }
+.manual-page th, .manual-page td { border: 1px solid #d5e6c8; padding: 1.5mm 2mm; vertical-align: top; }
+.manual-page th { background: var(--green-light); color: #333; }
 .manual-page tr { break-inside: avoid; }
-.manual-page pre { background: #f6f6f6; padding: 3mm; font-size: 8.5pt; white-space: pre-wrap; word-break: break-all; break-inside: avoid; }
-.manual-page code { font-size: 9pt; }
-.manual-page a { color: #0b6fa0; }
-.manual-page blockquote { border-left: 3px solid #ccc; margin-left: 0; padding-left: 4mm; color: #555; }
+.manual-page pre { background: #f6f8f4; padding: 3mm; font-size: 8pt; white-space: pre-wrap; word-break: break-all; break-inside: avoid; }
+.manual-page code { font-size: 8.5pt; }
+.manual-page a { color: var(--green-dark); }
+/* 注意書きなどの囲み（4系版の薄い緑の囲みに合わせる） */
+.manual-page blockquote {
+  background: var(--green-light);
+  border-left: 3px solid var(--green);
+  margin: 4mm 0;
+  padding: 2mm 4mm;
+  color: #444;
+}
+.manual-page blockquote p { margin: 1mm 0; }
