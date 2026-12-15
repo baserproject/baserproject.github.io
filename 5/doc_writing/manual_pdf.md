@@ -5,7 +5,10 @@ baserCMS のユーザーマニュアル（PDF）は、[運用ガイド](../opera
 
 最新の PDF は、次の URL で配っています。
 
-<https://github.com/baserproject/baserproject.github.io/releases/download/manual/usermanual.pdf>
+- ブラウザで読むとき：<https://basercms.net/pdf/manual/usermanual.pdf>
+- もとの置き場所（GitHub のリリース）：<https://github.com/baserproject/baserproject.github.io/releases/download/manual/usermanual.pdf>
+
+GitHub のリリースに置いた PDF は、開くと必ずダウンロードになります（GitHub の決まりで、変えられません）。そのため、basercms.net が1日1回リリースから最新の PDF を取ってきて、ブラウザで直接読める形で配っています（下の「[basercms.net に置く](#basercmsnet-に置くサーバーの管理者が一度だけ)」を参照）。
 
 ## サイトのページと PDF の公開の違い
 
@@ -14,7 +17,7 @@ baserCMS のユーザーマニュアル（PDF）は、[運用ガイド](../opera
 | | 公開のしかた | 公開される場所 |
 |---|---|---|
 | サイトのページ | master にマージすると、GitHub Pages が自動で公開します（これまでと同じ） | `https://baserproject.github.io/5/…` |
-| ユーザーマニュアル（PDF） | master にマージすると、GitHub Actions が PDF を作り、リリース「manual」の PDF を置き換えます | 上の URL（[リリースのページ](https://github.com/baserproject/baserproject.github.io/releases/tag/manual)） |
+| ユーザーマニュアル（PDF） | master にマージすると、GitHub Actions が PDF を作り、リリース「manual」の PDF を置き換えます。basercms.net は、1日1回それを取ってきます | [リリースのページ](https://github.com/baserproject/baserproject.github.io/releases/tag/manual)と basercms.net |
 
 「リリース」は、GitHub でソフトの配布ファイルを置くための場所です。ここでは「最新の PDF の置き場所」として使っています。リポジトリのファイルに PDF は入れません（PDF を直すたびに履歴が重くなるのを避けるためです）。
 
@@ -26,6 +29,7 @@ baserCMS のユーザーマニュアル（PDF）は、[運用ガイド](../opera
 4. レビューを受けて、master にマージする
 5. 自動で PDF が作られ、リリースのページの PDF が置き換わる（数分）
 6. 新しい PDF になったことを確かめる
+7. 翌日までに、basercms.net の PDF も新しくなる（自動）
 
 ## 1. ページを書く・直す
 
@@ -104,6 +108,7 @@ master にマージされると、「manual-pdf」がもう一度動き、次の
 1. リポジトリの「Actions」タブを開き、左の「manual-pdf」をクリックします。いちばん上の実行が緑のチェックになっていれば完了です。
 2. [リリースのページ](https://github.com/baserproject/baserproject.github.io/releases/tag/manual)を開きます。説明に書かれた「作った日時」と「もとにしたコミット」が、マージしたときのものになっていることを確かめます。
 3. PDF の URL を開いて、中身を確かめます。ブラウザに古い PDF が残っているときは、再読み込みしてください。
+4. basercms.net の PDF は、1日1回の取り込みのあとで新しくなります。急ぐときは、basercms.net のサーバーの管理者に、取り込みを手で実行してもらいます。
 
 ## うまくいかないとき
 
@@ -118,6 +123,46 @@ master にマージされると、「manual-pdf」がもう一度動き、次の
 
 - 「Resource not accessible by integration」などと出るときは、処理にリポジトリへの書き込みの権限がありません。下の「初めて使うときの準備」を確かめてください。
 - 同じ時間に続けてマージしたときは、古い方の処理が自動で止まり、最後のマージの PDF だけが公開されます。止まった処理は失敗ではありません。
+
+## basercms.net に置く（サーバーの管理者が一度だけ）
+
+basercms.net のサーバーに、1日1回、リリースから最新の PDF を取ってきて置き換える処理（cron）を登録します。GitHub に basercms.net のパスワードや鍵を預ける必要はありません。
+
+1. サーバーに、次の内容のスクリプトを置きます（例：`~/bin/update-usermanual.sh`）。`DEST` は、basercms.net の公開フォルダの `pdf/manual/usermanual.pdf` の場所に合わせます。
+
+   ```shell
+   #!/bin/sh
+   # GitHub のリリースから最新のユーザーマニュアル（PDF）を取ってきて、basercms.net に置く
+   set -eu
+   SRC=https://github.com/baserproject/baserproject.github.io/releases/download/manual/usermanual.pdf
+   DEST=/path/to/basercms.net/pdf/manual/usermanual.pdf
+   TMP="$DEST.new"
+   # 取れたときだけ置き換える（取り損ねても、今の PDF は壊れない）
+   curl -fsSL -o "$TMP" "$SRC"
+   # 中身が PDF かを確かめてから置き換える
+   if head -c 5 "$TMP" | grep -q '%PDF-'; then
+     mv "$TMP" "$DEST"
+   else
+     rm -f "$TMP"
+     echo "PDF ではないファイルが届いたので、置き換えませんでした" >&2
+     exit 1
+   fi
+   ```
+
+2. 実行できるようにして、一度手で動かし、`https://basercms.net/pdf/manual/usermanual.pdf` が新しくなったことを確かめます。
+
+   ```shell
+   chmod +x ~/bin/update-usermanual.sh
+   ~/bin/update-usermanual.sh
+   ```
+
+3. cron に登録します（例：毎日 午前5時）。
+
+   ```shell
+   0 5 * * * $HOME/bin/update-usermanual.sh
+   ```
+
+取り込みを急ぐときは、2 のスクリプトを手で実行します。
 
 ## 初めて使うときの準備（管理者が一度だけ）
 
@@ -134,6 +179,7 @@ master にマージされると、「manual-pdf」がもう一度動き、次の
 - PDF の章の並びと、各章に載せるページは `_data/manual.yml` に書きます。Jekyll がこれを `5/operation/manual.json` に書き出します。
 - `bin/build-pdf.mjs` が、ビルドした `_site` を手元のサーバーで配り、Playwright（Chromium）で各ページの本文（`.contents-body`）を取り出して、表紙・目次・章扉を付けた A4 の PDF にします。`.dev-only` とパンくず・目次は外します。
 - PDF の見た目は `bin/manual-print.css` で決めます。
+- `--compress` を付けると、作った PDF を Ghostscript で小さくします。文字・リンク・しおりはそのままで、写真だけを 200dpi の JPEG にします（約10MB → 約4MB）。自動の処理では、いつも付けています。
 - リリースの PDF の置き換えには `gh release upload --clobber` を使います。リリースは「最新のリリース」の扱いにはしていません。
 
 </div>

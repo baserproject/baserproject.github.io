@@ -12,6 +12,7 @@
 | Git | リポジトリを手元に持ってくる | <https://git-scm.com/> |
 | Docker（Docker Desktop など） | サイトを作る（Jekyll を動かす） | <https://www.docker.com/> |
 | Node.js（20 以上） | PDF を作る（サイトの確認だけなら要りません） | <https://nodejs.org/> |
+| Ghostscript | PDF を小さくする（なくても PDF は作れます） | <https://www.ghostscript.com/>（macOS では `brew install ghostscript`） |
 
 どれも、インターネットにつながった状態で使います（サイトのテーマを GitHub から取得するためです）。
 
@@ -73,6 +74,12 @@
    ```
 
    「PDF を作りました」と出たら完了です。
+
+   公開するときと同じように小さくした PDF を作るときは、最後に `--compress` を付けます。Ghostscript（`gs`）が必要です（macOS では `brew install ghostscript`）。
+
+   ```shell
+   PLAYWRIGHT_MODULE=~/manual-pdf-tools/node_modules/playwright/index.mjs node bin/build-pdf.mjs --site _site --out usermanual.pdf --compress
+   ```
 
 3. リポジトリのフォルダにできた `usermanual.pdf` を開いて、次のことを確かめます。
    - 直したページが、正しい章に入っているか
