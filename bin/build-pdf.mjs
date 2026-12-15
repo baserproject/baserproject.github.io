@@ -7,6 +7,9 @@
 //   1. サイトをビルドする（例：docker compose run --rm app jekyll build --config _config.yml,_config_local.yml）
 //   2. node bin/build-pdf.mjs --site _site --out usermanual.pdf
 //
+// --compress を付けると、作った PDF を Ghostscript（gs）で小さくします（写真を 200dpi の JPEG にする）。
+// 約10MB が約4MB になります。gs の場所を変えるときは、環境変数 GS に gs のパスを指定します。
+//
 // Playwright が必要です。読み込む場所を変えるときは、環境変数 PLAYWRIGHT_MODULE に
 // playwright の index.mjs のパスを指定します（指定しないときは import 'playwright'）。
 
@@ -14,6 +17,8 @@ import http from 'node:http';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { execFile } from 'node:child_process';
+import { promisify } from 'node:util';
 
 const args = Object.fromEntries(
   process.argv.slice(2).reduce((pairs, arg, i, all) => {
@@ -23,6 +28,7 @@ const args = Object.fromEntries(
 );
 const siteDir = path.resolve(args.site ?? '_site');
 const outFile = path.resolve(args.out ?? 'usermanual.pdf');
+const compress = process.argv.includes('--compress');
 const cssFile = path.join(path.dirname(fileURLToPath(import.meta.url)), 'manual-print.css');
 
 const playwrightModule = process.env.PLAYWRIGHT_MODULE
@@ -134,8 +140,9 @@ try {
 </body></html>`;
 
   await page.setContent(html, { waitUntil: 'load' });
+  const rawFile = compress ? outFile.replace(/\.pdf$/, '') + '.raw.pdf' : outFile;
   await page.pdf({
-    path: outFile,
+    path: rawFile,
     format: 'A4',
     printBackground: true,
     outline: true,
@@ -146,7 +153,20 @@ try {
     headerTemplate: '<div style="position:absolute;top:0;left:0;right:0;height:12mm;background:linear-gradient(#cfe6bd,#ffffff);-webkit-print-color-adjust:exact;print-color-adjust:exact;"></div>',
     footerTemplate: '<div style="width:100%;font-size:8px;text-align:center;color:#5fb131;font-family:sans-serif;"><span class="pageNumber"></span></div>',
   });
-  console.log(`PDF を作りました：${outFile}`);
+  if (compress) {
+    // 文字・リンク・しおりはそのままで、写真だけを小さくする
+    await promisify(execFile)(process.env.GS ?? 'gs', [
+      '-q', '-dNOPAUSE', '-dBATCH', '-sDEVICE=pdfwrite', '-dCompatibilityLevel=1.6',
+      '-dDetectDuplicateImages=true',
+      '-dDownsampleColorImages=true', '-dColorImageDownsampleType=/Bicubic', '-dColorImageResolution=200',
+      '-dAutoFilterColorImages=false', '-dColorImageFilter=/DCTEncode', '-dJPEGQ=85',
+      '-dDownsampleGrayImages=true', '-dGrayImageResolution=200',
+      `-sOutputFile=${outFile}`, rawFile,
+    ]);
+    await fs.unlink(rawFile);
+  }
+  const { size } = await fs.stat(outFile);
+  console.log(`PDF を作りました：${outFile}（${(size / 1024 / 1024).toFixed(1)}MB）`);
 } finally {
   await browser.close();
   server.close();
