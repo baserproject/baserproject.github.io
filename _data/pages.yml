@@ -236,6 +236,15 @@
     - path: 5/operation/index.md
       title: 運用ガイド
       description: 管理画面の各機能の使い方など、baserCMS でサイトを運用するためのページの入口です。
+    - path: 5/operation/application/basics.md
+      title: 管理画面の操作の基本
+      description: 管理画面の画面の構成とメニュー、一覧の画面と入力の画面の使い方、ヘルプの出し方を説明します。
+    - path: 5/operation/application/login.md
+      title: ログインとログアウト
+      description: 管理画面へのログインとログアウト、ログイン状態の保存、二段階認証、パスワードを忘れたときの再設定を説明します。
+    - path: 5/operation/application/site_config.md
+      title: システム基本設定
+      description: 管理画面・セキュリティ・外部サービス・エディタ・メールなど、サイト全体にかかわる設定の項目を説明します。
     - path: 5/operation/application/user.md
       title: ユーザー管理
       description: 管理画面のユーザーを追加・編集・削除する方法を説明します。
@@ -251,6 +260,9 @@
     - path: 5/operation/application/contents.md
       title: コンテンツ管理
       description: 固定ページやブログなどのコンテンツを、ツリーの形で作成・移動・削除する方法を説明します。
+    - path: 5/operation/application/uploader.md
+      title: アップロード管理
+      description: 本文に貼る画像やファイルをアップロードして管理する方法と、公開期間・カテゴリ・画像の大きさの設定を説明します。
     - path: 5/operation/application/site.md
       title: サイト管理
       description: 複数のサイトを管理し、サイトごとにテーマやドメインを設定する方法と、サブドメインや別ドメインを使うときの設定を説明します。

@@ -19,6 +19,10 @@ baserCMSを運用する上での基本機能のガイドラインです。
 - [BurgerEditor](./application/burger_editor)
 - [SEO設定](./application/seo)（標準では無効）
 
+### アップロード管理
+
+- [アップロード管理](./application/uploader)
+
 ### 設定
 
 - [システム基本設定](./application/site_config)
