@@ -15,6 +15,11 @@ APIドキュメントについては以下の校正ルール、及び、マニ�
 - [APIドキュメント校正ルール](./api_document_writing_rules)
 - [APIドキュメント作成マニュアル](./api_document_writing_manual)
 
+## ユーザーマニュアル（PDF）
+運用ガイドのページから、ユーザーマニュアル（PDF）を自動で作ります。ページを直してから PDF が新しくなるまでの手順です。
+- [ユーザーマニュアル（PDF）の作り方](./manual_pdf)
+- [手元でサイトと PDF を確かめる](./local_preview)
+
 ## その他
 このドキュメントは、GitHub上で直接更新することも可能です。
 - [GitHub上で直接編集する](./edit_on_github)

@@ -1,0 +1,27 @@
+---
+layout: null
+sitemap: false
+---
+{%- comment -%}
+ユーザーマニュアル（PDF）を作るスクリプト（bin/build-pdf.mjs）が読む、構成のデータです。
+_data/manual.yml を、各ページの URL を足して JSON にします。
+{%- endcomment -%}
+{
+  "title": {{ site.data.manual.title | jsonify }},
+  "subtitle": {{ site.data.manual.subtitle | jsonify }},
+  "version": {{ site.data.manual.version | jsonify }},
+  "chapters": [
+{%- for chapter in site.data.manual.chapters %}
+    {
+      "title": {{ chapter.title | jsonify }},
+      "description": {{ chapter.description | jsonify }},
+      "pages": [
+{%- for path in chapter.pages %}
+{%- assign found = site.pages | where: "path", path | first %}
+        { "path": {{ path | jsonify }}, "url": {% if found %}{{ found.url | jsonify }}{% else %}null{% endif %}, "title": {% if found %}{{ found.title | jsonify }}{% else %}null{% endif %} }{% unless forloop.last %},{% endunless %}
+{%- endfor %}
+      ]
+    }{% unless forloop.last %},{% endunless %}
+{%- endfor %}
+  ]
+}

@@ -1,0 +1,111 @@
+# ユーザーマニュアル（PDF）を作るワークフロー
+#
+# 運用ガイド（5/operation）や画像、マニュアルの構成（_data/manual.yml）が変わると、
+# サイトをビルドして PDF を作ります。手順の説明は 5/doc_writing/manual_pdf.md にあります。
+#
+# - プルリクエストのとき：PDF を作り、確認用に Artifacts（usermanual）として残します。公開はしません
+# - master に入ったとき・手で実行したとき：PDF を作り、リリース「manual」の usermanual.pdf を置き換えます
+#   公開先：https://github.com/baserproject/baserproject.github.io/releases/download/manual/usermanual.pdf
+name: manual-pdf
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - '5/operation/**'
+      - '5/img/**'
+      - '_data/manual.yml'
+      - 'bin/build-pdf.mjs'
+      - 'bin/manual-print.css'
+      - '.github/workflows/manual-pdf.yml'
+  pull_request:
+    paths:
+      - '5/operation/**'
+      - '5/img/**'
+      - '_data/manual.yml'
+      - 'bin/build-pdf.mjs'
+      - 'bin/manual-print.css'
+      - '.github/workflows/manual-pdf.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# 続けてマージしたときに、古い PDF があとから上書きしないよう、同時には1つだけ動かす
+concurrency:
+  group: manual-pdf-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  RELEASE_TAG: manual
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # ローカル（docker compose）と同じイメージと設定でビルドする
+      - name: サイトをビルド
+        run: |
+          docker run --rm \
+            -e JEKYLL_UID=$(id -u) -e JEKYLL_GID=$(id -g) \
+            -v "$PWD:/srv/jekyll" \
+            jekyll/jekyll:pages \
+            sh -c "gem install webrick && jekyll build --config _config.yml,_config_local.yml"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Playwright と日本語のフォント、PDF を小さくする Ghostscript を入れる
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y fonts-noto-cjk ghostscript
+          mkdir -p "$RUNNER_TEMP/pw"
+          cd "$RUNNER_TEMP/pw"
+          npm init -y > /dev/null
+          npm install playwright@1.66.0
+          npx playwright install --with-deps chromium
+
+      - name: PDF を作る
+        env:
+          PLAYWRIGHT_MODULE: ${{ runner.temp }}/pw/node_modules/playwright/index.mjs
+        run: node bin/build-pdf.mjs --site _site --out usermanual.pdf --compress
+
+      # どの場合も、確認用に Artifacts に残す（30日で消える）
+      - uses: actions/upload-artifact@v4
+        with:
+          name: usermanual
+          path: usermanual.pdf
+          retention-days: 30
+
+  publish:
+    # master に入ったとき・手で実行したときだけ公開する（プルリクエストでは公開しない）
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: usermanual
+
+      - name: リリースの PDF を置き換える
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          notes="運用ガイドから自動で作ったユーザーマニュアル（PDF）です。
+          作った日時：$(TZ=Asia/Tokyo date '+%Y-%m-%d %H:%M')（日本時間）
+          もとにしたコミット：${GITHUB_SHA::8}
+
+          作り方と直し方：https://baserproject.github.io/5/doc_writing/manual_pdf"
+          # 初めてのときは、リリースを作る（最新のリリース扱いにはしない）
+          if ! gh release view "$RELEASE_TAG" > /dev/null 2>&1; then
+            gh release create "$RELEASE_TAG" --target "$GITHUB_SHA" \
+              --title "baserCMS ユーザーマニュアル（PDF）" --notes "$notes" --latest=false
+          fi
+          gh release upload "$RELEASE_TAG" usermanual.pdf --clobber
+          gh release edit "$RELEASE_TAG" --notes "$notes"

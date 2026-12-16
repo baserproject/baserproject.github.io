@@ -1,0 +1,60 @@
+# ユーザーマニュアル（PDF）の構成
+#
+# PDF は、運用ガイドのページをこの並びでつなげて作ります（bin/build-pdf.mjs）。
+# マニュアル専用の原稿は持ちません。中身を直すときは、各ページの .md を直してください。
+#
+# - 章の並びは、管理画面の左のメニューの並びに合わせます
+#   （ダッシュボード → コンテンツ管理 → アップロード管理 → ブログ → メールフォーム → 設定）
+# - description は、章の最初のページの見出しの下に出す説明です
+# - pages には、リポジトリの中のファイルのパスを書きます
+# - ページの中で <div class="dev-only" markdown="1"> 〜 </div> で囲んだところは、
+#   開発者向けの補足として PDF から外します（サイトには出ます）
+
+title: baserCMS ユーザーマニュアル
+subtitle: 管理画面の使い方
+version: baserCMS 5系対応版
+
+chapters:
+  - title: 操作の基本
+    description: 管理画面へのログインと、画面の見方、どの画面でも使う操作を説明します。
+    pages:
+      - 5/operation/application/basics.md
+      - 5/operation/application/login.md
+      - 5/operation/application/favorite.md
+      - 5/operation/application/server_cache.md
+  - title: コンテンツ管理
+    description: ホームページを形づくる固定ページやブログなどのコンテンツを、作成・編集・整理する方法を説明します。
+    pages:
+      - 5/operation/application/contents.md
+      - 5/operation/application/burger_editor.md
+      - 5/operation/application/seo.md
+  - title: システム基本設定
+    description: 管理者のメールアドレスや公開状態、メールの送り方など、サイト全体に関わる設定を説明します。
+    pages:
+      - 5/operation/application/site_config.md
+  - title: ユーザー管理
+    description: 管理画面にログインするユーザーと、ユーザーごとに使える機能の決め方を説明します。
+    pages:
+      - 5/operation/application/user.md
+      - 5/operation/application/user_group.md
+      - 5/operation/application/access_rule.md
+  - title: サイト管理
+    description: スマートフォン用や英語用など、メインのサイトとは別のサイトを作る方法を説明します。
+    pages:
+      - 5/operation/application/site.md
+  - title: テーマ管理
+    description: ホームページのデザイン（テーマ）の切り替えと、色やロゴなどの変更方法を説明します。
+    pages:
+      - 5/operation/application/theme.md
+      - 5/operation/application/theme_config.md
+      - 5/operation/application/theme_file.md
+  - title: プラグイン管理
+    description: 機能を追加するプラグインの導入と管理の方法を説明します。標準では無効になっている機能も、ここで有効にします。
+    pages:
+      - 5/operation/application/plugin.md
+  - title: ユーティリティ
+    description: サイドバーなどに並べる部品（ウィジェット）、サイト内検索、エディターのテンプレートの管理方法を説明します。
+    pages:
+      - 5/operation/application/widget_area.md
+      - 5/operation/application/search_index.md
+      - 5/operation/application/editor_template.md
