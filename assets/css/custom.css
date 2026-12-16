@@ -44,7 +44,8 @@ body {
 }
 
 .wrapper {
-  width: 1160px;
+  width: auto;
+  max-width: 1160px;
   margin: 0 auto;
 }
 
