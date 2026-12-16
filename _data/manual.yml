@@ -28,6 +28,10 @@ chapters:
       - 5/operation/application/contents.md
       - 5/operation/application/burger_editor.md
       - 5/operation/application/seo.md
+  - title: ブログ
+    description: お知らせなどの記事を書いて公開するブログの使い方と、カテゴリ・タグ・コメント・設定の管理方法を説明します。
+    pages:
+      - 5/operation/application/blog.md
   - title: システム基本設定
     description: 管理者のメールアドレスや公開状態、メールの送り方など、サイト全体に関わる設定を説明します。
     pages:
