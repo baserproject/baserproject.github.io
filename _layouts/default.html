@@ -70,7 +70,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         {% if page.url contains '/5/ucmitz/' %}
           {% include menu_contributing.html %}
         {% else %}
-		<div class="local-navi">
+		<button type="button" class="menu-toggle" aria-expanded="false" aria-controls="local-navi">メニュー</button>
+		<div class="local-navi" id="local-navi">
           {% include menu_guide.html %}
 		</div>
         {% endif %}

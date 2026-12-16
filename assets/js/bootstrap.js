@@ -33,6 +33,12 @@ $(".local-navi a").each(function(){
 	}
 });
 
+// 狭い画面では、メニューをボタンで開け閉めする
+$('.menu-toggle').click(function() {
+  const isOpen = $('.local-navi').toggleClass('is-open').hasClass('is-open');
+  $(this).attr('aria-expanded', isOpen ? 'true' : 'false');
+});
+
 $(".local-navi .current")[0].scrollIntoView({
 	block: 'start'
 });
