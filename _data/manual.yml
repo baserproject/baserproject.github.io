@@ -36,6 +36,10 @@ chapters:
     description: お知らせなどの記事を書いて公開するブログの使い方と、カテゴリ・タグ・コメント・設定の管理方法を説明します。
     pages:
       - 5/operation/application/blog.md
+  - title: メールフォーム
+    description: お問い合わせなどの入力フォームを作って、送られた内容をメールと管理画面で受け取る方法を説明します。
+    pages:
+      - 5/operation/application/mail.md
   - title: システム基本設定
     description: 管理者のメールアドレスや公開状態、メールの送り方など、サイト全体に関わる設定を説明します。
     pages:
