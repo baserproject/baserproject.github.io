@@ -26,6 +26,9 @@
     - path: 5/functions/bc-custom-content/index.md
       title: カスタムコンテンツ
       description: 管理画面でフィールドを定義して、独自のコンテンツの管理画面と公開ページを作るカスタムコンテンツ機能を説明します。
+    - path: 5/functions/bc-mcp/index.md
+      title: AIエージェント連携（BcMcp）
+      description: AIエージェント連携（BcMcp）のサーバーの準備、接続の窓口、利用できるツール、設定とログを、サイトを作る人向けに説明します。
     - path: 5/functions/baser-core/rest_api.md
       title: REST API
       description: 外部からコンテンツを取得・更新するための REST API の概要と、認証の仕組みを説明します。

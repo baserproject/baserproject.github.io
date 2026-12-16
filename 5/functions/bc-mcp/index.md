@@ -1,0 +1,93 @@
+# AIエージェント連携（BcMcp）
+
+AIエージェント連携の、サーバーの準備と仕組みを説明します。サイトを作る人やサーバーを管理する人に向けたページです。管理画面での使い方とAIエージェントの設定は、運用ガイドの「[AIエージェント連携](../../operation/application/ai_agent)」を見てください。
+
+このページの内容は baserCMS 5.4.3 の BcMcp プラグインで確かめています。
+
+## 仕組みの概要
+BcMcp プラグインは、baserCMS を MCP（Model Context Protocol）のサーバーにします。AIエージェントは HTTP で baserCMS につなぎ、OAuth 2.0 で認可を受けてから、ツール（固定ページやブログ記事を操作する機能）を呼び出します。
+
+MCPサーバーは、baserCMS へのリクエストの中で動きます。常駐するプロセスを立てる必要はありません。
+
+## サーバーの準備
+### HTTPS で公開する
+AIエージェントをつなぐには、サイトを HTTPS で公開している必要があります。多くのAIエージェントは、自己署名証明書のサーバーにつなげません。正式な証明書を設置してください。
+
+### 書き込みの権限
+BcMcp をインストールするとき、次のファイルに書き込みます。ルート直下の「config」フォルダと「config/.env」に、書き込みの権限を付けてからインストールしてください。
+
+| ファイル | 書き込む内容 |
+|---|---|
+| `config/.env` | `OAUTH2_ENC_KEY`（OAuth 2.0 で使う暗号化キー）、`USE_CORE_API=true`、`USE_CORE_ADMIN_API=true` |
+| `config/jwt.pem` | Web API の認証に使う鍵。無いときだけ作ります |
+
+```shell
+chmod 777 config
+chmod 666 config/.env
+```
+
+`OAUTH2_ENC_KEY` を書き込めなかったときは、インストールが失敗します。理由はログに記録されます。
+
+`USE_CORE_API` と `USE_CORE_ADMIN_API` を書き込むので、BcMcp をインストールすると、Web API も有効になります。Web API については「[REST API](../baser-core/rest_api)」を見てください。
+
+## 接続の窓口
+BcMcp は、次の URL を用意します。
+
+| URL | 用途 |
+|---|---|
+| `/bc-mcp` | MCPサーバーの接続先（AIエージェント設定用URL）。`/mcp` でも同じものにつながります |
+| `/.well-known/oauth-protected-resource` | 保護リソースのメタデータ |
+| `/.well-known/oauth-authorization-server` | 認可サーバーのメタデータ |
+| `/bc-mcp/oauth2/register` | 動的クライアント登録 |
+| `/bc-mcp/oauth2/authorize` | 認可。ログインしたユーザーが「許可」を押す画面です |
+| `/bc-mcp/oauth2/token` | トークンの発行 |
+
+AIエージェントには `/bc-mcp` だけを登録します。ほかの URL は、AIエージェントがメタデータを読んで自動で使います。
+
+## 利用できるツール
+5.4.3 の BcMcp が提供するツールは次のとおりです。管理画面の「MCPサーバー管理」の「利用可能なツール」でも確かめられます。
+
+| 対象 | ツール |
+|---|---|
+| サーバーの情報 | `serverInfo` |
+| 固定ページ | `getPages` `getPage` `addPage` `editPage` `deletePage` |
+| ブログ | `getBlogContents` `getBlogContent` `addBlogContent` `editBlogContent` `deleteBlogContent` |
+| ブログ記事 | `getBlogPosts` `getBlogPost` `addBlogPost` `editBlogPost` `deleteBlogPost` |
+| ブログカテゴリ | `getBlogCategories` `getBlogCategory` `addBlogCategory` `editBlogCategory` `deleteBlogCategory` |
+| ブログタグ | `getBlogTags` `getBlogTag` `addBlogTag` `editBlogTag` `deleteBlogTag` |
+| カスタムコンテンツ | `getCustomContents` `getCustomContent` `addCustomContent` `editCustomContent` `deleteCustomContent` |
+| カスタムエントリー | `getCustomEntries` `getCustomEntry` `addCustomEntry` `editCustomEntry` `deleteCustomEntry` |
+| カスタムフィールド | `getCustomFields` `getCustomField` `addCustomField` `editCustomField` `deleteCustomField` |
+| カスタムテーブル | `getCustomTables` `getCustomTable` `addCustomTable` `editCustomTable` `deleteCustomTable` |
+| カスタムリンク | `getCustomLinks` `getCustomLink` `addCustomLink` `editCustomLink` `deleteCustomLink` |
+
+ツールは、連携を許可したユーザーの権限で動きます。権限は Admin Web API の設定に従います。設定のしかたは、運用ガイドの「[AIエージェント連携](../../operation/application/ai_agent)」の「権限について」を見てください。
+
+## 設定
+BcMcp の設定は、プラグインの `config/setting.php` の `BcMcp` キーにあります。
+
+| キー | 標準の値 | 内容 |
+|---|---|---|
+| `allowedOrigins` | `[]` | ブラウザから送られた Origin ヘッダを許可するリスト。空のときは、自サイトのオリジン（`SITE_URL`）だけを許可します。Origin ヘッダの無いリクエスト（サーバーどうしの通信）は確かめません |
+| `availableServers` | `BaserCore`・`BcBlog`・`BcCustomContent` | 提供するMCPサーバー（ツールのまとまり）の一覧 |
+| `registration.maxPerHour` | `10` | 同じ IP アドレスから、1時間に動的クライアント登録できる件数 |
+| `registration.unusedClientRetentionDays` | `30` | 一度も認可に使われなかったクライアントを残しておく日数 |
+
+## ログ
+MCPサーバーのログは `logs/mcp.log` に記録されます（info と error）。接続がうまくいかないときは、管理画面の「MCPサーバー管理」の「直近の接続状況」とあわせて確かめてください。
+
+## Visual Studio Code から使う
+Visual Studio Code では、`mcp.json` に次のように書きます。ファイルの場所は、ユーザーの設定か、プロジェクトの `.vscode` フォルダです。
+
+```json
+{
+    "servers": {
+        "basercms": {
+            "url": "AIエージェント設定用URL",
+            "type": "http"
+        }
+    }
+}
+```
+
+ほかのMCPクライアントでも、HTTP での接続に対応していれば使えます。「AIエージェント設定用URL」をMCPサーバーの URL として登録してください。
