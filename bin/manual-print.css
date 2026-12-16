@@ -41,7 +41,9 @@ body {
 .cover-brand { font-size: 34pt; font-weight: bold; color: var(--green); margin: 0; line-height: 1.1; letter-spacing: 0.02em; }
 .cover h1 { font-size: 20pt; color: var(--green-dark); margin: 2mm 0 0; border: none; font-weight: bold; }
 .cover .subtitle { font-size: 12pt; color: #666; margin: 1mm 0 0; }
-.cover .version { position: absolute; right: 8mm; bottom: 40mm; font-size: 11pt; margin: 0; }
+.cover .cover-version { position: absolute; right: 8mm; bottom: 40mm; text-align: right; }
+.cover .version { font-size: 11pt; margin: 0; }
+.cover .checked, .cover .built { font-size: 8.5pt; color: #666; margin: 1.5mm 0 0; }
 .cover .source { position: absolute; left: 8mm; right: 8mm; bottom: 8mm; font-size: 8pt; color: #888; margin: 0; }
 
 /* 目次 */

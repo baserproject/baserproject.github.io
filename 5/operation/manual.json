@@ -10,6 +10,7 @@ _data/manual.yml を、各ページの URL を足して JSON にします。
   "title": {{ site.data.manual.title | jsonify }},
   "subtitle": {{ site.data.manual.subtitle | jsonify }},
   "version": {{ site.data.manual.version | jsonify }},
+  "checked": {{ site.data.manual.checked | jsonify }},
   "chapters": [
 {%- for chapter in site.data.manual.chapters %}
     {
