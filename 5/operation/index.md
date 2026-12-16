@@ -21,6 +21,7 @@ baserCMSを運用する上での基本機能のガイドラインです。
 - [ブログ](./application/blog)
 - [メールフォーム](./application/mail)
 - [カスタムコンテンツ](./application/custom_content)（標準では無効）
+- [リンク](./application/content_link)（標準では無効）
 - [SEO設定](./application/seo)（標準では無効）
 
 ### アップロード管理

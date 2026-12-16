@@ -296,6 +296,9 @@
     - path: 5/operation/application/custom_content.md
       title: カスタムコンテンツ
       description: 求人情報や商品紹介など、決まった項目を持つ情報を、フィールドとテーブルを組み合わせて作り、一覧と詳細のページで公開する方法を説明します。
+    - path: 5/operation/application/content_link.md
+      title: リンク
+      description: コンテンツ管理のツリーにほかのサイトやサイト内のページへのリンクを置き、公開側のメニューに並べる方法を説明します。
     - path: 5/operation/application/seo.md
       title: SEO設定
       description: コンテンツやブログ記事に、ディスクリプションや OGP などのメタタグを設定する方法を説明します。
