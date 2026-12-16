@@ -27,6 +27,7 @@ chapters:
     pages:
       - 5/operation/application/contents.md
       - 5/operation/application/burger_editor.md
+      - 5/operation/application/ckeditor.md
       - 5/operation/application/seo.md
   - title: ブログ
     description: お知らせなどの記事を書いて公開するブログの使い方と、カテゴリ・タグ・コメント・設定の管理方法を説明します。

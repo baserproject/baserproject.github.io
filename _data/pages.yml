@@ -299,6 +299,9 @@
     - path: 5/operation/application/burger_editor.md
       title: BurgerEditor
       description: ブロックを積み上げて本文を作るエディター BurgerEditor の使い方を説明します。
+    - path: 5/operation/application/ckeditor.md
+      title: CKEditor
+      description: ボタンで書式や表、画像を指定しながら本文を書くエディター CKEditor の使い方と、固定ページの本稿・草稿を説明します。
     - path: 5/operation/application/ai_agent.md
       title: AIエージェント連携
       description: Claude や ChatGPT などの AI エージェントから、会話でサイトのコンテンツを作成・編集できるようにする方法を説明します。

@@ -17,6 +17,7 @@ baserCMSを運用する上での基本機能のガイドラインです。
 
 - [コンテンツ管理](./application/contents)
 - [BurgerEditor](./application/burger_editor)
+- [CKEditor](./application/ckeditor)
 - [ブログ](./application/blog)
 - [SEO設定](./application/seo)（標準では無効）
 
