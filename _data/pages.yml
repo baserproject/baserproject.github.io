@@ -242,9 +242,24 @@
     - path: 5/operation/application/login.md
       title: ログインとログアウト
       description: 管理画面へのログインとログアウト、ログイン状態の保存、二段階認証、パスワードを忘れたときの再設定を説明します。
-    - path: 5/operation/application/site_config.md
-      title: システム基本設定
-      description: 管理画面・セキュリティ・外部サービス・エディタ・メールなど、サイト全体にかかわる設定の項目を説明します。
+    - path: 5/operation/application/burger_editor.md
+      title: BurgerEditor
+      description: ブロックを積み上げて本文を作るエディター BurgerEditor の使い方を説明します。
+    - path: 5/operation/application/ckeditor.md
+      title: CKEditor
+      description: ボタンで書式や表、画像を指定しながら本文を書くエディター CKEditor の使い方と、固定ページの本稿・草稿を説明します。
+    - path: 5/operation/application/contents.md
+      title: コンテンツ管理
+      description: 固定ページ・フォルダー・エイリアスなどのコンテンツを、ツリーの形で作成・編集・並べ替え・削除する方法と、編集画面の共通の項目、ゴミ箱の使い方を説明します。
+    - path: 5/operation/application/uploader.md
+      title: アップロード管理
+      description: 本文に貼る画像やファイルをアップロードして管理する方法と、公開期間・カテゴリ・画像の大きさの設定を説明します。
+    - path: 5/operation/application/blog.md
+      title: ブログ
+      description: ブログの記事・カテゴリ・タグ・コメントの管理と、ブログの設定、公開側のページの URL を説明します。
+    - path: 5/operation/application/mail.md
+      title: メールフォーム
+      description: お問い合わせなどのメールフォームの受信メール・フィールド・設定の管理と、送られたメールの届き方を説明します。
     - path: 5/operation/application/user.md
       title: ユーザー管理
       description: 管理画面のユーザーを追加・編集・削除する方法を説明します。
@@ -254,66 +269,51 @@
     - path: 5/operation/application/access_rule.md
       title: アクセスルール管理
       description: ユーザーグループごとに、URL や機能へのアクセスを許可・禁止するルールを管理画面で設定する方法を説明します。
-    - path: 5/operation/application/favorite.md
-      title: お気に入り
-      description: よく使う画面へのショートカットを、管理画面のサイドバーに追加する方法を説明します。
-    - path: 5/operation/application/contents.md
-      title: コンテンツ管理
-      description: 固定ページ・フォルダー・エイリアスなどのコンテンツを、ツリーの形で作成・編集・並べ替え・削除する方法と、編集画面の共通の項目、ゴミ箱の使い方を説明します。
-    - path: 5/operation/application/blog.md
-      title: ブログ
-      description: ブログの記事・カテゴリ・タグ・コメントの管理と、ブログの設定、公開側のページの URL を説明します。
-    - path: 5/operation/application/mail.md
-      title: メールフォーム
-      description: お問い合わせなどのメールフォームの受信メール・フィールド・設定の管理と、送られたメールの届き方を説明します。
-    - path: 5/operation/application/uploader.md
-      title: アップロード管理
-      description: 本文に貼る画像やファイルをアップロードして管理する方法と、公開期間・カテゴリ・画像の大きさの設定を説明します。
-    - path: 5/operation/application/site.md
-      title: サイト管理
-      description: 複数のサイトを管理し、サイトごとにテーマやドメインを設定する方法と、サブドメインや別ドメインを使うときの設定を説明します。
-    - path: 5/operation/application/plugin.md
-      title: プラグイン管理
-      description: プラグインのインストール、アップデート、無効化の方法を説明します。
+    - path: 5/operation/application/widget_area.md
+      title: ウィジェットエリア管理
+      description: サイドバーなどに出すウィジェットを、管理画面から追加・並び替え・削除する方法を説明します。
     - path: 5/operation/application/theme.md
       title: テーマ管理
       description: テーマのインストール、初期データの読み込み、テーマの編集について説明します。
-    - path: 5/operation/application/server_cache.md
-      title: サーバーキャッシュ
-      description: 表示を速くするサーバーキャッシュの仕組みと保存場所、キャッシュの削除と無効化の方法を説明します。
     - path: 5/operation/application/theme_config.md
       title: テーマ設定
       description: テーマカラー、ロゴ、メインイメージを管理画面から変える方法を説明します。
-    - path: 5/operation/application/theme_file.md
-      title: テーマファイル管理
-      description: テーマのテンプレート、CSS、画像などを管理画面から閲覧・編集する方法を説明します。
+    - path: 5/operation/application/plugin.md
+      title: プラグイン管理
+      description: プラグインのインストール、アップデート、無効化の方法を説明します。
+    - path: 5/operation/application/site_config.md
+      title: システム基本設定
+      description: 管理画面・セキュリティ・外部サービス・エディタ・メールなど、サイト全体にかかわる設定の項目を説明します。
+    - path: 5/operation/application/site.md
+      title: サイト管理
+      description: 複数のサイトを管理し、サイトごとにテーマやドメインを設定する方法と、サブドメインや別ドメインを使うときの設定を説明します。
     - path: 5/operation/application/utility.md
       title: ユーティリティ
       description: キャッシュの削除やツリー構造の修復、環境情報の確認、データのバックアップ・復元・初期化、ログの取得と削除の方法を説明します。
     - path: 5/operation/application/search_index.md
       title: 検索インデックス管理
       description: サイト内検索の結果に出るページ（検索インデックス）を管理する方法を説明します。
+    - path: 5/operation/application/server_cache.md
+      title: サーバーキャッシュ
+      description: 表示を速くするサーバーキャッシュの仕組みと保存場所、キャッシュの削除と無効化の方法を説明します。
+    - path: 5/operation/application/favorite.md
+      title: お気に入り
+      description: よく使う画面へのショートカットを、管理画面のサイドバーに追加する方法を説明します。
+    - path: 5/operation/application/seo.md
+      title: SEO設定
+      description: コンテンツやブログ記事に、ディスクリプションや OGP などのメタタグを設定する方法を説明します。
+    - path: 5/operation/application/editor_template.md
+      title: エディターテンプレート管理
+      description: よく使うレイアウトを雛形として登録し、エディター（CKEditor）から本文に入れる方法を説明します。
+    - path: 5/operation/application/theme_file.md
+      title: テーマファイル管理
+      description: テーマのテンプレート、CSS、画像などを管理画面から閲覧・編集する方法を説明します。
     - path: 5/operation/application/custom_content.md
       title: カスタムコンテンツ
       description: 求人情報や商品紹介など、決まった項目を持つ情報を、フィールドとテーブルを組み合わせて作り、一覧と詳細のページで公開する方法を説明します。
     - path: 5/operation/application/content_link.md
       title: リンク
       description: コンテンツ管理のツリーにほかのサイトやサイト内のページへのリンクを置き、公開側のメニューに並べる方法を説明します。
-    - path: 5/operation/application/seo.md
-      title: SEO設定
-      description: コンテンツやブログ記事に、ディスクリプションや OGP などのメタタグを設定する方法を説明します。
-    - path: 5/operation/application/widget_area.md
-      title: ウィジェットエリア管理
-      description: サイドバーなどに出すウィジェットを、管理画面から追加・並び替え・削除する方法を説明します。
-    - path: 5/operation/application/editor_template.md
-      title: エディターテンプレート管理
-      description: よく使うレイアウトを雛形として登録し、エディター（CKEditor）から本文に入れる方法を説明します。
-    - path: 5/operation/application/burger_editor.md
-      title: BurgerEditor
-      description: ブロックを積み上げて本文を作るエディター BurgerEditor の使い方を説明します。
-    - path: 5/operation/application/ckeditor.md
-      title: CKEditor
-      description: ボタンで書式や表、画像を指定しながら本文を書くエディター CKEditor の使い方と、固定ページの本稿・草稿を説明します。
     - path: 5/operation/application/ai_agent.md
       title: AIエージェント連携
       description: Claude や ChatGPT などの AI エージェントから、会話でサイトのコンテンツを作成・編集できるようにする方法を説明します。
