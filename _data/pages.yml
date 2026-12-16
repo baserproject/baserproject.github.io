@@ -259,7 +259,7 @@
       description: よく使う画面へのショートカットを、管理画面のサイドバーに追加する方法を説明します。
     - path: 5/operation/application/contents.md
       title: コンテンツ管理
-      description: 固定ページやブログなどのコンテンツを、ツリーの形で作成・移動・削除する方法を説明します。
+      description: 固定ページ・フォルダー・エイリアスなどのコンテンツを、ツリーの形で作成・編集・並べ替え・削除する方法と、編集画面の共通の項目、ゴミ箱の使い方を説明します。
     - path: 5/operation/application/blog.md
       title: ブログ
       description: ブログの記事・カテゴリ・タグ・コメントの管理と、ブログの設定、公開側のページの URL を説明します。
