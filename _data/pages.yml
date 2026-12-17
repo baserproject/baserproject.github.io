@@ -317,6 +317,9 @@
     - path: 5/operation/update.md
       title: バージョンアップガイド
       description: アップデートの実行方法と、そのとき行われる処理（プログラム、データベース、アップデートスクリプト）、メジャーバージョンアップ、プラグインのバージョンアップを説明します。
+    - path: 5/operation/life_cycle.md
+      title: ライフサイクル
+      description: baserCMS の版ごとのサポートの方針（古いメジャーバージョンのメンテナンス期間）と、主な版のリリース日、4系の最終リリースを説明します。
     - path: 5/migration/ver51_migration.md
       title: baserCMS v5.1.0 アップデートガイド
       description: 5.0系から5.1.0にアップデートするための、通常とは異なる手順を説明します。
