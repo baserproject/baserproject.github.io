@@ -287,6 +287,9 @@
     - path: 5/operation/application/theme_file.md
       title: テーマファイル管理
       description: テーマのテンプレート、CSS、画像などを管理画面から閲覧・編集する方法を説明します。
+    - path: 5/operation/application/utility.md
+      title: ユーティリティ
+      description: キャッシュの削除やツリー構造の修復、環境情報の確認、データのバックアップ・復元・初期化、ログの取得と削除の方法を説明します。
     - path: 5/operation/application/search_index.md
       title: 検索インデックス管理
       description: サイト内検索の結果に出るページ（検索インデックス）を管理する方法を説明します。

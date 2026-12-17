@@ -65,8 +65,9 @@ chapters:
     pages:
       - 5/operation/application/plugin.md
   - title: ユーティリティ
-    description: サイドバーなどに並べる部品（ウィジェット）、サイト内検索、エディターのテンプレートの管理方法を説明します。
+    description: データのバックアップやログの取得など、サイトを保守するための機能と、サイドバーなどに並べる部品（ウィジェット）、サイト内検索、エディターのテンプレートの管理方法を説明します。
     pages:
+      - 5/operation/application/utility.md
       - 5/operation/application/widget_area.md
       - 5/operation/application/search_index.md
       - 5/operation/application/editor_template.md

@@ -36,6 +36,7 @@ baserCMSを運用する上での基本機能のガイドラインです。
 - [テーマ設定](./application/theme_config)
 - [テーマファイル管理](./application/theme_file)（標準では無効）
 - [プラグイン管理](./application/plugin)
+- [ユーティリティ](./application/utility)
 - [ウィジェットエリア管理](./application/widget_area)
 - [検索インデックス管理](./application/search_index)
 - [エディターテンプレート管理](./application/editor_template)（標準では無効）
