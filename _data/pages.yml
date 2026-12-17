@@ -247,13 +247,13 @@
       description: 管理画面へのログインとログアウト、ログイン状態の保存、二段階認証、パスワードを忘れたときの再設定を説明します。
     - path: 5/operation/application/burger_editor.md
       title: BurgerEditor
-      description: ブロックを積み上げて本文を作るエディター BurgerEditor の使い方を説明します。
+      description: ブロックを積み上げて本文を作るエディタ BurgerEditor の使い方を説明します。
     - path: 5/operation/application/ckeditor.md
       title: CKEditor
-      description: ボタンで書式や表、画像を指定しながら本文を書くエディター CKEditor の使い方と、固定ページの本稿・草稿を説明します。
+      description: ボタンで書式や表、画像を指定しながら本文を書くエディタ CKEditor の使い方と、固定ページの本稿・草稿を説明します。
     - path: 5/operation/application/contents.md
       title: コンテンツ管理
-      description: 固定ページ・フォルダー・エイリアスなどのコンテンツを、ツリーの形で作成・編集・並べ替え・削除する方法と、編集画面の共通の項目、ゴミ箱の使い方を説明します。
+      description: 固定ページ・フォルダ・エイリアスなどのコンテンツを、ツリーの形で作成・編集・並べ替え・削除する方法と、編集画面の共通の項目、ゴミ箱の使い方を説明します。
     - path: 5/operation/application/uploader.md
       title: アップロード管理
       description: 本文に貼る画像やファイルをアップロードして管理する方法と、公開期間・カテゴリ・画像の大きさの設定を説明します。
@@ -306,8 +306,8 @@
       title: SEO設定
       description: コンテンツやブログ記事に、ディスクリプションや OGP などのメタタグを設定する方法を説明します。
     - path: 5/operation/application/editor_template.md
-      title: エディターテンプレート管理
-      description: よく使うレイアウトを雛形として登録し、エディター（CKEditor）から本文に入れる方法を説明します。
+      title: エディタテンプレート管理
+      description: よく使うレイアウトを雛形として登録し、エディタ（CKEditor）から本文に入れる方法を説明します。
     - path: 5/operation/application/theme_file.md
       title: テーマファイル管理
       description: テーマのテンプレート、CSS、画像などを管理画面から閲覧・編集する方法を説明します。

@@ -66,7 +66,7 @@ baserCMSを運用する上での基本機能のガイドラインです。
 
 - [お気に入り](./application/favorite)
 - [SEO設定](./application/seo)
-- [エディターテンプレート管理](./application/editor_template)
+- [エディタテンプレート管理](./application/editor_template)
 - [テーマファイル管理](./application/theme_file)
 - [カスタムコンテンツ](./application/custom_content)
 - [リンク](./application/content_link)
