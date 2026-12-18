@@ -48,7 +48,7 @@ URL・タイトル・公開状態・オプションなど、コンテンツ管�
 
 <div class="dev-only" markdown="1">
 
-## 開発者向けの補足
+## 開発者向けの情報
 
 - リンクの URL を開くと、テンプレート `BcContentLink/ContentLinks/view.php` が JavaScript でリンク先に移します。標準のテンプレートは、テーマ bc-front の `templates/plugin/BcContentLink/ContentLinks/view.php` です
 - 公開側のメニューは、リンク先の URL ではなく、リンクそのものの URL（例：`/basercms`）へのリンクになります。「別ウィンドウ開く」は、メニューのリンクに `target="_blank"` を付けます（bc-front の `element/global_menu.php` など）
