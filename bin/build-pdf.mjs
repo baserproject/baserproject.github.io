@@ -120,6 +120,8 @@ try {
     </li>`).join('');
 
   const css = await fs.readFile(cssFile, 'utf8');
+  // 表紙に入れる作成日（日本時間）
+  const builtDate = new Intl.DateTimeFormat('ja-JP', { timeZone: 'Asia/Tokyo', year: 'numeric', month: 'long', day: 'numeric' }).format(new Date());
   const html = `<!DOCTYPE html>
 <html lang="ja"><head><meta charset="UTF-8"><base href="${origin}/"><title>${escapeHtml(manual.title)}</title><style>${css}</style></head>
 <body>
@@ -132,7 +134,11 @@ try {
         <p class="subtitle">${escapeHtml(manual.subtitle ?? '')}</p>
       </div>
     </div>
-    <p class="version">${escapeHtml(manual.version ?? '')}</p>
+    <div class="cover-version">
+      <p class="version">${escapeHtml(manual.version ?? '')}</p>
+      ${manual.checked ? `<p class="checked">${escapeHtml(manual.checked)}</p>` : ''}
+      <p class="built">作成日：${builtDate}</p>
+    </div>
     <p class="source">このマニュアルは、baserCMS 公式ガイドの運用ガイド（https://baserproject.github.io/5/operation/）から作っています。</p>
   </section>
   <nav class="manual-toc"><h1>目次</h1><ol>${toc}</ol></nav>

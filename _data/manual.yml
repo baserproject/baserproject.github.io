@@ -3,8 +3,9 @@
 # PDF は、運用ガイドのページをこの並びでつなげて作ります（bin/build-pdf.mjs）。
 # マニュアル専用の原稿は持ちません。中身を直すときは、各ページの .md を直してください。
 #
-# - 章の並びは、管理画面の左のメニューの並びに合わせます
-#   （ダッシュボード → コンテンツ管理 → アップロード管理 → ブログ → メールフォーム → 設定）
+# - 章の並びは、4系のユーザーマニュアルと同じく作業の順番にします（運用ガイドの一覧 5/operation/index.md と同じ並び）
+# - 標準では無効の機能は、最後の「有効にすると便利な機能」の章に集めます
+# - version は表紙に大きく出す対象の版、checked はその下に出す確かめた版です。表紙には PDF を作った日も自動で入ります
 # - description は、章の最初のページの見出しの下に出す説明です
 # - pages には、リポジトリの中のファイルのパスを書きます
 # - ページの中で <div class="dev-only" markdown="1"> 〜 </div> で囲んだところは、
@@ -12,7 +13,9 @@
 
 title: baserCMS ユーザーマニュアル
 subtitle: 管理画面の使い方
-version: baserCMS 5系対応版
+version: baserCMS 5.4系対応版
+# 表紙の版の下に出す、確かめた版の行です。確かめ直したら、版と年月を書き換えてください
+checked: 画面と内容は baserCMS 5.4.3 で確かめています（2026年12月）
 
 chapters:
   - title: 操作の基本
@@ -20,17 +23,15 @@ chapters:
     pages:
       - 5/operation/application/basics.md
       - 5/operation/application/login.md
-      - 5/operation/application/favorite.md
-      - 5/operation/application/server_cache.md
-  - title: コンテンツ管理
-    description: ホームページを形づくる固定ページやブログなどのコンテンツを、作成・編集・整理する方法を説明します。
+  - title: エディタの使い方
+    description: 固定ページやブログ記事の本文を書くエディタ（BurgerEditor と CKEditor）の使い方を説明します。
     pages:
-      - 5/operation/application/contents.md
       - 5/operation/application/burger_editor.md
       - 5/operation/application/ckeditor.md
-      - 5/operation/application/custom_content.md
-      - 5/operation/application/content_link.md
-      - 5/operation/application/seo.md
+  - title: コンテンツ管理
+    description: ホームページを形づくる固定ページやフォルダなどのコンテンツを、作成・編集・整理する方法を説明します。
+    pages:
+      - 5/operation/application/contents.md
   - title: アップロード管理
     description: 本文に貼る画像やファイルをアップロードして管理する方法と、公開期間・カテゴリ・画像の大きさの設定を説明します。
     pages:
@@ -43,34 +44,43 @@ chapters:
     description: お問い合わせなどの入力フォームを作って、送られた内容をメールと管理画面で受け取る方法を説明します。
     pages:
       - 5/operation/application/mail.md
-  - title: システム基本設定
-    description: 管理者のメールアドレスや公開状態、メールの送り方など、サイト全体に関わる設定を説明します。
-    pages:
-      - 5/operation/application/site_config.md
   - title: ユーザー管理
     description: 管理画面にログインするユーザーと、ユーザーごとに使える機能の決め方を説明します。
     pages:
       - 5/operation/application/user.md
       - 5/operation/application/user_group.md
       - 5/operation/application/access_rule.md
-  - title: サイト管理
-    description: スマートフォン用や英語用など、メインのサイトとは別のサイトを作る方法を説明します。
+  - title: ウィジェットエリア
+    description: サイドバーなどに並べる部品（ウィジェット）の追加・並び替えと、表示する場所の決め方を説明します。
     pages:
-      - 5/operation/application/site.md
+      - 5/operation/application/widget_area.md
   - title: テーマ管理
     description: ホームページのデザイン（テーマ）の切り替えと、色やロゴなどの変更方法を説明します。
     pages:
       - 5/operation/application/theme.md
       - 5/operation/application/theme_config.md
-      - 5/operation/application/theme_file.md
   - title: プラグイン管理
     description: 機能を追加するプラグインの導入と管理の方法を説明します。標準では無効になっている機能も、ここで有効にします。
     pages:
       - 5/operation/application/plugin.md
+  - title: サイトの設定
+    description: 管理者のメールアドレスや公開状態など、サイト全体に関わる設定と、英語用などの別のサイトを作る方法を説明します。
+    pages:
+      - 5/operation/application/site_config.md
+      - 5/operation/application/site.md
   - title: ユーティリティ
-    description: データのバックアップやログの取得など、サイトを保守するための機能と、サイドバーなどに並べる部品（ウィジェット）、サイト内検索、エディターのテンプレートの管理方法を説明します。
+    description: データのバックアップやログの取得、サイト内検索、サーバーキャッシュなど、サイトを保守するための機能を説明します。
     pages:
       - 5/operation/application/utility.md
-      - 5/operation/application/widget_area.md
       - 5/operation/application/search_index.md
+      - 5/operation/application/server_cache.md
+  - title: 有効にすると便利な機能
+    description: 標準のインストールでは無効になっている機能です。使うときは、先に「プラグイン管理」でプラグインをインストールしてください。
+    pages:
+      - 5/operation/application/favorite.md
+      - 5/operation/application/seo.md
       - 5/operation/application/editor_template.md
+      - 5/operation/application/theme_file.md
+      - 5/operation/application/custom_content.md
+      - 5/operation/application/content_link.md
+      - 5/operation/application/ai_agent.md
