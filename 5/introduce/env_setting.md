@@ -34,20 +34,20 @@ filter_var(env('DEBUG', true), FILTER_VALIDATE_BOOLEAN)
 - **USE_CORE_ADMIN_API**: コアが提供する認証が必要な Web API を利用するする場合に `true` に設定します。
 - **SHOW_TEST_METHOD**: ユニットテスト実行時にクラスメソッド名を表示する場合に `true` に設定します。
 - **TRUST_PROXY**: リバースプロキシやCDN（ロードバランサーなど）の後ろで動かす場合に `true` に設定します。`true` にすると、プロキシが付けるヘッダー（`X-Forwarded-Proto` など）を見て、https でアクセスされているかを判定します。
-- **HASH_TYPE** / **SECURITY_SALT**: baserCMS４から移行したユーザーが、４系のパスワードのままログインできるようにする場合に設定します。詳しくは下の例をご覧ください。
+- **HASH_TYPE** / **SECURITY_SALT**: baserCMS４から移行したユーザーが、4系のパスワードのままログインできるようにする場合に設定します。詳しくは下の例をご覧ください。
 - **OAUTH2_ENC_KEY**: AIエージェント連携（BcMcp）が利用する暗号化キーです。BcMcp のインストール時に自動で書き込まれるので、手で設定する必要はありません。
 
 なお、baserCMS 5.1.0 より前にあった `SSL_URL` と `ADMIN_SSL` は廃止されました。`SSL_URL` の値は、5.1.0 へのアップデート時に `SITE_URL` へ統合されています。
 
 ### 例）baserCMS４のパスワードでログインできるようにする
-baserCMS４からデータを移行した場合、`/config/.env` の次の2行のコメントを外し、`SECURITY_SALT` に４系で利用していたセキュリティーソルト（４系の `/app/Config/install.php` にある `Security.salt` の値）を設定します。
+baserCMS４からデータを移行した場合、`/config/.env` の次の2行のコメントを外し、`SECURITY_SALT` に4系で利用していたセキュリティーソルト（4系の `/app/Config/install.php` にある `Security.salt` の値）を設定します。
 
 ```shell
 export HASH_TYPE="sha1"
 export SECURITY_SALT="４系で利用していたセキュリティーソルト"
 ```
 
-この設定をすると、４系のパスワードでログインでき、ログインした時点で５系の方式でパスワードが保存し直されます。
+この設定をすると、4系のパスワードでログインでき、ログインした時点で5系の方式でパスワードが保存し直されます。
 
 　
 

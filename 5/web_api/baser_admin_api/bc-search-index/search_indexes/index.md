@@ -13,7 +13,7 @@
 GET /baser/api/admin/bc-search-index/search_indexes.json
 ```
 
-認証なしで公開されているデータを取得する場合は、[公開 API](/5/web_api/baser_api/bc-search-index/search_indexes/index) をご利用ください。
+認証なしで公開されているデータを取得する場合は、[公開 API](../../../baser_api/bc-search-index/search_indexes/index) をご利用ください。
 
 ### クエリパラメーター
 

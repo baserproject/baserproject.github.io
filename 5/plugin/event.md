@@ -131,7 +131,7 @@ class YourPluginControllerEventListener extends BcControllerEventListener
 
 
 ## コールバック処理で利用できる変数
-コールバック処理内では主に２つの変数を取得して利用します。
+コールバック処理内では主に2つの変数を取得して利用します。
 
 ```php
 // 呼び出し元のクラスを取得する

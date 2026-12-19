@@ -18,10 +18,10 @@ baserCMSの基本機能を全て実装しているテーマです。
 - /config/ --- 初期データ等
 - /src/BcFrontPlugin.php --- テーマのプラグインクラス
 - /src/css/ --- sass 用ファイル
-- /src/js/ --- Javascript のソースファイル（webpack でビルドして /webroot/js/ に出力）
+- /src/js/ --- JavaScript のソースファイル（webpack でビルドして /webroot/js/ に出力）
 - /webroot/css/ --- スタイルシート
 - /webroot/img/ --- 画像ファイル
-- /webroot/js/ --- Javascriptファイル
+- /webroot/js/ --- JavaScriptファイル
 - /webroot/files/ --- 初期データで使うブログのアイキャッチ等の画像（管理画面でアップロードしたファイルは、アプリの /webroot/files/ に保存されます）
 - /templates/layout/ --- 大枠となるテンプレート
 - /templates/element/ --- 各テンプレートより呼び出される部品となるテンプレート
@@ -36,13 +36,13 @@ baserCMSの基本機能を全て実装しているテーマです。
 - /README.md --- テーマの説明
 - /screenshot.png --- テーマのスクリーンショット
 
-また、各テンプレートのヘッダ部分には、簡単な説明と、
+また、各テンプレートのヘッダー部分には、簡単な説明と、
 どこから呼び出されるかが記載されていますので参考にしてください。
 
 　
 ## スタイルシートについて
 
-独自のスタイルシートは４つ存在します。各ファイルの役割を以下に示します。
+独自のスタイルシートは4つ存在します。各ファイルの役割を以下に示します。
 
 - config.css --- テーマ設定でメインカラーやサブカラーを設定する為の雛形（Sass ではなく、直接編集する静的なファイル）
 - editor.css --- 管理画面のWYSIWYGエディタ上で参照する為に利用

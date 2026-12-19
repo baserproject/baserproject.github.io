@@ -11,6 +11,6 @@ return ['Sample' => [
 ]];
 ```
 
-- 設定は配列を `return` してください。baserCMS4 のように `$config = [...]` と書くだけでは読み込まれず、エラーになります。
+- 設定は配列を `return` してください。baserCMS４ のように `$config = [...]` と書くだけでは読み込まれず、エラーになります。
 - 返した配列は、そのまま Configure にマージされます（プラグイン名のキーは自動では付きません）。上記の例では `Configure::read('Sample.key1')` で値を取得できます。
 - `setting.php` は、[プラグインブートストラップ](plugin_bootstrap)（`config/bootstrap.php`）より先に読み込まれます。

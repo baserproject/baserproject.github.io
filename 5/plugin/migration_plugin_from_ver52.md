@@ -102,12 +102,12 @@ baserCMS のメソッドでも、次の戻り値と引数の型が変わって�
 | `BcPageHelper::getPageList()` の戻り値 | `ResultSetDecorator` | `ResultSetInterface` |
 | `MailFrontService::getUserMail()` などの `$mailFields` 引数 | `ResultSetInterface` | `iterable` |
 
-### 同じ名前の関連や入力チェックを二度設定しない
+### 同じ名前の関連や入力チェックを2回設定しない
 CakePHP 5.2 では、次の場合に例外が出るようになりました。これまでは、後から設定したもので上書きされていました。
 
 - `initialize()` で設定した関連（`hasMany()` や `belongsTo()` など）を、別の場所で同じ名前でもう一度設定する
   - 例外：`Association alias ... is already set.`
-- 同じ項目に、同じ名前の入力チェックを二度設定する
+- 同じ項目に、同じ名前の入力チェックを2回設定する
   - 例外：`A validation rule with the name ... already exists`
 
 関連を設定し直す場合は、先に削除します。

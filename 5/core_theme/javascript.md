@@ -1,6 +1,6 @@
-# Javascriptの作成
+# JavaScriptの作成
 
-Javascript の開発は、Gulp でファイルを監視し Webpack を利用して開発します。
+JavaScript の開発は、Gulp でファイルを監視し Webpack を利用して開発します。
  
 ## 事前準備
 事前に Node.js をインストールしておき、npm コマンドが利用できるようにしておきます。  
@@ -18,7 +18,7 @@ gulpによる監視は、 npm workspace を利用するため、アプリケー�
 npm run dev -w plugins/[プラグイン名]
 ```
 
-監視対象は、`src/` 配下の Javascript ファイルとなります。 監視対象のファイルを更新すると、/webroot/ 配下のディレクトリ構造を維持した同階層に、`bundle` というサフィックス付のファイルにコンパイルします。
+監視対象は、`src/` 配下の JavaScript ファイルとなります。 監視対象のファイルを更新すると、/webroot/ 配下のディレクトリ構造を維持した同階層に、`bundle` というサフィックス付のファイルにコンパイルします。
 
 ```shell
 # ソース・ファイル
@@ -34,7 +34,7 @@ webroot/js/admin/startup.bundle.js
 | `src/js/{パス}.js` | `webroot/js/{パス}.bundle.js` |
 | `src/{プラグイン}/js/{パス}.js`（例：`src/bc_blog/js/admin/blog_posts/index.js`） | `webroot/{プラグイン}/js/{パス}.bundle.js`（例：`webroot/bc_blog/js/admin/blog_posts/index.bundle.js`） |
 
-`npm run dev` はファイルの監視だけを行い、起動したときにはビルドしません。すべてのファイルをまとめてビルドする場合は、次のコマンドを実行します（CSS と Javascript の両方をビルドします）。
+`npm run dev` はファイルの監視だけを行い、起動したときにはビルドしません。すべてのファイルをまとめてビルドする場合は、次のコマンドを実行します（CSS と JavaScript の両方をビルドします）。
 
 ```shell
 npm run build -w plugins/[プラグイン名]

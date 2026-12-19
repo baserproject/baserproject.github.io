@@ -1,7 +1,7 @@
 # テーマ関数リファレンス
 
-テーマで利用する関数は、`BcBaserHelper` というヘルパを利用します。
-ヘルパの利用方法は次のとおりです。
+テーマで利用する関数は、`BcBaserHelper` というヘルパーを利用します。
+ヘルパーの利用方法は次のとおりです。
 
 ```php
 // 画像の出力
@@ -9,9 +9,9 @@ $this->BcBaser->img('/img/baser.power.gif', ['width' => 200]);
 ```
 
 ここでは、BcBaserHelperのリファレンスをご紹介しますが、
-その他にも、様々なヘルパや、クラスメソッドがあります。
+その他にも、様々なヘルパーや、クラスメソッドがあります。
 
-`$this->BcBaser->widgetArea()` や `$this->BcBaser->blogPosts()` のように、BcBaserHelper 自身には無く、各プラグインのヘルパに処理を任せているメソッドもあります（委譲メソッド）。
+`$this->BcBaser->widgetArea()` や `$this->BcBaser->blogPosts()` のように、BcBaserHelper 自身には無く、各プラグインのヘルパーに処理を任せているメソッドもあります（委譲メソッド）。
 委譲メソッドは、各プラグインの `{プラグイン名}BaserHelper`（例：`BcBlogBaserHelper`、`BcWidgetAreaBaserHelper`）の `methods()` に定義されていて、BcBaserHelper の `__call()` から呼び出されます。
 
 なお、BcBaserHelper のメソッド名を間違えたときや、委譲先のプラグインが無効なときも、エラーにはならず何も出力されません（`__call()` は見つからなければ `null` を返します）。表示されないときは、メソッド名とプラグインの状態を確かめてください。
@@ -97,7 +97,7 @@ BcBaserHelper::scripts(): void
 ```
 
 `$this->BcBaser->css`や`$this->BcBaser->js`でインライン出力を無効にした場合、`$this->BcBaser->scripts()`を記載した箇所にまとめて出力されます。
-また、[ツールバー](/5/plugin/toolbar)用のCSSの呼び出しも行います。
+また、[ツールバー](../../plugin/toolbar)用のCSSの呼び出しも行います。
 
 ## エレメント
 
@@ -315,13 +315,13 @@ BcBaserHelper::getThemeUrl(): string
 
 ---
 
-### パラメータ情報取得
+### パラメーター情報取得
 
 ```
 BcBaserHelper::getParams(): array
 ```
 
-パラメータ情報（ルーティングの結果）を取得します。
+パラメーター情報（ルーティングの結果）を取得します。
 
 ```
 // URL: /?query=sample（トップページ）
@@ -635,7 +635,7 @@ BcBaserHelper::content(): void
 
 コンテンツを出力します。
 固定ページの場合は`templates/Pages/default.php`、ブログの場合は`templates/plugin/BcBlog/Blog/default/single.php`など、それぞれのコンテンツに合わせた内容が出力されます。
-どのファイルが読み込まれるかは、[テーマの構造](/5/theme/folder)をご覧ください。
+どのファイルが読み込まれるかは、[テーマの構造](../folder)をご覧ください。
 
 ---
 
@@ -754,7 +754,7 @@ BcBaserHelper::getContentCreatedDate(string $format = 'Y/m/d H:i'): null|string
 ```
 
 コンテンツが作成された日時を取得します。
-コンテンツ作成日時は、 編集画面 > オプション > 作成者 > [作成日]から設定します。
+コンテンツ作成日時は、編集画面の「オプション」＞「作成者」＞「作成日」で設定します。
 `$format`はPHPの[DateTimeInterface::format()](https://www.php.net/manual/ja/datetime.format.php)が受け入れるフォーマットを指定します。
 
 ---
@@ -766,7 +766,7 @@ BcBaserHelper::getContentModifiedDate(string $format = 'Y/m/d H:i'): null|string
 ```
 
 コンテンツが更新された日時を取得します。
-コンテンツ更新日時は、 編集画面 > オプション > 作成者 > [更新日]から設定します。
+コンテンツ更新日時は、編集画面の「オプション」＞「作成者」＞「更新日」で設定します。
 
 ---
 
@@ -862,7 +862,7 @@ BcBaserHelper::set(string $key, mixed $value): void
 BcBaserHelper::func(): void
 ```
 
-[ツールバー](/5/plugin/toolbar)の出力を行います。
+[ツールバー](../../plugin/toolbar)の出力を行います。
 
 ---
 

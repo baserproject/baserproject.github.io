@@ -12,7 +12,7 @@
 GET /baser/api/admin/bc-mail/mail_fields/{mailFieldId}.json
 ```
 
-認証なしで公開されているデータを取得する場合は、[公開 API](/5/web_api/baser_api/bc-mail/mail_fields/view) をご利用ください。
+認証なしで公開されているデータを取得する場合は、[公開 API](../../../baser_api/bc-mail/mail_fields/view) をご利用ください。
 
 ### パスパラメーター
 
