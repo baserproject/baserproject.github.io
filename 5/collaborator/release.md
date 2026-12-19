@@ -59,7 +59,7 @@ git commit -m "各プラグインの依存パッケージを更新"
 ## VERSION.txt を更新
 `plugins/baser-core/VERSION.txt` の先頭行をリリースするバージョン番号に変更し、変更内容をまとめます。  
 
-現在(2023年1月時点)では月に一度行われるマイルストーンミーティングにて、記載内容を決定します。
+現在（2023年1月時点）では月に1回行われるマイルストーンミーティングにて、記載内容を決定します。
 
 VERSION.txt に記載するログは、次の形式でまとめます。
 ```shell
@@ -155,7 +155,7 @@ git push origin master
 
 ## GitHubActions の実行結果を確認
 
-[GitHubActions](https://github.com/baserproject/basercms/actions) より、次の２つのCIが成功していることを確認します。
+[GitHubActions](https://github.com/baserproject/basercms/actions) より、次の2つのCIが成功していることを確認します。
 
 - master の Packages Split と PhpDocumentor
 - リリース対象バージョンタグ の Packages Split と PhpDocumentor
@@ -290,7 +290,7 @@ git push origin 5.1.x
 
 
 ### 2. 運営サイトのアップデート
-バージョンアップに合わせて次の２サイトのアップデートを行います。
+バージョンアップに合わせて次の2サイトのアップデートを行います。
 - [baserCMS公式サイト](https://basercms.net/)
 - [baserCMSデモサイト](https://trial.basercms.net/)
 

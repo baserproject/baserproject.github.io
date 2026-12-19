@@ -216,8 +216,8 @@ $this->BcTime->format($date, $format);
 
 - [Date/Time Format Syntax](https://unicode-org.github.io/icu/userguide/format_parse/datetime/#datetime-format-syntax)
 
-### 名前付きパラメータ
-名前付きパラメータは仕様から削除されています。クエリーストリングに変換します。
+### 名前付きパラメーター
+名前付きパラメーターは仕様から削除されています。クエリーストリングに変換します。
 
 ```php
 // 名前付きパラメーター

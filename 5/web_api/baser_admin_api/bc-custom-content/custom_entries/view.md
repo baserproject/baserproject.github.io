@@ -13,7 +13,7 @@
 GET /baser/api/admin/bc-custom-content/custom_entries/{customEntryId}.json
 ```
 
-認証なしで公開されているデータを取得する場合は、[公開 API](/5/web_api/baser_api/bc-custom-content/custom_entries/view) をご利用ください。
+認証なしで公開されているデータを取得する場合は、[公開 API](../../../baser_api/bc-custom-content/custom_entries/view) をご利用ください。
 
 ### クエリパラメーター
 

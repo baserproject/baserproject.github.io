@@ -28,7 +28,7 @@ src/css/style.scss
 webroot/css/style.css
 ```
 
-なお、`npm run dev` はファイルの監視だけを行い、起動したときにはビルドしません。すべてのファイルをまとめてビルドする場合は、次のコマンドを実行します（CSS と Javascript の両方をビルドします）。
+なお、`npm run dev` はファイルの監視だけを行い、起動したときにはビルドしません。すべてのファイルをまとめてビルドする場合は、次のコマンドを実行します（CSS と JavaScript の両方をビルドします）。
 
 ```shell
 npm run build -w plugins/[プラグイン名]

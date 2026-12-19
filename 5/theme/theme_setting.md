@@ -37,7 +37,7 @@ return [
 
 `setting.php` は `bootstrap.php` より先に読み込まれるため、`bootstrap.php` の中で `setting.php` の値を参照できます。
 
-## 設定例：CSS・Javascript・画像のURLに更新日時を付ける
+## 設定例：CSS・JavaScript・画像のURLに更新日時を付ける
 
 `$this->BcBaser->css()` や `$this->BcBaser->js()`、`$this->BcBaser->img()` などのヘルパーで出力したファイルは、ファイルを更新しても、ブラウザのキャッシュが残って古い内容のまま表示されることがあります。
 

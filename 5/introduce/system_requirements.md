@@ -11,7 +11,7 @@ baserCMS５を動かすために必要なサーバー環境です。
 - 必須PHPモジュール：GD、intl、JSON、libxml（DOM）、mbstring、OpenSSL、PDO、SQLite3、Zip
 - 推奨PHPモジュール：fileinfo、cURL（一部のプラグインで利用）
 - 管理システム対応ブラウザ：Chrome・Firefox・Safari・Microsoft Edge最新版
-- メール送信環境（sendmail or 外部SMTPサーバ）
+- メール送信環境（sendmail or 外部SMTPサーバー）
   - Postfix、qmailなどのsendmail互換MTAでも可能です。
 
 インストーラーでライブラリをインストールする場合は、サーバー上で `curl` コマンドを使って Composer を取得します。

@@ -52,7 +52,7 @@ public function createSearchIndex($entity)
 }
 ```
 
-[コンテンツマネージャーAPI](./contents_manage_api) を利用しているコンテンツの場合は、エンティティの `content` プロパティにほとんどの情報が入っていますのでそちらを利用します。その場合、生成が必要なものは、`model_id`、`type`、`detail`、`url` の４つです。
+[コンテンツマネージャーAPI](./contents_manage_api) を利用しているコンテンツの場合は、エンティティの `content` プロパティにほとんどの情報が入っていますのでそちらを利用します。その場合、生成が必要なものは、`model_id`、`type`、`detail`、`url` の4つです。
 
 検索インデックスの作成処理さえ実装できれば、編集と削除は `BcSearchIndexManagerBehavior` がよしなになってくれますので実装は不要です。
 

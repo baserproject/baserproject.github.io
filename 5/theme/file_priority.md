@@ -31,7 +31,7 @@ baserCMSでは、テーマにおいて、動作に必要な全てのテンプレ
 [管理画面テーマカスタマイズ](../plugin/customizing_admin_theme) を参照してください。
 
 ## アセットファイルの読み込み順
-CSS、Javascript、画像などアセットファイルの読み込み優先順位について、Javascript を例にとって説明します。
+CSS、JavaScript、画像などアセットファイルの読み込み優先順位について、JavaScript を例にとって説明します。
 
 ```shell
 # Javascriptの場合

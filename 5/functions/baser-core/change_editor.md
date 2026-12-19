@@ -4,16 +4,16 @@ baserCMSではCKEditorが標準のWYSIWYGエディタですが、エディタを
 
 ## エディタの作成方法
 
-### ヘルパの作成
-下記の場所にヘルパを作成します。
+### ヘルパーの作成
+下記の場所にヘルパーを作成します。
 
 ```shell
 /plugins/{PluginName}/src/View/Helper/{HelperNameHelper}.php
 ```
 
 ### editorメソッド定義
-ヘルパ内には、editorメソッドを定義し、エディタを出力するコードを記述します。
-その際、Javascript等により $fieldName をベースとしたフォームコントロールに入力値が格納されるように実装します。
+ヘルパー内には、editorメソッドを定義し、エディタを出力するコードを記述します。
+その際、JavaScript等により $fieldName をベースとしたフォームコントロールに入力値が格納されるように実装します。
 
 ```php
 // 例）/plugins/{PluginName}/src/View/Helper/SampleEditorHelper.php

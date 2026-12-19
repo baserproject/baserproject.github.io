@@ -129,8 +129,8 @@ $this->BcPage->content();
 echo $page->contents
 ```
 
-### ブログコメントのJavascript読み込み変更
-blog_comments.php エレメントについて、BcFront テーマを参考に Javascript 読込処理を変更します。
+### ブログコメントのJavaScript読み込み変更
+blog_comments.php エレメントについて、BcFront テーマを参考に JavaScript 読込処理を変更します。
 
 ```shell
 vendor/baserproject/bc-front/templates/plugin/BcBlog/element/blog_comments.php
@@ -155,7 +155,7 @@ $this->getRequest()->getQuery('limit')
 このほか、手作業で直すことが多い主な箇所は次のとおりです。
 
 - ウィジェットのエレメントのフォルダ名が `element/widgets/` から `element/widget/` に変わりました
-- `$this->BcBaser->css()`・`$this->BcBaser->js()` の第２引数は、オプションの配列から `$inline`（bool）に変わりました。オプションは第３引数で指定します
+- `$this->BcBaser->css()`・`$this->BcBaser->js()` の第2引数は、オプションの配列から `$inline`（bool）に変わりました。オプションは第3引数で指定します
 - `$siteConfig['name']` のようなシステム基本設定の参照は、`\BaserCore\Utility\BcSiteConfig::get('name')` に置き換えます
 - メールフォームのテンプレートで使っていた Mailform ヘルパーのメソッドは、`$this->BcBaser->createMailForm()`・`$this->BcBaser->mailFormControl()` など、BcBaser の mailForm 系のメソッドで呼び出します
 

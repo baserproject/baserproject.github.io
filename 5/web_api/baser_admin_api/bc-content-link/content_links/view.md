@@ -13,7 +13,7 @@
 GET /baser/api/admin/bc-content-link/content_links/{contentLinkId}.json
 ```
 
-認証なしで公開されているデータを取得する場合は、[公開 API](/5/web_api/baser_api/bc-content-link/content_links/view) をご利用ください。
+認証なしで公開されているデータを取得する場合は、[公開 API](../../../baser_api/bc-content-link/content_links/view) をご利用ください。
 
 ### パスパラメーター
 

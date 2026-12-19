@@ -114,7 +114,7 @@ bin/cake bake seed --data TableName -p PluginName
 ```
 ※ TableName、PluginName は任意の名称にします。
 
-なお、複数のテーブルを追加した場合、`migration_diff` コマンドを実行すると、１つのファイルに２つ分の定義が生成されますが、[命名規則](../terms/coding#マイグレーションファイル
+なお、複数のテーブルを追加した場合、`migration_diff` コマンドを実行すると、1つのファイルに2つ分の定義が生成されますが、[命名規則](../terms/coding#マイグレーションファイル
 ) に従い、手動で変更してください。
 
 ### マイグレーションファイルの反映
@@ -209,9 +209,9 @@ public function add(UsersServiceInterface $service)
     templates/Admin/element/Users/index_list.php
     templates/Admin/element/Users/index_row.php
 
-### リンクと画像、CSS、Javascriptの参照
+### リンクと画像、CSS、JavaScriptの参照
 
-ビューファイルを記述する際、リンクを作成する場合、また、画像、CSS、Javascriptファイルを参照する場合には、BcBaserHelperを利用します。  
+ビューファイルを記述する際、リンクを作成する場合、また、画像、CSS、JavaScriptファイルを参照する場合には、BcBaserHelperを利用します。  
 これは、baserCMSが配布する前提のパッケージの為、サブディレクトリに設置した場合等、設置箇所の階層によりリンク切れが発生してしまうのを防ぐ為です。
 
 ```php
@@ -229,7 +229,7 @@ $this->BcBaser->js('/path/to/javascript');
 フォームコントロールのテンプレートを変更したい場合は、`baser-core/config/bc_form.php` で定義していますのでそちらを変更します。
 
 ### ブラウザバリデーションの無効化
-ブラウザバリデーションを無効にするためには、BcAdminForm::create() の 第２引数に `['novalidate' => true]` を追加します。
+ブラウザバリデーションを無効にするためには、BcAdminForm::create() の 第2引数に `['novalidate' => true]` を追加します。
 
 ```php
 $this->BcAdminForm->control($entity, ['novalidate' => true]);
@@ -261,7 +261,7 @@ echo $this->BcAdminForm->postLink(
 ]);
 ```
 
-#### Javascriptによるフォーム送信
+#### JavaScriptによるフォーム送信
 CSRFトークンを取得してフォーム送信する方法です。ただし、バリデートポストに必要なトークンは取得できないので、バリデートポストよりアクションを除外する必要があります。
 ```javascript
 // CSRFトークン取得
@@ -272,9 +272,9 @@ $.bcToken.check(function () {
 ```
 
 
-## ヘルパ
-### ヘルパの定義
-ヘルパを読み込むには次のメソッドにて実装します。
+## ヘルパー
+### ヘルパーの定義
+ヘルパーを読み込むには次のメソッドにて実装します。
 
 ```php
 // アプリケーション全体の共通ヘルパの定義先

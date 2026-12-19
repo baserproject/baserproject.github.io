@@ -12,7 +12,7 @@
 GET /baser/api/admin/baser-core/contents/{contentId}.json
 ```
 
-認証なしで公開されているデータだけを取得する場合は、公開 API の[コンテンツ情報の取得](/5/web_api/baser_api/baser-core/contents/view)をご利用ください。
+認証なしで公開されているデータだけを取得する場合は、公開 API の[コンテンツ情報の取得](../../../baser_api/baser-core/contents/view)をご利用ください。
 
 ### パスパラメーター
 

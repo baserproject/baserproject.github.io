@@ -17,8 +17,8 @@ CSSの作成 は、スタイルガイドを参考にします。
 https://localhost/bc_admin_third/guide.html
 ```
 
-## Javascriptの作成
+## JavaScriptの作成
 
-Javascript の作成では、Gulp でファイルを監視し Webpack を利用して開発します。
+JavaScript の作成では、Gulp でファイルを監視し Webpack を利用して開発します。
 
-事前に[Javascriptの作成について](./javascript) を参考し、Gulp や Webpack の準備をします。
+事前に[JavaScriptの作成について](./javascript) を参考し、Gulp や Webpack の準備をします。
