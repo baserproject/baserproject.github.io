@@ -2,7 +2,7 @@
 
 AIエージェント連携の、サーバーの準備と仕組みを説明します。サイトを作る人やサーバーを管理する人に向けたページです。管理画面での使い方とAIエージェントの設定は、運用ガイドの「[AIエージェント連携](../../operation/application/ai_agent)」を見てください。
 
-このページの内容は baserCMS 5.4.3 の BcMcp プラグインで確かめています。
+このページの内容は baserCMS 5.4.4 の BcMcp プラグインで確かめています。
 
 ## 仕組みの概要
 BcMcp プラグインは、baserCMS を MCP（Model Context Protocol）のサーバーにします。AIエージェントは HTTP で baserCMS につなぎ、OAuth 2.0 で認可を受けてから、ツール（固定ページやブログ記事を操作する機能）を呼び出します。
@@ -71,12 +71,13 @@ AIエージェントには `/bc-mcp` だけを登録します。ほかの URL �
 | 対応する MCP の版 | 2026-07-28・2025-11-25・2025-06-18・2025-03-26・2024-11-05 |
 
 ## 利用できるツール
-5.4.3 の BcMcp が提供するツールは次のとおりです。管理画面の「MCPサーバー管理」の「利用可能なツール」でも確かめられます。
+5.4.4 の BcMcp が提供するツールは次のとおりです。管理画面の「MCPサーバー管理」の「利用可能なツール」でも確かめられます。
 
 | 対象 | ツール |
 |---|---|
 | サーバーの情報 | `serverInfo` |
 | 固定ページ | `getPages` `getPage` `addPage` `editPage` `deletePage` |
+| コンテンツフォルダ | `getContentFolders` `getContentFolder` `addContentFolder` `editContentFolder` `deleteContentFolder` |
 | ブログ | `getBlogContents` `getBlogContent` `addBlogContent` `editBlogContent` `deleteBlogContent` |
 | ブログ記事 | `getBlogPosts` `getBlogPost` `addBlogPost` `editBlogPost` `deleteBlogPost` |
 | ブログカテゴリ | `getBlogCategories` `getBlogCategory` `addBlogCategory` `editBlogCategory` `deleteBlogCategory` |
@@ -86,8 +87,20 @@ AIエージェントには `/bc-mcp` だけを登録します。ほかの URL �
 | カスタムフィールド | `getCustomFields` `getCustomField` `addCustomField` `editCustomField` `deleteCustomField` |
 | カスタムテーブル | `getCustomTables` `getCustomTable` `addCustomTable` `editCustomTable` `deleteCustomTable` |
 | カスタムリンク | `getCustomLinks` `getCustomLink` `addCustomLink` `editCustomLink` `deleteCustomLink` |
+| メールフォーム | `getMailContents` `getMailContent` `addMailContent` `editMailContent` `deleteMailContent` |
+| メールフォームの入力項目 | `getMailFields` `getMailField` `addMailField` `editMailField` `deleteMailField` |
+| 画像のアップロード | `addImageUploadLink` |
+| BurgerEditor の画像 | `getBurgerEditorImages` `addBurgerEditorImages` `deleteBurgerEditorImage`（「BcBurgerEditor」が有効なサイトだけ） |
+| ユーザー・ユーザーグループ | `getUsers` `getUser` `getUserGroups` |
+| ユーザーの追加・編集 | `addUser` `editUser`（初期状態では使えません。「[設定](#設定)」の `allowUserManagement` で有効にします） |
 
 ツールは、連携を許可したユーザーの権限で動きます。権限は Admin Web API の設定に従います。設定のしかたは、運用ガイドの「[AIエージェント連携](../../operation/application/ai_agent)」の「権限について」を見てください。
+
+ユーザーとユーザーグループのツールを使えるのは、システム管理グループのユーザーが許可した連携だけです。ほかのグループは、アクセスルールで許可していても使えません。`getUser` は、メールアドレスとアカウント名も返します。
+
+`addImageUploadLink` は、画像をアップロードするページのリンクを作ります。上げた画像は、記事や BurgerEditor に使うまで `tmp/bc_mcp/uploads/` に保管します。複数台のサーバーで運用していて `tmp` を共有していない場合は、画像が見つからないことがあります。
+
+`addBurgerEditorImages` で登録した画像には、BurgerEditor の `afterImageSave` イベントが発行されません。このイベントで画像を加工するプラグインを使っている場合は、管理画面からアップロードしてください。
 
 ## 設定
 BcMcp の設定は、プラグインの `config/setting.php` の `BcMcp` キーにあります。
@@ -95,7 +108,8 @@ BcMcp の設定は、プラグインの `config/setting.php` の `BcMcp` キー�
 | キー | 標準の値 | 内容 |
 |---|---|---|
 | `allowedOrigins` | `[]` | ブラウザから送られた Origin ヘッダーを許可するリスト。空のときは、自サイトのオリジン（`SITE_URL`）だけを許可します。Origin ヘッダーの無いリクエスト（サーバーどうしの通信）は確かめません |
-| `availableServers` | `BaserCore`・`BcBlog`・`BcCustomContent` | 提供するMCPサーバー（ツールのまとまり）の一覧 |
+| `availableServers` | `BaserCore`・`BcBlog`・`BcCustomContent`・`BcMail`・`BcBurgerEditor` | 提供するMCPサーバー（ツールのまとまり）の一覧 |
+| `allowUserManagement` | `false` | ユーザーを追加・編集するツールを提供するかどうか。有効にするときは、サイトの `config/setting.php` の `BcMcp` キーに `true` を設定します。追加したユーザーは、必ず無効な状態になります |
 | `registration.maxPerHour` | `10` | 同じ IP アドレスから、1時間に動的クライアント登録できる件数 |
 | `registration.unusedClientRetentionDays` | `30` | 一度も認可に使われなかったクライアントを残しておく日数 |
 
