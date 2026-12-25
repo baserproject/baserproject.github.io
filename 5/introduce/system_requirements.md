@@ -8,8 +8,9 @@ baserCMS５を動かすために必要なサーバー環境です。
 - データベースサーバー：MySQL8以降 Or PostgreSQL10以降 Or SQLite3
   - MariaDB動作可能です。
 - 必須Apacheモジュール：Rewrite
-- 必須PHPモジュール：GD、intl、JSON、libxml（DOM）、mbstring、OpenSSL、PDO、SQLite3、Zip
-- 推奨PHPモジュール：fileinfo、cURL（一部のプラグインで利用）
+- 必須PHPモジュール：cURL、GD、intl、JSON、libxml（DOM）、mbstring、OpenSSL、PDO、SQLite3、Zip
+  - cURLは、baserCMS5.4.0から必須です（AIエージェント連携で使うライブラリが必要とするため）。
+- 推奨PHPモジュール：fileinfo
 - 管理システム対応ブラウザ：Chrome・Firefox・Safari・Microsoft Edge最新版
 - メール送信環境（sendmail or 外部SMTPサーバー）
   - Postfix、qmailなどのsendmail互換MTAでも可能です。
