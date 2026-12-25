@@ -80,7 +80,6 @@ AIエージェントには `/bc-mcp` だけを登録します。ほかの URL �
 | コンテンツフォルダ | `getContentFolders` `getContentFolder` `addContentFolder` `editContentFolder` `deleteContentFolder` |
 | ブログ | `getBlogContents` `getBlogContent` `addBlogContent` `editBlogContent` `deleteBlogContent` |
 | ブログ記事 | `getBlogPosts` `getBlogPost` `addBlogPost` `editBlogPost` `deleteBlogPost` |
-| アイキャッチの画像 | `addImageUploadLink` |
 | ブログカテゴリ | `getBlogCategories` `getBlogCategory` `addBlogCategory` `editBlogCategory` `deleteBlogCategory` |
 | ブログタグ | `getBlogTags` `getBlogTag` `addBlogTag` `editBlogTag` `deleteBlogTag` |
 | カスタムコンテンツ | `getCustomContents` `getCustomContent` `addCustomContent` `editCustomContent` `deleteCustomContent` |
@@ -90,6 +89,8 @@ AIエージェントには `/bc-mcp` だけを登録します。ほかの URL �
 | カスタムリンク | `getCustomLinks` `getCustomLink` `addCustomLink` `editCustomLink` `deleteCustomLink` |
 | メールフォーム | `getMailContents` `getMailContent` `addMailContent` `editMailContent` `deleteMailContent` |
 | メールフォームの入力項目 | `getMailFields` `getMailField` `addMailField` `editMailField` `deleteMailField` |
+| 画像のアップロード | `addImageUploadLink` |
+| BurgerEditor の画像 | `getBurgerEditorImages` `addBurgerEditorImages` `deleteBurgerEditorImage`（「BcBurgerEditor」が有効なサイトだけ） |
 | ユーザー・ユーザーグループ | `getUsers` `getUser` `getUserGroups` |
 | ユーザーの追加・編集 | `addUser` `editUser`（初期状態では使えません。「[設定](#設定)」の `allowUserManagement` で有効にします） |
 
@@ -97,7 +98,9 @@ AIエージェントには `/bc-mcp` だけを登録します。ほかの URL �
 
 ユーザーとユーザーグループのツールを使えるのは、システム管理グループのユーザーが許可した連携だけです。ほかのグループは、アクセスルールで許可していても使えません。`getUser` は、メールアドレスとアカウント名も返します。
 
-`addImageUploadLink` は、画像をアップロードするページのリンクを作ります。上げた画像は、記事に使うまで `tmp/bc_mcp/uploads/` に保管します。複数台のサーバーで運用していて `tmp` を共有していない場合は、画像が見つからないことがあります。
+`addImageUploadLink` は、画像をアップロードするページのリンクを作ります。上げた画像は、記事や BurgerEditor に使うまで `tmp/bc_mcp/uploads/` に保管します。複数台のサーバーで運用していて `tmp` を共有していない場合は、画像が見つからないことがあります。
+
+`addBurgerEditorImages` で登録した画像には、BurgerEditor の `afterImageSave` イベントが発行されません。このイベントで画像を加工するプラグインを使っている場合は、管理画面からアップロードしてください。
 
 ## 設定
 BcMcp の設定は、プラグインの `config/setting.php` の `BcMcp` キーにあります。
@@ -105,7 +108,7 @@ BcMcp の設定は、プラグインの `config/setting.php` の `BcMcp` キー�
 | キー | 標準の値 | 内容 |
 |---|---|---|
 | `allowedOrigins` | `[]` | ブラウザから送られた Origin ヘッダーを許可するリスト。空のときは、自サイトのオリジン（`SITE_URL`）だけを許可します。Origin ヘッダーの無いリクエスト（サーバーどうしの通信）は確かめません |
-| `availableServers` | `BaserCore`・`BcBlog`・`BcCustomContent`・`BcMail` | 提供するMCPサーバー（ツールのまとまり）の一覧 |
+| `availableServers` | `BaserCore`・`BcBlog`・`BcCustomContent`・`BcMail`・`BcBurgerEditor` | 提供するMCPサーバー（ツールのまとまり）の一覧 |
 | `allowUserManagement` | `false` | ユーザーを追加・編集するツールを提供するかどうか。有効にするときは、サイトの `config/setting.php` の `BcMcp` キーに `true` を設定します。追加したユーザーは、必ず無効な状態になります |
 | `registration.maxPerHour` | `10` | 同じ IP アドレスから、1時間に動的クライアント登録できる件数 |
 | `registration.unusedClientRetentionDays` | `30` | 一度も認可に使われなかったクライアントを残しておく日数 |
