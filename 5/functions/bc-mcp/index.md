@@ -7,11 +7,11 @@ AIエージェント連携の、サーバーの準備と仕組みを説明しま
 ## 仕組みの概要
 BcMcp プラグインは、baserCMS を MCP（Model Context Protocol）のサーバーにします。AIエージェントは HTTP で baserCMS につなぎ、OAuth 2.0 で認可を受けてから、ツール（固定ページやブログ記事を操作する機能）を呼び出します。
 
-MCPサーバーは、baserCMS へのリクエストの中で動きます。常駐するプロセスを立てる必要はありません。
+MCPサーバーは、baserCMS へのリクエストの中で動きます。常駐するプロセスを立てる必要はありません。手元の開発環境では、HTTP の代わりにコマンドでつなぐこともできます。
 
 ## サーバーの準備
 ### HTTPS で公開する
-AIエージェントをつなぐには、サイトを HTTPS で公開している必要があります。多くのAIエージェントは、自己署名証明書のサーバーにつなげません。正式な証明書を設置してください。
+AIエージェントをつなぐには、サイトを HTTPS で公開している必要があります。多くのAIエージェントは、自己署名証明書のサーバーにつなげません。正式な証明書を設置してください。手元の開発環境では、公開せずにコマンドでつなげます。「[ローカル環境につなぐ](#ローカル環境につなぐ)」を見てください。
 
 ### サーバーの設定
 サーバーによっては、`.htaccess` などの設定を足す必要があります。設定のしかたは、運用ガイドの「[接続できないとき](../../operation/application/ai_agent#接続できないとき)」を見てください。
@@ -115,6 +115,102 @@ BcMcp の設定は、プラグインの `config/setting.php` の `BcMcp` キー�
 
 ## ログ
 MCPサーバーのログは `logs/mcp.log` に記録されます（info と error）。接続がうまくいかないときは、管理画面の「MCPサーバー管理」の「直近の接続状況」とあわせて確かめてください。
+
+## ローカル環境につなぐ
+手元の開発環境の baserCMS には、AI アプリからコマンドでつなげます。サイトの公開も、証明書の用意も、OAuth の許可も要りません。
+
+使えるのは、手元のパソコンで動く AI アプリ（Claude のデスクトップアプリ、Claude Code、Visual Studio Code、Codex など）です。Web 版の Claude.ai やスマートフォンのアプリからは、この方法ではつなげません。
+
+この機能は baserCMS 5.4.4 以降で使えます。
+
+### つなぎ方
+先に、管理画面の「プラグイン管理」で BcMcp を有効にしておきます。有効でないと、コマンドが見つからないというエラーになります。
+
+AI アプリの設定に、次のコマンドを登録します。コマンドの起動と終了は AI アプリが行うので、自分で実行する必要はありません。
+
+```shell
+php -d display_errors=stderr /path/to/basercms/bin/cake.php bc_mcp.server --user 1
+```
+
+| 指定 | 内容 |
+|---|---|
+| `/path/to/basercms` | baserCMS を設置したフォルダ。絶対パスで書きます |
+| `--user` | 操作するユーザーの ID（必須）。このユーザーの権限で動きます |
+| `-d display_errors=stderr` | PHP の警告が通信に混ざって、接続が切れるのを防ぎます。外さないでください |
+
+Docker で動かしている場合は、同じコマンドの前に `docker exec` を付けます。`bc-php` は、使っているコンテナの名前に置き換えてください。
+
+```shell
+docker exec -i -u www-data bc-php php -d display_errors=stderr /var/www/html/bin/cake.php bc_mcp.server --user 1
+```
+
+`-u www-data` は、作られるファイルの所有者を Web サーバーとそろえるための指定です。付けないと、管理画面から画像などを変更できなくなることがあります。Docker を使わない場合も、Web サーバーと別のユーザーで動かすときは、`tmp`・`logs`・`webroot/files` に両方から書き込めるようにしてください。
+
+### AI アプリの設定例
+**Claude のデスクトップアプリ**（`claude_desktop_config.json`）
+
+```json
+{
+  "mcpServers": {
+    "basercms": {
+      "command": "php",
+      "args": ["-d", "display_errors=stderr", "/path/to/basercms/bin/cake.php", "bc_mcp.server", "--user", "1"]
+    }
+  }
+}
+```
+
+Docker の場合は、次のように書きます。
+
+```json
+{
+  "mcpServers": {
+    "basercms": {
+      "command": "docker",
+      "args": [
+        "exec", "-i", "-u", "www-data", "bc-php",
+        "php", "-d", "display_errors=stderr", "/var/www/html/bin/cake.php", "bc_mcp.server", "--user", "1"
+      ]
+    }
+  }
+}
+```
+
+**Claude Code**
+
+```shell
+claude mcp add basercms -- php -d display_errors=stderr /path/to/basercms/bin/cake.php bc_mcp.server --user 1
+```
+
+**Visual Studio Code**（`mcp.json`）
+
+```json
+{
+  "servers": {
+    "basercms": {
+      "type": "stdio",
+      "command": "php",
+      "args": ["-d", "display_errors=stderr", "/path/to/basercms/bin/cake.php", "bc_mcp.server", "--user", "1"]
+    }
+  }
+}
+```
+
+**Codex**（`~/.codex/config.toml`）
+
+```toml
+[mcp_servers.basercms]
+command = "php"
+args = ["-d", "display_errors=stderr", "/path/to/basercms/bin/cake.php", "bc_mcp.server", "--user", "1"]
+```
+
+### 知っておくこと
+- 使えるツールと権限は、URL でつないだときと同じです。`--user` のユーザーに許可されたことは、読み取りも書き込みもすべてできます。必要な権限だけを持つユーザーを指定してください
+- PHP のコード、設定ファイル、プラグインの有効・無効を変えたときは、AI アプリからつなぎ直すと反映されます
+- 画像のアップロード用リンクは、`config/.env` の `SITE_URL` をもとに作ります。開発環境の URL と合わせてください
+- `php` や `docker` が見つからないというエラーになるときは、`/usr/local/bin/php` のようにフルパスで書いてください
+- つながらないときは、登録したコマンドをターミナルで実行してみてください。何も表示されずに待っている状態なら、起動できています（`Ctrl+C` で終了します）。エラーの内容は `logs/bc_mcp_error.log` と `logs/cli-error.log` にも残ります
+- 開発環境で使うための機能です。コマンドを実行できる人は、パスワードなしで、指定したユーザーとして操作できます
 
 ## Visual Studio Code から使う
 Visual Studio Code では、`mcp.json` に次のように書きます。ファイルの場所は、ユーザーの設定か、プロジェクトの `.vscode` フォルダです。
