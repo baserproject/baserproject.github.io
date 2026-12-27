@@ -75,7 +75,7 @@ AIエージェントには `/bc-mcp` だけを登録します。ほかの URL �
 
 | 対象 | ツール |
 |---|---|
-| サーバーの情報 | `serverInfo` |
+| サーバーの情報 | `serverInfo`（システム管理グループだけ） |
 | 固定ページ | `getPages` `getPage` `addPage` `editPage` `deletePage` |
 | コンテンツフォルダ | `getContentFolders` `getContentFolder` `addContentFolder` `editContentFolder` `deleteContentFolder` |
 | ブログ | `getBlogContents` `getBlogContent` `addBlogContent` `editBlogContent` `deleteBlogContent` |
@@ -96,7 +96,7 @@ AIエージェントには `/bc-mcp` だけを登録します。ほかの URL �
 
 ツールは、連携を許可したユーザーの権限で動きます。権限は Admin Web API の設定に従います。設定のしかたは、運用ガイドの「[AIエージェント連携](../../operation/application/ai_agent)」の「権限について」を見てください。
 
-ユーザーとユーザーグループのツールを使えるのは、システム管理グループのユーザーが許可した連携だけです。ほかのグループは、アクセスルールで許可していても使えません。`getUser` は、メールアドレスとアカウント名も返します。
+`serverInfo` と、ユーザー・ユーザーグループのツールを使えるのは、システム管理グループのユーザーが許可した連携だけです。ほかのグループは、アクセスルールで許可していても使えません。`getUser` は、メールアドレスとアカウント名も返します。
 
 `addImageUploadLink` は、画像をアップロードするページのリンクを作ります。上げた画像は、記事や BurgerEditor に使うまで `tmp/bc_mcp/uploads/` に保管します。複数台のサーバーで運用していて `tmp` を共有していない場合は、画像が見つからないことがあります。
 
