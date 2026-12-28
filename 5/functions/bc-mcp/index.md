@@ -79,6 +79,7 @@ AIエージェントには `/bc-mcp` だけを登録します。ほかの URL �
 | システム基本設定 | `getSiteConfigs` `editSiteConfigs`（システム管理グループだけ） |
 | サイト | `getSites` `getSite` `editSite` |
 | 固定ページ | `getPages` `getPage` `addPage` `editPage` `deletePage` |
+| コンテンツの並び順 | `getContents` `sortContents` |
 | コンテンツフォルダ | `getContentFolders` `getContentFolder` `addContentFolder` `editContentFolder` `deleteContentFolder` |
 | ブログ | `getBlogContents` `getBlogContent` `addBlogContent` `editBlogContent` `deleteBlogContent` |
 | ブログ記事 | `getBlogPosts` `getBlogPost` `addBlogPost` `editBlogPost` `deleteBlogPost` |
@@ -90,7 +91,7 @@ AIエージェントには `/bc-mcp` だけを登録します。ほかの URL �
 | カスタムテーブル | `getCustomTables` `getCustomTable` `addCustomTable` `editCustomTable` `deleteCustomTable` |
 | カスタムリンク | `getCustomLinks` `getCustomLink` `addCustomLink` `editCustomLink` `deleteCustomLink` |
 | メールフォーム | `getMailContents` `getMailContent` `addMailContent` `editMailContent` `deleteMailContent` |
-| メールフォームの入力項目 | `getMailFields` `getMailField` `addMailField` `editMailField` `deleteMailField` |
+| メールフォームの入力項目 | `getMailFields` `getMailField` `addMailField` `editMailField` `deleteMailField` `sortMailFields` |
 | 画像のアップロード | `addImageUploadLink` |
 | BurgerEditor の画像 | `getBurgerEditorImages` `addBurgerEditorImages` `deleteBurgerEditorImage`（「BcBurgerEditor」が有効なサイトだけ） |
 | ユーザー・ユーザーグループ | `getUsers` `getUser` `getUserGroups` |
@@ -109,6 +110,12 @@ AIエージェントには `/bc-mcp` だけを登録します。ほかの URL �
 説明文は、SEO設定（BcSeo）のディスクリプションです。「BcSeo」が有効なサイトだけで扱えます。キーワードや OG の設定は変わりません。
 
 アクセスルールの初期状態では、サイトのツールを使えるのはシステム管理グループだけです。`editSite` には、書き込みの許可（`mcp:write`）が必要です。
+
+`getContents` は、フォルダの直下にあるコンテンツを、固定ページ・フォルダ・ブログ・メールフォームなどの種類を問わず、今の並び順で取得します。`sortContents` は、同じフォルダの中で、コンテンツの並び順を変更します。ナビゲーションメニューの順番も変わりますが、URL は変わりません。メインサイトと連携しているサブサイトでは、対応するコンテンツも同じ順番に並びます。別のフォルダへ移すときは、`editPage` や `editContentFolder` などで親フォルダを変えてください。
+
+`sortMailFields` は、メールフォームの入力項目の並び順を変更します。フォームの表示が崩れるため、同じグループの入力項目が離れる並べ方はできません。
+
+`sortContents` と `sortMailFields` は、変更前と変更後の並びを返し、操作ログに記録します。管理画面での並べ替えと同じアクセスルールに従い、書き込みの許可（`mcp:write`）が必要です。アクセスルールの初期状態では、入力項目の並べ替えを使えるのはシステム管理グループだけです。
 
 `addImageUploadLink` は、画像をアップロードするページのリンクを作ります。上げた画像は、記事や BurgerEditor に使うまで `tmp/bc_mcp/uploads/` に保管します。複数台のサーバーで運用していて `tmp` を共有していない場合は、画像が見つからないことがあります。
 
