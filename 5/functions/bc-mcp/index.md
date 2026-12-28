@@ -77,6 +77,7 @@ AIエージェントには `/bc-mcp` だけを登録します。ほかの URL �
 |---|---|
 | サーバーの情報 | `serverInfo`（システム管理グループだけ） |
 | システム基本設定 | `getSiteConfigs` `editSiteConfigs`（システム管理グループだけ） |
+| サイト | `getSites` `getSite` `editSite` |
 | 固定ページ | `getPages` `getPage` `addPage` `editPage` `deletePage` |
 | コンテンツフォルダ | `getContentFolders` `getContentFolder` `addContentFolder` `editContentFolder` `deleteContentFolder` |
 | ブログ | `getBlogContents` `getBlogContent` `addBlogContent` `editBlogContent` `deleteBlogContent` |
@@ -100,6 +101,14 @@ AIエージェントには `/bc-mcp` だけを登録します。ほかの URL �
 `serverInfo` と、システム基本設定、ユーザー・ユーザーグループのツールを使えるのは、システム管理グループのユーザーが許可した連携だけです。ほかのグループは、アクセスルールで許可していても使えません。`getUser` は、メールアドレスとアカウント名も返します。
 
 `editSiteConfigs` で変更できるのは、GoogleMaps住所、Google Analytics のトラッキングID、標準ウィジェットエリア、コンテンツフォルダの一覧機能、初期一覧件数、ログインページのクレジット表示、サイドバーのバナー表示、エディタの改行モードです。メールの送信設定、セキュリティ、公開状態など、ほかの項目は管理画面で変更してください。
+
+`getSites` はサイトの一覧を、`getSite` は指定したサイトを取得します。`getSite` で ID を省略すると、メインサイトを取得します。どちらも、URL、公開状態、言語、デバイス、テーマ名も返します。
+
+`editSite` で変更できるのは、メインサイトとサブサイトの、サイト名（50文字まで）、サイトタイトル（255文字まで）、説明文（255文字まで）です。サイト名とサイトタイトルは空にできません。説明文は、空にすると消去します。識別名称、エイリアス、公開状態、テーマなど、ほかの項目は管理画面で変更してください。変更前と変更後の値を返し、操作ログに記録します。
+
+説明文は、SEO設定（BcSeo）のディスクリプションです。「BcSeo」が有効なサイトだけで扱えます。キーワードや OG の設定は変わりません。
+
+アクセスルールの初期状態では、サイトのツールを使えるのはシステム管理グループだけです。`editSite` には、書き込みの許可（`mcp:write`）が必要です。
 
 `addImageUploadLink` は、画像をアップロードするページのリンクを作ります。上げた画像は、記事や BurgerEditor に使うまで `tmp/bc_mcp/uploads/` に保管します。複数台のサーバーで運用していて `tmp` を共有していない場合は、画像が見つからないことがあります。
 
