@@ -76,13 +76,22 @@ AIエージェントには `/bc-mcp` だけを登録します。ほかの URL �
 | 対象 | ツール |
 |---|---|
 | サーバーの情報 | `serverInfo`（システム管理グループだけ） |
+| サーバーキャッシュ | `clearServerCache` |
+| 操作ログ | `getOperationLogs` |
 | システム基本設定 | `getSiteConfigs` `editSiteConfigs`（システム管理グループだけ） |
-| サイト | `getSites` `getSite` `editSite` |
+| サイト | `getSites` `getSite` `addSite` `editSite` |
+| テーマ設定 | `getThemeConfigs` `editThemeConfigs`（「BcThemeConfig」が有効なサイトで、システム管理グループだけ） |
+| SEO設定 | `getSeoMeta` `editSeoMeta`（「BcSeo」が有効なサイトだけ） |
 | 固定ページ | `getPages` `getPage` `addPage` `editPage` `deletePage` |
 | コンテンツの並び順 | `getContents` `sortContents` |
+| ゴミ箱 | `getTrashContents` `restoreContent` |
+| コンテンツの複製 | `copyContent`（固定ページ・ブログ・メールフォーム） |
+| エイリアス | `addContentAlias` `editContentAlias` `deleteContentAlias` |
+| リンク | `getContentLinks` `getContentLink` `addContentLink` `editContentLink` `deleteContentLink`（「BcContentLink」が有効なサイトだけ） |
+| プレビュー | `getPreviewLink` |
 | コンテンツフォルダ | `getContentFolders` `getContentFolder` `addContentFolder` `editContentFolder` `deleteContentFolder` |
 | ブログ | `getBlogContents` `getBlogContent` `addBlogContent` `editBlogContent` `deleteBlogContent` |
-| ブログ記事 | `getBlogPosts` `getBlogPost` `addBlogPost` `editBlogPost` `deleteBlogPost` |
+| ブログ記事 | `getBlogPosts` `getBlogPost` `addBlogPost` `editBlogPost` `deleteBlogPost` `copyBlogPost` |
 | ブログカテゴリ | `getBlogCategories` `getBlogCategory` `addBlogCategory` `editBlogCategory` `deleteBlogCategory` |
 | ブログタグ | `getBlogTags` `getBlogTag` `addBlogTag` `editBlogTag` `deleteBlogTag` |
 | カスタムコンテンツ | `getCustomContents` `getCustomContent` `addCustomContent` `editCustomContent` `deleteCustomContent` |
@@ -93,23 +102,33 @@ AIエージェントには `/bc-mcp` だけを登録します。ほかの URL �
 | メールフォーム | `getMailContents` `getMailContent` `addMailContent` `editMailContent` `deleteMailContent` |
 | メールフォームの入力項目 | `getMailFields` `getMailField` `addMailField` `editMailField` `deleteMailField` `sortMailFields` |
 | 画像のアップロード | `addImageUploadLink` |
+| アップロード管理のファイル | `addFileUploadLink` `getUploaderFiles` `addUploaderFiles` `editUploaderFile` `deleteUploaderFile` `getUploaderCategories`（「BcUploader」が有効なサイトだけ） |
 | BurgerEditor の画像 | `getBurgerEditorImages` `addBurgerEditorImages` `deleteBurgerEditorImage`（「BcBurgerEditor」が有効なサイトだけ） |
 | ユーザー・ユーザーグループ | `getUsers` `getUser` `getUserGroups` |
 | ユーザーの追加・編集 | `addUser` `editUser`（初期状態では使えません。「[設定](#設定)」の `allowUserManagement` で有効にします） |
 
 ツールは、連携を許可したユーザーの権限で動きます。権限は Admin Web API の設定に従います。設定のしかたは、運用ガイドの「[AIエージェント連携](../../operation/application/ai_agent)」の「権限について」を見てください。
 
-`serverInfo` と、システム基本設定、ユーザー・ユーザーグループのツールを使えるのは、システム管理グループのユーザーが許可した連携だけです。ほかのグループは、アクセスルールで許可していても使えません。`getUser` は、メールアドレスとアカウント名も返します。
+`serverInfo` と、システム基本設定、テーマ設定、ユーザー・ユーザーグループのツールを使えるのは、システム管理グループのユーザーが許可した連携だけです。ほかのグループは、アクセスルールで許可していても使えません。`getUser` は、メールアドレスとアカウント名も返します。
 
 `editSiteConfigs` で変更できるのは、GoogleMaps住所、Google Analytics のトラッキングID、標準ウィジェットエリア、コンテンツフォルダの一覧機能、初期一覧件数、ログインページのクレジット表示、サイドバーのバナー表示、エディタの改行モードです。メールの送信設定、セキュリティ、公開状態など、ほかの項目は管理画面で変更してください。
 
-`getSites` はサイトの一覧を、`getSite` は指定したサイトを取得します。`getSite` で ID を省略すると、メインサイトを取得します。どちらも、URL、公開状態、言語、デバイス、テーマ名も返します。
+`getSites` はサイトの一覧を、`getSite` は指定したサイトを取得します。`getSite` で ID を省略すると、メインサイトを取得します。どちらも、URL、公開状態、言語、デバイス、テーマ名、選べるテーマ（`selectableThemes`）も返します。
 
-`editSite` で変更できるのは、メインサイトとサブサイトの、サイト名（50文字まで）、サイトタイトル（255文字まで）、説明文（255文字まで）です。サイト名とサイトタイトルは空にできません。説明文は、空にすると消去します。識別名称、エイリアス、公開状態、テーマなど、ほかの項目は管理画面で変更してください。変更前と変更後の値を返し、操作ログに記録します。
+`addSite` は、英語版やスマートフォン版などのサブサイトを追加します。識別名称、サイト名、サイトタイトルが必須です。公開状態を省略すると、非公開で作ります。
 
-説明文は、SEO設定（BcSeo）のディスクリプションです。「BcSeo」が有効なサイトだけで扱えます。キーワードや OG の設定は変わりません。
+`editSite` で変更できるのは、サイト名（50文字まで）、サイトタイトル（255文字まで）、説明文（255文字まで）、テーマです。サイト名とサイトタイトルは空にできません。説明文は、空にすると消去します。サブサイトでは、公開状態、言語、デバイス、メインサイトとの連携も変更できます。変更前と変更後の値を返し、操作ログに記録します。サブサイトの削除、識別名称とエイリアスの変更、ドメインの設定は、管理画面で行ってください。
 
-アクセスルールの初期状態では、サイトのツールを使えるのはシステム管理グループだけです。`editSite` には、書き込みの許可（`mcp:write`）が必要です。
+- テーマは `selectableThemes` から選びます。サブサイトでは、空文字を指定するとメインサイトのテーマに従います。テーマに付属するプラグインがあれば、一緒にインストールします。初期データは読み込みません
+- メインサイトのテーマを変えると、テーマ設定の色は、新しいテーマの標準の色に戻ります
+- 言語とデバイスは、システム基本設定でそれぞれの機能を有効にしているときだけ指定できます
+- 説明文は、SEO設定（BcSeo）のディスクリプションです。「BcSeo」が有効なサイトだけで扱えます
+
+アクセスルールの初期状態では、サイトのツールを使えるのはシステム管理グループだけです。`addSite` と `editSite` には、書き込みの許可（`mcp:write`）が必要です。
+
+`editThemeConfigs` は、テーマの4つの色、ロゴ、5つまでのメインイメージを変更します。設定はすべてのサイトで共通で、すぐに公開ページへ反映されます。色を変更できるのは、`css/config.css` を持つテーマです。画像を差し替えたり外したりすると、前の画像には戻せません。
+
+`getSeoMeta` と `editSeoMeta` は、サイト、フォルダ、固定ページ、ブログ、ブログカテゴリ、ブログ記事、メールフォーム、カスタムコンテンツ、カスタムエントリーの SEO設定を扱います。対象によって、使えない項目があります。`getSeoMeta` が返すのは、対象に直接設定した値です。取得には対象を閲覧する権限、変更には対象を編集する権限が必要です。
 
 `getContents` は、フォルダの直下にあるコンテンツを、固定ページ・フォルダ・ブログ・メールフォームなどの種類を問わず、今の並び順で取得します。`sortContents` は、同じフォルダの中で、コンテンツの並び順を変更します。ナビゲーションメニューの順番も変わりますが、URL は変わりません。メインサイトと連携しているサブサイトでは、対応するコンテンツも同じ順番に並びます。別のフォルダへ移すときは、`editPage` や `editContentFolder` などで親フォルダを変えてください。
 
@@ -117,7 +136,19 @@ AIエージェントには `/bc-mcp` だけを登録します。ほかの URL �
 
 `sortContents` と `sortMailFields` は、変更前と変更後の並びを返し、操作ログに記録します。管理画面での並べ替えと同じアクセスルールに従い、書き込みの許可（`mcp:write`）が必要です。アクセスルールの初期状態では、入力項目の並べ替えを使えるのはシステム管理グループだけです。
 
-`addImageUploadLink` は、画像をアップロードするページのリンクを作ります。上げた画像は、記事や BurgerEditor に使うまで `tmp/bc_mcp/uploads/` に保管します。複数台のサーバーで運用していて `tmp` を共有していない場合は、画像が見つからないことがあります。
+固定ページ、フォルダ、ブログ、メールフォーム、カスタムコンテンツ、リンクを削除すると、ゴミ箱に入ります。`restoreContent` で1件ずつ戻せますが、サイトルートの直下に、非公開で戻ることがあります。中にコンテンツがあるフォルダは、`includeChildren` を指定したときだけ、中身ごとゴミ箱へ移します。ブログ記事やカスタムエントリーなど、ほかのものは、ゴミ箱に入らずに削除されます。
+
+`copyContent` と `copyBlogPost` は、非公開の状態で複製します。`copyContent` で複製できるのは、同じサイトの中だけです。ブログは記事ごと、メールフォームは入力項目ごと複製します。
+
+`deleteContentAlias` で削除したエイリアスは、ゴミ箱に入らず、すぐに削除されます。元のコンテンツは残ります。
+
+`getPreviewLink` は、公開する前の見た目を確かめる、管理画面のプレビューのリンクを返します。対象を閲覧する権限が必要です。リンクを開けるのは管理画面にログインできる人で、表示できる範囲は、その人の管理画面の権限によります。`draft` を指定すると、固定ページとブログ記事では、保存した草稿を表示します。
+
+`getOperationLogs` は、操作ログを新しい順に返します。言葉、ユーザー、期間のほか、`onlyMcp` で MCP からの操作だけに絞り込めます。`clearServerCache` は、管理画面の「サーバーキャッシュを削除する」と同じです。どちらも、対応するアクセスルールがあるユーザーが使えます。
+
+`addImageUploadLink` は、画像をアップロードするページのリンクを作ります。上げた画像は、使うまで `tmp/bc_mcp/uploads/` に保管します。複数台のサーバーで運用していて `tmp` を共有していない場合は、画像が見つからないことがあります。
+
+`addFileUploadLink` は、「アップロード管理」に登録するファイルをアップロードするページのリンクを作ります。上げたファイルは、登録するまで `tmp/bc_mcp/files/` に保管します。受け付ける形式は `BcUploader.allowedExt` に従いますが、SVG や HTML などは、設定していても受け付けません。`editUploaderFile` でファイルを差し替えると、URL は変わらず、差し替える前の中身には戻せません。
 
 `addBurgerEditorImages` で登録した画像には、BurgerEditor の `afterImageSave` イベントが発行されません。このイベントで画像を加工するプラグインを使っている場合は、管理画面からアップロードしてください。
 
@@ -127,7 +158,7 @@ BcMcp の設定は、プラグインの `config/setting.php` の `BcMcp` キー�
 | キー | 標準の値 | 内容 |
 |---|---|---|
 | `allowedOrigins` | `[]` | ブラウザから送られた Origin ヘッダーを許可するリスト。空のときは、自サイトのオリジン（`SITE_URL`）だけを許可します。Origin ヘッダーの無いリクエスト（サーバーどうしの通信）は確かめません |
-| `availableServers` | `BaserCore`・`BcBlog`・`BcCustomContent`・`BcMail`・`BcBurgerEditor` | 提供するMCPサーバー（ツールのまとまり）の一覧 |
+| `availableServers` | `BaserCore`・`BcBlog`・`BcCustomContent`・`BcMail`・`BcBurgerEditor`・`BcContentLink`・`BcSeo`・`BcThemeConfig`・`BcUploader` | 提供するMCPサーバー（ツールのまとまり）の一覧 |
 | `allowUserManagement` | `false` | ユーザーを追加・編集するツールを提供するかどうか。有効にするときは、サイトの `config/setting.php` の `BcMcp` キーに `true` を設定します。追加したユーザーは、必ず無効な状態になります |
 | `registration.maxPerHour` | `10` | 同じ IP アドレスから、1時間に動的クライアント登録できる件数 |
 | `registration.unusedClientRetentionDays` | `30` | 一度も認可に使われなかったクライアントを残しておく日数 |
