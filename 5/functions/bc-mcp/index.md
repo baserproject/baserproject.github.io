@@ -81,6 +81,7 @@ AIエージェントには `/bc-mcp` だけを登録します。ほかの URL �
 | システム基本設定 | `getSiteConfigs` `editSiteConfigs`（システム管理グループだけ） |
 | サイト | `getSites` `getSite` `addSite` `editSite` |
 | テーマ設定 | `getThemeConfigs` `editThemeConfigs`（「BcThemeConfig」が有効なサイトで、システム管理グループだけ） |
+| テーマ作り | `checkTheme` `getThemeHelpers` `diagnosePage`（システム管理グループだけ。使い方は「[AIとテーマを作る](../../theme/ai_theme)」） |
 | SEO設定 | `getSeoMeta` `editSeoMeta`（「BcSeo」が有効なサイトだけ） |
 | 固定ページ | `getPages` `getPage` `addPage` `editPage` `deletePage` |
 | コンテンツの並び順 | `getContents` `sortContents` |
@@ -109,7 +110,7 @@ AIエージェントには `/bc-mcp` だけを登録します。ほかの URL �
 
 ツールは、連携を許可したユーザーの権限で動きます。権限は Admin Web API の設定に従います。設定のしかたは、運用ガイドの「[AIエージェント連携](../../operation/application/ai_agent)」の「権限について」を見てください。
 
-`serverInfo` と、システム基本設定、テーマ設定、ユーザー・ユーザーグループのツールを使えるのは、システム管理グループのユーザーが許可した連携だけです。ほかのグループは、アクセスルールで許可していても使えません。`getUser` は、メールアドレスとアカウント名も返します。
+`serverInfo` と、システム基本設定、テーマ設定、テーマ作り、ユーザー・ユーザーグループのツールを使えるのは、システム管理グループのユーザーが許可した連携だけです。ほかのグループは、アクセスルールで許可していても使えません。`getUser` は、メールアドレスとアカウント名も返します。
 
 `editSiteConfigs` で変更できるのは、GoogleMaps住所、Google Analytics のトラッキングID、標準ウィジェットエリア、コンテンツフォルダの一覧機能、初期一覧件数、ログインページのクレジット表示、サイドバーのバナー表示、エディタの改行モードです。メールの送信設定、セキュリティ、公開状態など、ほかの項目は管理画面で変更してください。
 

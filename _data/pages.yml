@@ -89,6 +89,9 @@
     - path: 5/theme/develop_theme.md
       title: 独自のテーマを作成する
       description: チュートリアルの形で、新しいテーマを一から作る手順を説明します。
+    - path: 5/theme/ai_theme.md
+      title: AIとテーマを作る
+      description: 手元の開発環境で、AIエージェントとテーマを作る流れと、テーマ作り用のMCPツールの使い方を説明します。
     - path: 5/theme/folder.md
       title: テーマの構造
       description: テーマのフォルダとファイルの構成を説明します。
