@@ -173,6 +173,9 @@
     - path: 5/plugin/file_upload.md
       title: ファイルアップロード
       description: BcUploadBehavior と BcUploadHelper を使って、サムネイル作成や削除を含むファイルのアップロードを作る方法を説明します。
+    - path: 5/plugin/mcp_tools.md
+      title: MCPツールを追加する
+      description: プラグインから、AIエージェントが使うツールを BcMcp の MCPサーバーに追加する方法と、権限の決まり方を説明します。
     - path: 5/plugin/ckeditor_draft.md
       title: CKEditorの利用
       description: BcAdminFormHelper を使って、管理画面の入力欄に CKEditor を使う方法を説明します。

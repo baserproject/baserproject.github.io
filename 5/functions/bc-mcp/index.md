@@ -158,7 +158,8 @@ BcMcp の設定は、プラグインの `config/setting.php` の `BcMcp` キー�
 | キー | 標準の値 | 内容 |
 |---|---|---|
 | `allowedOrigins` | `[]` | ブラウザから送られた Origin ヘッダーを許可するリスト。空のときは、自サイトのオリジン（`SITE_URL`）だけを許可します。Origin ヘッダーの無いリクエスト（サーバーどうしの通信）は確かめません |
-| `availableServers` | `BaserCore`・`BcBlog`・`BcCustomContent`・`BcMail`・`BcBurgerEditor`・`BcContentLink`・`BcSeo`・`BcThemeConfig`・`BcUploader` | 提供するMCPサーバー（ツールのまとまり）の一覧 |
+| `availableServers` | `BaserCore`・`BcBlog`・`BcCustomContent`・`BcMail`・`BcBurgerEditor`・`BcContentLink`・`BcSeo`・`BcThemeConfig`・`BcUploader` | 提供するMCPサーバー（ツールのまとまり）の一覧。プラグインからも追加できます（「[MCPツールを追加する](../../plugin/mcp_tools)」） |
+| `disabledServers` | `[]` | ツールを提供しないMCPサーバーの一覧。`availableServers` のキー（プラグイン名）を、サイトの `config/setting.php` で指定します |
 | `allowUserManagement` | `false` | ユーザーを追加・編集するツールを提供するかどうか。有効にするときは、サイトの `config/setting.php` の `BcMcp` キーに `true` を設定します。追加したユーザーは、必ず無効な状態になります |
 | `registration.maxPerHour` | `10` | 同じ IP アドレスから、1時間に動的クライアント登録できる件数 |
 | `registration.unusedClientRetentionDays` | `30` | 一度も認可に使われなかったクライアントを残しておく日数 |
