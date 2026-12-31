@@ -78,6 +78,12 @@
       title: WordPressとの共存
       description: コンテンツ管理は baserCMS、ブログは WordPress というように、同じサイトで両方を動かす方法を説明します。
 
+- section: AIと開発する
+  pages:
+    - path: 5/baser_skills.md
+      title: AIと開発する（baser-skills）
+      description: baserCMS の開発で AIエージェントが読む手引き集「baser-skills」でできることと、入れ方、使い方を説明します。
+
 - section: テーマ
   pages:
     - path: 5/theme/index.md

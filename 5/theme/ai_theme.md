@@ -27,17 +27,9 @@
 テーマのファイルは、AI アプリが直接書きます。MCP のツールでは、テーマのファイルを作れません。AI アプリで、baserCMS を設置したフォルダを開いてください。
 
 ### baser-skills を入れる（おすすめ）
-baser-skills は、baserCMS の開発で AI が参照する手引き（Agent Skills）を集めたものです。Claude Code、GitHub Copilot、Codex などで使えます。
+baser-skills は、baserCMS の開発で AI が読む手引き（Agent Skills）を集めたものです。入れておくと、テーマを作るときに、AI が `basercms5-theme-development` などの手引きを読みます。
 
-Claude Code の場合は、baserCMS を設置したフォルダで次のコマンドを実行します。Node.js が必要です。
-
-```shell
-npx -y skills@latest add baserproject/baser-skills --skill '*' --agent claude-code -y
-```
-
-`.claude/skills/` に手引きが入ります。AI アプリを起動し直すと、テーマを作るときに、AI が `basercms5-theme-development` などの手引きを読みます。
-
-ほかの AI アプリで使う方法、更新のしかた、ほかの入れ方は、baser-skills の「[導入方法](https://github.com/baserproject/baser-skills#導入方法){:target="_blank"}」を見てください。
+入れ方は「[AIと開発する（baser-skills）](../baser_skills#入れ方)」を見てください。
 
 ## 作る流れ
 サイトの今の状態にテーマを合わせるのではなく、作りたいテーマに合わせて、サイトを設定していきます。
