@@ -78,6 +78,12 @@
       title: WordPressとの共存
       description: コンテンツ管理は baserCMS、ブログは WordPress というように、同じサイトで両方を動かす方法を説明します。
 
+- section: AIと開発する
+  pages:
+    - path: 5/baser_skills.md
+      title: AIと開発する（baser-skills）
+      description: baserCMS の開発で AIエージェントが読む手引き集「baser-skills」でできることと、入れ方、使い方を説明します。
+
 - section: テーマ
   pages:
     - path: 5/theme/index.md
@@ -89,6 +95,9 @@
     - path: 5/theme/develop_theme.md
       title: 独自のテーマを作成する
       description: チュートリアルの形で、新しいテーマを一から作る手順を説明します。
+    - path: 5/theme/ai_theme.md
+      title: AIとテーマを作る
+      description: 手元の開発環境で、AIエージェントとテーマを作る流れと、テーマ作り用のMCPツールの使い方を説明します。
     - path: 5/theme/folder.md
       title: テーマの構造
       description: テーマのフォルダとファイルの構成を説明します。
@@ -173,6 +182,9 @@
     - path: 5/plugin/file_upload.md
       title: ファイルアップロード
       description: BcUploadBehavior と BcUploadHelper を使って、サムネイル作成や削除を含むファイルのアップロードを作る方法を説明します。
+    - path: 5/plugin/mcp_tools.md
+      title: MCPツールを追加する
+      description: プラグインから、AIエージェントが使うツールを BcMcp の MCPサーバーに追加する方法と、権限の決まり方を説明します。
     - path: 5/plugin/ckeditor_draft.md
       title: CKEditorの利用
       description: BcAdminFormHelper を使って、管理画面の入力欄に CKEditor を使う方法を説明します。

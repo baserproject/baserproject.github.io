@@ -76,6 +76,10 @@ baserCMSで利用できるプラグインは、baserマーケットからダウ�
 - [プラグインガイド](plugin/index)
 - [独自のプラグインを作成する](plugin/develop_plugin)
 
+### AIと開発する
+テーマやプラグインの開発、baserCMS４からの移行で AIエージェントを使う方は、AI が読む手引き集「baser-skills」をご利用ください。
+- [AIと開発する（baser-skills）](baser_skills)
+
 ### WebAPIを利用する
 WebAPIを利用してフロントエンドアプリケーションを作成したい方は次のドキュメントをご覧ください。  
 - [Web API](web_api/index)
