@@ -12,6 +12,13 @@
 
 どれも調べるだけで、テーマもサイトも変更しません。
 
+テーマの作り方をまとめた [baser-skills](https://github.com/baserproject/baser-skills){:target="_blank"} も一緒に使うと、AI の間違いが減ります。どちらも必須ではなく、片方だけでも使えますが、両方を使うことをおすすめします。
+
+| 使うもの | AI にとっての役割 |
+|---|---|
+| baser-skills | テーマの作り方の手引き。フォルダの構成、テンプレートの書き方、間違えやすいところを知る |
+| MCPサーバー（BcMcp） | 動いているサイトの確認と設定。ヘルパーの有無や画面の状態を調べ、ページの追加やテーマの適用を行う |
+
 ## 準備
 1. 手元の開発環境に baserCMS をインストールし、管理画面の「プラグイン管理」で BcMcp を有効にします
 2. パソコンのファイルを編集できる AI アプリ（Claude Code、Visual Studio Code、Codex など）を、baserCMS につなぎます。設定のしかたは「[ローカル環境につなぐ](../functions/bc-mcp/#ローカル環境につなぐ)」を見てください
@@ -19,11 +26,24 @@
 
 テーマのファイルは、AI アプリが直接書きます。MCP のツールでは、テーマのファイルを作れません。AI アプリで、baserCMS を設置したフォルダを開いてください。
 
+### baser-skills を入れる（おすすめ）
+baser-skills は、baserCMS の開発で AI が参照する手引き（Agent Skills）を集めたものです。Claude Code、GitHub Copilot、Codex などで使えます。
+
+Claude Code の場合は、baserCMS を設置したフォルダで次のコマンドを実行します。Node.js が必要です。
+
+```shell
+npx -y skills@latest add baserproject/baser-skills --skill '*' --agent claude-code -y
+```
+
+`.claude/skills/` に手引きが入ります。AI アプリを起動し直すと、テーマを作るときに、AI が `basercms5-theme-development` などの手引きを読みます。
+
+ほかの AI アプリで使う方法、更新のしかた、ほかの入れ方は、baser-skills の「[導入方法](https://github.com/baserproject/baser-skills#導入方法){:target="_blank"}」を見てください。
+
 ## 作る流れ
 サイトの今の状態にテーマを合わせるのではなく、作りたいテーマに合わせて、サイトを設定していきます。
 
 1. **作りたいテーマを伝える**：デザイン、必要なページ、使いたい機能を伝えます
-2. **テーマのファイルを作る**：AI は、使うヘルパーを `getThemeHelpers` で確かめながら書きます
+2. **テーマのファイルを作る**：AI は、baser-skills の手引きに沿って、使うヘルパーを `getThemeHelpers` で確かめながら書きます
 3. **足りないものを調べる**：AI は、`checkTheme` で、コードの間違いや、サイトに足りないものを見つけます。サイトに適用する前のテーマも調べられます
 4. **サイトを設定する**：AI は、足りないページやブログを追加し、テーマを適用します。AI にできないことは、人が管理画面で行います
 5. **画面を確かめる**：AI は、`diagnosePage` で警告や見つからないファイルを調べて直します。見た目は、ブラウザで確かめます
@@ -32,12 +52,15 @@
 
 ```
 CorpTheme という名前で、会社サイトのテーマを作ってください。
+- baser-skills の basercms5-theme-development を読んでから始めてください
 - トップページ、会社案内（/about）、お知らせのブログ（/news/）を使います
 - 使うヘルパーは getThemeHelpers で確かめてください
 - 書き終えたら checkTheme で調べ、足りないページやブログは追加してください
 - テーマを適用したら、各ページを diagnosePage で調べて、警告があれば直してください
 - 管理画面での操作が必要なときは、何をすればよいか教えてください
 ```
+
+baser-skills を入れていないときは、1つ目の項目を外してください。
 
 テーマの基本的な作りは「[独自のテーマを作成する](develop_theme)」を見てください。
 
